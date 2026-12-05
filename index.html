@@ -540,6 +540,31 @@
     font-weight: 700;
     text-transform: uppercase;
   }
+  .duration-selector-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--inspire-blue-soft);
+    border: 2px solid var(--inspire-blue);
+    border-radius: 10px;
+    padding: 8px 14px;
+    margin-bottom: 6px;
+  }
+  .duration-selector-bar label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .duration-selector-bar select {
+    border: 1.5px solid var(--inspire-blue);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--inspire-blue);
+    background: var(--white);
+  }
   .transcript-box {
     border: 2px solid var(--inspire-border);
     background: var(--white);
@@ -893,7 +918,7 @@
     <main class="center-main">
       <div class="page-box" style="text-align:center;">
         <h2 class="page-heading">AUTO-GRADED SPEAKING</h2>
-        <p class="page-sub">Speak in English about the random topic for up to 60 seconds. Your speech is transcribed and scored automatically.</p>
+        <p class="page-sub">Choose your practice time (MM:SS up to 59:59) and speak in English about the random topic.</p>
 
         <div class="prompt-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -905,7 +930,15 @@
         </div>
 
         <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
-          <div style="font-size:28px; font-weight:800; letter-spacing:0.08em;" id="autoSpeakClock">01:00</div>
+          <!-- Practice duration selector MM:SS up to 59:59 -->
+          <div class="duration-selector-bar" id="autoDurationBar">
+            <label for="autoMinSelect">PRACTICE TIME (MM:SS):</label>
+            <select id="autoMinSelect" aria-label="Minutes"></select>
+            <span style="font-weight:900;">:</span>
+            <select id="autoSecSelect" aria-label="Seconds"></select>
+          </div>
+
+          <div style="font-size:32px; font-weight:800; letter-spacing:0.08em;" id="autoSpeakClock">01:00</div>
           <button type="button" class="mic-btn" id="recordAutoBtn">
             <span class="mic-icon" id="recordAutoIcon">🎙️</span>
             <span class="mic-label" id="recordAutoLabel">START RECORDING</span>
@@ -1186,10 +1219,10 @@
     <footer class="site-footer">Designed by: Sergio Barco</footer>
   </section>
 
-  <!-- DIALOG TO SET TIME -->
+  <!-- DIALOG TO SET TIME (UP TO 59:59 MM:SS) -->
   <dialog id="dialog" aria-labelledby="dialogTitle">
     <form method="dialog" id="timeForm">
-      <div class="dialog-title" id="dialogTitle">SET TIME</div>
+      <div class="dialog-title" id="dialogTitle">SET TIME (MAX 59:59)</div>
       <div class="time-pickers">
         <div class="picker-group">
           <label for="minutes">MINUTES</label>
@@ -1231,7 +1264,6 @@
     displayName: "Sergio"
   };
 
-  // Default demo student account so students can test immediately
   const DEFAULT_STUDENTS = [
     {
       displayName: "Student",
@@ -1486,8 +1518,56 @@
   let finalTranscriptText = "";
   let interimTranscriptText = "";
   let autoTimerInterval = null;
+  let autoConfiguredSeconds = 60;
   let autoSecondsLeft = 60;
   let lastAutoScore = null;
+
+  const autoMinSelect = document.getElementById("autoMinSelect");
+  const autoSecSelect = document.getElementById("autoSecSelect");
+
+  // Populate MM:SS up to 59:59 for Auto-Graded Speaking
+  for (let m = 0; m <= 59; m++) {
+    const opt = document.createElement("option");
+    opt.value = m;
+    opt.textContent = String(m).padStart(2, "0");
+    if (m === 1) opt.selected = true;
+    autoMinSelect.appendChild(opt);
+  }
+  for (let s = 0; s <= 59; s++) {
+    const opt = document.createElement("option");
+    opt.value = s;
+    opt.textContent = String(s).padStart(2, "0");
+    if (s === 0) opt.selected = true;
+    autoSecSelect.appendChild(opt);
+  }
+
+  function getSelectedAutoDurationSeconds() {
+    const m = parseInt(autoMinSelect.value, 10) || 0;
+    const s = parseInt(autoSecSelect.value, 10) || 0;
+    const total = m * 60 + s;
+    if (total <= 0) {
+      autoSecSelect.value = 1;
+      return 1;
+    }
+    return Math.min(3599, total);
+  }
+
+  function formatMMSS(sec) {
+    const safe = Math.max(0, Math.min(3599, Math.floor(sec)));
+    const m = Math.floor(safe / 60);
+    const s = safe % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function syncAutoDurationDisplay() {
+    if (isRecordingAuto) return;
+    autoConfiguredSeconds = getSelectedAutoDurationSeconds();
+    autoSecondsLeft = autoConfiguredSeconds;
+    document.getElementById("autoSpeakClock").textContent = formatMMSS(autoConfiguredSeconds);
+  }
+
+  autoMinSelect.addEventListener("change", syncAutoDurationDisplay);
+  autoSecSelect.addEventListener("change", syncAutoDurationDisplay);
 
   function pickRandomSpeakingPrompt() {
     const candidates = SPEAKING_PROMPTS.filter(p => p.question !== currentSpeakingPrompt.question);
@@ -1507,8 +1587,9 @@
     finalTranscriptText = "";
     interimTranscriptText = "";
     lastAutoScore = null;
-    autoSecondsLeft = 60;
-    document.getElementById("autoSpeakClock").textContent = "01:00";
+    autoConfiguredSeconds = getSelectedAutoDurationSeconds();
+    autoSecondsLeft = autoConfiguredSeconds;
+    document.getElementById("autoSpeakClock").textContent = formatMMSS(autoConfiguredSeconds);
     document.getElementById("autoTranscriptBox").textContent =
       "Your spoken English transcript will appear here as you speak...";
     document.getElementById("autoResultsSection").style.display = "none";
@@ -1516,6 +1597,8 @@
     document.getElementById("recordAutoIcon").textContent = "🎙️";
     document.getElementById("recordAutoLabel").textContent = "START RECORDING";
     document.getElementById("recordAutoBtn").classList.remove("recording");
+    autoMinSelect.disabled = false;
+    autoSecSelect.disabled = false;
   }
 
   document.getElementById("openAutoSpeakingBtn").addEventListener("click", () => {
@@ -1546,6 +1629,8 @@
   async function startAutoSpeaking() {
     resetAutoSpeakingUI();
     isRecordingAuto = true;
+    autoMinSelect.disabled = true;
+    autoSecSelect.disabled = true;
 
     const btn = document.getElementById("recordAutoBtn");
     btn.classList.add("recording");
@@ -1553,13 +1638,12 @@
     document.getElementById("recordAutoLabel").textContent = "STOP & GRADE";
     document.getElementById("autoTranscriptBox").textContent = "Listening... speak clearly in English.";
 
-    autoSecondsLeft = 60;
+    autoSecondsLeft = autoConfiguredSeconds;
+    document.getElementById("autoSpeakClock").textContent = formatMMSS(autoSecondsLeft);
+
     autoTimerInterval = setInterval(() => {
       autoSecondsLeft -= 1;
-      const m = Math.floor(Math.max(0, autoSecondsLeft) / 60);
-      const s = Math.max(0, autoSecondsLeft) % 60;
-      document.getElementById("autoSpeakClock").textContent =
-        `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      document.getElementById("autoSpeakClock").textContent = formatMMSS(autoSecondsLeft);
       if (autoSecondsLeft <= 0) {
         stopAutoSpeaking(false);
       }
@@ -1625,6 +1709,8 @@
   function stopAutoSpeaking(silentAbort) {
     if (!isRecordingAuto && !autoTimerInterval) return;
     isRecordingAuto = false;
+    autoMinSelect.disabled = false;
+    autoSecSelect.disabled = false;
 
     if (autoTimerInterval) {
       clearInterval(autoTimerInterval);
@@ -1656,7 +1742,10 @@
     const words = clean.split(/\s+/).filter(Boolean);
     const wordCount = words.length;
 
-    const fluencyScore = Math.min(40, Math.round((wordCount / 55) * 40));
+    // Proportional word target based on selected practice duration (~55 words per minute, capped for long sessions)
+    const minutesChosen = Math.max(0.25, Math.min(10, autoConfiguredSeconds / 60));
+    const targetWords = Math.round(55 * minutesChosen);
+    const fluencyScore = Math.min(40, Math.round((wordCount / targetWords) * 40));
 
     const uniqueWords = new Set(words);
     const matchedKeywords = currentSpeakingPrompt.keywords.filter(kw => uniqueWords.has(kw));
@@ -2091,7 +2180,7 @@
     showView("speaking");
   });
 
-  // ================= TIMER LOGIC =================
+  // ================= TIMER LOGIC (UP TO 59:59 MM:SS) =================
   let defaultSeconds = 90;
   let remaining = defaultSeconds;
   let intervalId = null;
@@ -2108,7 +2197,7 @@
   const timeForm = document.getElementById("timeForm");
   const cancelBtn = document.getElementById("cancelBtn");
 
-  for (let m = 0; m <= 99; m++) {
+  for (let m = 0; m <= 59; m++) {
     const opt = document.createElement("option");
     opt.value = m;
     opt.textContent = String(m).padStart(2, "0");
@@ -2122,7 +2211,7 @@
   }
 
   function formatTime(sec) {
-    const safe = Math.max(0, Math.ceil(sec));
+    const safe = Math.max(0, Math.min(3599, Math.ceil(sec)));
     const m = Math.floor(safe / 60);
     const s = safe % 60;
     return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
@@ -2174,8 +2263,8 @@
   setBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     pauseTimer();
-    const total = Math.ceil(remaining);
-    minutesSelect.value = Math.min(99, Math.floor(total / 60));
+    const total = Math.min(3599, Math.ceil(remaining));
+    minutesSelect.value = Math.min(59, Math.floor(total / 60));
     secondsSelect.value = total % 60;
     dialog.showModal();
   });
@@ -2185,7 +2274,7 @@
     e.preventDefault();
     const m = parseInt(minutesSelect.value, 10) || 0;
     const s = parseInt(secondsSelect.value, 10) || 0;
-    const total = m * 60 + s;
+    const total = Math.min(3599, m * 60 + s);
     if (total > 0) {
       defaultSeconds = total;
       remaining = total;
