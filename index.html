@@ -491,8 +491,8 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    width: 170px;
-    height: 170px;
+    width: 160px;
+    height: 160px;
     border-radius: 50%;
     background: var(--inspire-blue-soft);
     border: 3px solid var(--inspire-blue);
@@ -500,13 +500,84 @@
     cursor: pointer;
     transition: all 0.2s ease;
   }
-  .mic-btn:hover {
+  .mic-btn:hover,
+  .mic-btn.recording {
     background: var(--inspire-blue);
     color: var(--white);
     transform: scale(1.04);
   }
-  .mic-icon { font-size: 44px; line-height: 1; }
+  .mic-icon { font-size: 42px; line-height: 1; }
   .mic-label { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+
+  /* Auto-Graded Speaking Challenge UI */
+  .prompt-card {
+    border: 2px solid var(--inspire-blue);
+    background: var(--inspire-blue-soft);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    text-align: left;
+  }
+  .prompt-topic-text {
+    font-size: clamp(18px, 2.4vw, 24px);
+    font-weight: 800;
+    color: var(--inspire-blue);
+    margin: 6px 0 10px;
+  }
+  .keywords-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .kw-chip {
+    background: var(--white);
+    border: 1.5px solid var(--inspire-blue);
+    color: var(--inspire-blue);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .transcript-box {
+    border: 2px solid var(--inspire-border);
+    background: var(--white);
+    border-radius: 10px;
+    padding: 14px;
+    min-height: 90px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--inspire-blue);
+    margin-top: 14px;
+    user-select: text;
+  }
+  .score-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .score-stat-box {
+    border: 2px solid var(--inspire-blue);
+    background: var(--inspire-blue-soft);
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .score-stat-val {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--inspire-blue);
+  }
+  .score-stat-lbl {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
 
   /* ================= TIMER VIEW ================= */
   #timer-view {
@@ -612,6 +683,7 @@
     .modules-grid { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
     .student-form-grid { grid-template-columns: 1fr; }
     .add-student-btn { width: 100%; }
+    .score-summary-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 600px) {
     .timer-heading { font-size: clamp(16px, 4.5vw, 26px); letter-spacing: .08em; max-width: calc(100% - 140px); }
@@ -700,7 +772,7 @@
         <div class="module-card" onclick="openSpeakingPage()">
           <div class="module-icon">🎙️</div>
           <div class="module-title">Speaking</div>
-          <div class="module-desc">Tasks & speaking timer</div>
+          <div class="module-desc">Auto-graded voice & timer</div>
           <div class="module-tag">Speaking Practice →</div>
         </div>
 
@@ -785,14 +857,15 @@
     <main class="center-main">
       <div class="page-box" style="text-align:center;">
         <h2 class="page-heading">SPEAKING</h2>
-        <p class="page-sub">Click the microphone to open the Speaking Timer or view Speaking tasks</p>
+        <p class="page-sub">Choose auto-graded random topic recording, open the Speaking Timer, or view assigned tasks</p>
 
-        <div style="display:flex; gap:24px; justify-content:center; align-items:center; flex-wrap:wrap;">
-          <button type="button" class="mic-btn" id="micPracticeBtn" aria-label="Practice microphone">
+        <div style="display:flex; gap:20px; justify-content:center; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="mic-btn" id="openAutoSpeakingBtn" aria-label="Auto-graded speaking practice">
             <span class="mic-icon">🎤</span>
-            <span class="mic-label">PRACTICE</span>
+            <span class="mic-label">AUTO-GRADED</span>
           </button>
-          <button type="button" class="action-pill-btn" onclick="openModulePage('Speaking')">Speaking Tasks</button>
+          <button type="button" class="action-pill-btn" id="micPracticeBtn">Speaking Timer</button>
+          <button type="button" class="action-pill-btn secondary" onclick="openModulePage('Speaking')">Speaking Tasks</button>
         </div>
       </div>
     </main>
@@ -800,7 +873,100 @@
     <footer class="site-footer">Designed by: Sergio Barco</footer>
   </section>
 
-  <!-- ================= 4. GRADES PAGE (4 TASKS PER MONTH PER SKILL + 4 SKILLS AVERAGE) ================= -->
+  <!-- ================= 3B. AUTO-GRADED SPEAKING CHALLENGE ================= -->
+  <section id="auto-speaking-view" class="view">
+    <header class="top-header">
+      <div class="header-left">
+        <button type="button" class="ctrl-btn" id="backFromAutoSpeakingBtn">← SPEAKING</button>
+      </div>
+      <div class="header-right">
+        <div class="brand-badge">
+          <img class="brand-logo inspire-logo" alt="INSPIRE COURSES" src="">
+          <div class="brand-text-wrap">
+            <span class="brand-name-main">INSPIRE</span>
+            <span class="brand-name-sub">COURSES</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="center-main">
+      <div class="page-box" style="text-align:center;">
+        <h2 class="page-heading">AUTO-GRADED SPEAKING</h2>
+        <p class="page-sub">Speak in English about the random topic for up to 60 seconds. Your speech is transcribed and scored automatically.</p>
+
+        <div class="prompt-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="task-meta" id="autoTopicCategory">DAILY LIFE</span>
+            <button type="button" class="ctrl-btn" onclick="pickRandomSpeakingPrompt()">NEW RANDOM TOPIC</button>
+          </div>
+          <div class="prompt-topic-text" id="autoTopicQuestion">Tell me about your typical day from morning to night.</div>
+          <div class="keywords-row" id="autoTopicKeywords"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+          <div style="font-size:28px; font-weight:800; letter-spacing:0.08em;" id="autoSpeakClock">01:00</div>
+          <button type="button" class="mic-btn" id="recordAutoBtn">
+            <span class="mic-icon" id="recordAutoIcon">🎙️</span>
+            <span class="mic-label" id="recordAutoLabel">START RECORDING</span>
+          </button>
+          <div id="speechSupportNotice" style="font-size:12px; font-weight:700;"></div>
+        </div>
+
+        <div class="transcript-box" id="autoTranscriptBox">Your spoken English transcript will appear here as you speak...</div>
+
+        <div id="autoAudioPlaybackWrap" style="display:none; margin-top:14px;">
+          <audio id="autoAudioPlayback" controls style="width:100%;"></audio>
+        </div>
+
+        <div id="autoResultsSection" style="display:none;">
+          <div class="score-summary-grid">
+            <div class="score-stat-box">
+              <div class="score-stat-val" id="resTotalScore">0</div>
+              <div class="score-stat-lbl">Final Score / 100</div>
+            </div>
+            <div class="score-stat-box">
+              <div class="score-stat-val" id="resFluencyScore">0/40</div>
+              <div class="score-stat-lbl">Fluency & Words</div>
+            </div>
+            <div class="score-stat-box">
+              <div class="score-stat-val" id="resVocabScore">0/30</div>
+              <div class="score-stat-lbl">Topic Vocabulary</div>
+            </div>
+            <div class="score-stat-box">
+              <div class="score-stat-val" id="resConnectorsScore">0/30</div>
+              <div class="score-stat-lbl">Connectors & Variety</div>
+            </div>
+          </div>
+
+          <p id="autoFeedbackText" style="font-size:13px; font-weight:700; margin:14px 0 0;"></p>
+
+          <!-- Student save-to-grades bar -->
+          <div id="studentSaveGradeBar" class="filter-bar" style="justify-content:center; margin-top:18px; padding-top:14px; border-top:1.5px solid var(--inspire-border);">
+            <div class="field-group">
+              <label for="autoSaveMonthSelect">Month</label>
+              <select id="autoSaveMonthSelect"></select>
+            </div>
+            <div class="field-group">
+              <label for="autoSaveSlotSelect">Class Slot</label>
+              <select id="autoSaveSlotSelect">
+                <option value="1">Class 1 - Task 1</option>
+                <option value="2">Class 2 - Task 2</option>
+                <option value="3">Class 3 - Task 3</option>
+                <option value="4">Class 4 - Task 4</option>
+              </select>
+            </div>
+            <button type="button" class="ctrl-btn primary" style="height:42px; align-self:end;" onclick="saveAutoSpeakingGrade()">SAVE SCORE TO GRADES</button>
+          </div>
+          <div class="status-msg" id="autoSaveStatus" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">Designed by: Sergio Barco</footer>
+  </section>
+
+  <!-- ================= 4. GRADES PAGE ================= -->
   <section id="grades-view" class="view">
     <header class="top-header">
       <div class="header-left">
@@ -1065,14 +1231,64 @@
     displayName: "Sergio"
   };
 
-  const STUDENTS_KEY = "inspire_students_v2";
-  const TASKS_KEY = "inspire_tasks_v2";
-  const GRADES_KEY = "inspire_grades_v2";
+  // Default demo student account so students can test immediately
+  const DEFAULT_STUDENTS = [
+    {
+      displayName: "Student",
+      username: "student",
+      password: "0000",
+      role: "student",
+      streak: 0,
+      lastLoginDate: null
+    }
+  ];
+
+  const STUDENTS_KEY = "inspire_students_v3";
+  const TASKS_KEY = "inspire_tasks_v3";
+  const GRADES_KEY = "inspire_grades_v3";
   const SKILLS = ["Listening", "Speaking", "Reading", "Writing"];
 
   const MONTHS = [
     "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06",
     "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"
+  ];
+
+  const SPEAKING_PROMPTS = [
+    {
+      category: "DAILY ROUTINE",
+      question: "Tell me about your typical day from morning to night.",
+      keywords: ["wake", "morning", "breakfast", "work", "study", "lunch", "dinner", "sleep", "night", "usually"]
+    },
+    {
+      category: "FITNESS & HEALTH",
+      question: "Tell me about your gym day or favorite workout routine.",
+      keywords: ["gym", "workout", "exercise", "weights", "cardio", "run", "training", "water", "muscle", "healthy"]
+    },
+    {
+      category: "FOOD & COOKING",
+      question: "Describe your favorite meal and how you prepare or enjoy it.",
+      keywords: ["food", "meal", "cook", "eat", "delicious", "ingredients", "chicken", "rice", "vegetables", "restaurant"]
+    },
+    {
+      category: "WEEKEND & FREE TIME",
+      question: "What did you do last weekend and what do you like doing in your free time?",
+      keywords: ["weekend", "saturday", "sunday", "friends", "family", "movie", "music", "relax", "went", "played"]
+    },
+    {
+      category: "TRAVEL & PLACES",
+      question: "Describe a memorable trip or a place you would love to visit.",
+      keywords: ["trip", "travel", "visit", "city", "beach", "hotel", "vacation", "place", "flight", "experience"]
+    },
+    {
+      category: "GOALS & FUTURE",
+      question: "Why are you learning English and what are your goals for this year?",
+      keywords: ["english", "learn", "practice", "goal", "job", "future", "improve", "speak", "study", "better"]
+    }
+  ];
+
+  const CONNECTORS = [
+    "because", "then", "after", "usually", "finally", "however",
+    "also", "first", "second", "sometimes", "always", "therefore", "while"
   ];
 
   function getTodayISO() {
@@ -1103,13 +1319,25 @@
     localStorage.setItem(key, JSON.stringify(val));
   }
 
-  let students = loadJSON(STUDENTS_KEY, []);
+  function initStudents() {
+    const stored = loadJSON(STUDENTS_KEY, null);
+    if (!stored || !Array.isArray(stored) || stored.length === 0) {
+      saveJSON(STUDENTS_KEY, DEFAULT_STUDENTS);
+      return [...DEFAULT_STUDENTS];
+    }
+    if (!stored.some(s => s.username.toLowerCase() === "student")) {
+      stored.unshift(...DEFAULT_STUDENTS);
+      saveJSON(STUDENTS_KEY, stored);
+    }
+    return stored;
+  }
+
+  let students = initStudents();
   let tasks = loadJSON(TASKS_KEY, []);
   let gradesMap = loadJSON(GRADES_KEY, {});
   let currentUser = null;
   let activeModuleSkill = "Listening";
 
-  // Request browser notification permission automatically
   function requestNotificationPermissionOnLoad() {
     if ("Notification" in window && Notification.permission === "default") {
       Notification.requestPermission().catch(() => {});
@@ -1122,6 +1350,7 @@
     home: document.getElementById("home-view"),
     module: document.getElementById("module-view"),
     speaking: document.getElementById("speaking-view"),
+    autoSpeaking: document.getElementById("auto-speaking-view"),
     grades: document.getElementById("grades-view"),
     tasks: document.getElementById("tasks-view"),
     students: document.getElementById("students-view"),
@@ -1139,7 +1368,8 @@
     const selects = [
       document.getElementById("moduleMonthSelect"),
       document.getElementById("gradesMonthSelect"),
-      document.getElementById("taskMonthInput")
+      document.getElementById("taskMonthInput"),
+      document.getElementById("autoSaveMonthSelect")
     ];
     selects.forEach(sel => {
       sel.innerHTML = "";
@@ -1196,7 +1426,7 @@
     document.getElementById("streakBadge").textContent = `STREAK: ${currentUser.streak || 1} DAYS`;
   }
 
-  loginForm.addEventListener("submit", async (e) => {
+  loginForm.addEventListener("submit", (e) => {
     e.preventDefault();
     requestNotificationPermissionOnLoad();
 
@@ -1228,6 +1458,7 @@
 
   document.getElementById("logoutBtn").addEventListener("click", () => {
     pauseTimer();
+    stopAutoSpeaking(true);
     currentUser = null;
     usernameInput.value = "";
     passwordInput.value = "";
@@ -1237,12 +1468,247 @@
 
   function goHome() {
     pauseTimer();
+    stopAutoSpeaking(true);
     if (currentUser) applyRoleUI();
     showView("home");
   }
 
   function openSpeakingPage() {
     showView("speaking");
+  }
+
+  // ================= AUTO-GRADED SPEAKING ENGINE =================
+  let currentSpeakingPrompt = SPEAKING_PROMPTS[0];
+  let isRecordingAuto = false;
+  let recognition = null;
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let finalTranscriptText = "";
+  let interimTranscriptText = "";
+  let autoTimerInterval = null;
+  let autoSecondsLeft = 60;
+  let lastAutoScore = null;
+
+  function pickRandomSpeakingPrompt() {
+    const candidates = SPEAKING_PROMPTS.filter(p => p.question !== currentSpeakingPrompt.question);
+    const chosen = candidates[Math.floor(Math.random() * candidates.length)] || SPEAKING_PROMPTS[0];
+    currentSpeakingPrompt = chosen;
+
+    document.getElementById("autoTopicCategory").textContent = chosen.category;
+    document.getElementById("autoTopicQuestion").textContent = chosen.question;
+    document.getElementById("autoTopicKeywords").innerHTML =
+      `<span style="font-size:11px; font-weight:800; margin-right:4px;">SUGGESTED WORDS:</span>` +
+      chosen.keywords.map(k => `<span class="kw-chip">${k}</span>`).join("");
+
+    resetAutoSpeakingUI();
+  }
+
+  function resetAutoSpeakingUI() {
+    finalTranscriptText = "";
+    interimTranscriptText = "";
+    lastAutoScore = null;
+    autoSecondsLeft = 60;
+    document.getElementById("autoSpeakClock").textContent = "01:00";
+    document.getElementById("autoTranscriptBox").textContent =
+      "Your spoken English transcript will appear here as you speak...";
+    document.getElementById("autoResultsSection").style.display = "none";
+    document.getElementById("autoAudioPlaybackWrap").style.display = "none";
+    document.getElementById("recordAutoIcon").textContent = "🎙️";
+    document.getElementById("recordAutoLabel").textContent = "START RECORDING";
+    document.getElementById("recordAutoBtn").classList.remove("recording");
+  }
+
+  document.getElementById("openAutoSpeakingBtn").addEventListener("click", () => {
+    pickRandomSpeakingPrompt();
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    document.getElementById("speechSupportNotice").textContent = SpeechRec
+      ? "Microphone & English Speech Recognition ready."
+      : "Browser speech recognition unavailable. Use Chrome or Edge for automatic transcription.";
+
+    const saveBar = document.getElementById("studentSaveGradeBar");
+    saveBar.style.display = currentUser && currentUser.role === "student" ? "flex" : "none";
+    showView("autoSpeaking");
+  });
+
+  document.getElementById("backFromAutoSpeakingBtn").addEventListener("click", () => {
+    stopAutoSpeaking(true);
+    showView("speaking");
+  });
+
+  document.getElementById("recordAutoBtn").addEventListener("click", () => {
+    if (isRecordingAuto) {
+      stopAutoSpeaking(false);
+    } else {
+      startAutoSpeaking();
+    }
+  });
+
+  async function startAutoSpeaking() {
+    resetAutoSpeakingUI();
+    isRecordingAuto = true;
+
+    const btn = document.getElementById("recordAutoBtn");
+    btn.classList.add("recording");
+    document.getElementById("recordAutoIcon").textContent = "⏹️";
+    document.getElementById("recordAutoLabel").textContent = "STOP & GRADE";
+    document.getElementById("autoTranscriptBox").textContent = "Listening... speak clearly in English.";
+
+    autoSecondsLeft = 60;
+    autoTimerInterval = setInterval(() => {
+      autoSecondsLeft -= 1;
+      const m = Math.floor(Math.max(0, autoSecondsLeft) / 60);
+      const s = Math.max(0, autoSecondsLeft) % 60;
+      document.getElementById("autoSpeakClock").textContent =
+        `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      if (autoSecondsLeft <= 0) {
+        stopAutoSpeaking(false);
+      }
+    }, 1000);
+
+    try {
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (ev) => {
+          if (ev.data.size > 0) audioChunks.push(ev.data);
+        };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          if (audioChunks.length > 0) {
+            const blob = new Blob(audioChunks, { type: "audio/webm" });
+            const audioEl = document.getElementById("autoAudioPlayback");
+            audioEl.src = URL.createObjectURL(blob);
+            document.getElementById("autoAudioPlaybackWrap").style.display = "block";
+          }
+        };
+        mediaRecorder.start();
+      }
+    } catch {}
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRec) {
+      recognition = new SpeechRec();
+      recognition.lang = "en-US";
+      recognition.continuous = true;
+      recognition.interimResults = true;
+
+      recognition.onresult = (event) => {
+        interimTranscriptText = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscriptText += piece + " ";
+          } else {
+            interimTranscriptText += piece;
+          }
+        }
+        const combined = (finalTranscriptText + interimTranscriptText).trim();
+        if (combined) {
+          document.getElementById("autoTranscriptBox").textContent = combined;
+        }
+      };
+
+      recognition.onerror = () => {};
+      recognition.onend = () => {
+        if (isRecordingAuto) {
+          try { recognition.start(); } catch {}
+        }
+      };
+
+      try {
+        recognition.start();
+      } catch {}
+    }
+  }
+
+  function stopAutoSpeaking(silentAbort) {
+    if (!isRecordingAuto && !autoTimerInterval) return;
+    isRecordingAuto = false;
+
+    if (autoTimerInterval) {
+      clearInterval(autoTimerInterval);
+      autoTimerInterval = null;
+    }
+
+    if (recognition) {
+      try { recognition.stop(); } catch {}
+      recognition = null;
+    }
+
+    if (mediaRecorder && mediaRecorder.state !== "inactive") {
+      try { mediaRecorder.stop(); } catch {}
+    }
+
+    const btn = document.getElementById("recordAutoBtn");
+    btn.classList.remove("recording");
+    document.getElementById("recordAutoIcon").textContent = "🎙️";
+    document.getElementById("recordAutoLabel").textContent = "RECORD AGAIN";
+
+    if (silentAbort) return;
+
+    const fullSpeech = (finalTranscriptText + " " + interimTranscriptText).trim();
+    evaluateSpeakingResponse(fullSpeech);
+  }
+
+  function evaluateSpeakingResponse(transcript) {
+    const clean = transcript.toLowerCase().replace(/[^a-z0-9'\s]/g, " ");
+    const words = clean.split(/\s+/).filter(Boolean);
+    const wordCount = words.length;
+
+    const fluencyScore = Math.min(40, Math.round((wordCount / 55) * 40));
+
+    const uniqueWords = new Set(words);
+    const matchedKeywords = currentSpeakingPrompt.keywords.filter(kw => uniqueWords.has(kw));
+    const vocabScore = Math.min(30, Math.round((matchedKeywords.length / 4) * 30));
+
+    const matchedConnectors = CONNECTORS.filter(c => uniqueWords.has(c));
+    const connectorPts = Math.min(18, matchedConnectors.length * 6);
+    const uniqueRatio = wordCount > 0 ? uniqueWords.size / wordCount : 0;
+    const varietyPts = wordCount >= 10 ? Math.min(12, Math.round(uniqueRatio * 18)) : 0;
+    const connectorsScore = Math.min(30, connectorPts + varietyPts);
+
+    const totalScore = wordCount === 0 ? 0 : Math.min(100, fluencyScore + vocabScore + connectorsScore);
+    lastAutoScore = totalScore;
+
+    document.getElementById("resTotalScore").textContent = totalScore;
+    document.getElementById("resFluencyScore").textContent = `${fluencyScore}/40`;
+    document.getElementById("resVocabScore").textContent = `${vocabScore}/30`;
+    document.getElementById("resConnectorsScore").textContent = `${connectorsScore}/30`;
+
+    let feedback = "";
+    if (wordCount === 0) {
+      feedback = "No speech detected. Check your microphone permission and speak clearly in English.";
+    } else if (totalScore >= 85) {
+      feedback = `Excellent fluency (${wordCount} words) and strong use of topic vocabulary (${matchedKeywords.join(", ") || "general terms"}).`;
+    } else if (totalScore >= 65) {
+      feedback = `Good job (${wordCount} words). Try adding more connectors (because, then, usually) and suggested topic words.`;
+    } else {
+      feedback = `Keep practicing (${wordCount} words). Aim for longer sentences using the suggested vocabulary above.`;
+    }
+
+    document.getElementById("autoFeedbackText").textContent = feedback;
+    document.getElementById("autoResultsSection").style.display = "block";
+  }
+
+  function saveAutoSpeakingGrade() {
+    if (!currentUser || currentUser.role !== "student" || lastAutoScore === null) return;
+    const month = document.getElementById("autoSaveMonthSelect").value;
+    const slot = parseInt(document.getElementById("autoSaveSlotSelect").value, 10);
+
+    if (!gradesMap[month]) gradesMap[month] = {};
+    if (!gradesMap[month]["Speaking"]) gradesMap[month]["Speaking"] = {};
+    if (!gradesMap[month]["Speaking"][currentUser.username]) {
+      gradesMap[month]["Speaking"][currentUser.username] = {};
+    }
+
+    gradesMap[month]["Speaking"][currentUser.username][slot] = lastAutoScore;
+    saveJSON(GRADES_KEY, gradesMap);
+
+    showMsg(
+      document.getElementById("autoSaveStatus"),
+      `Score ${lastAutoScore}/100 saved to Speaking (${month} - Class ${slot}).`
+    );
   }
 
   // ================= MODULE TASKS =================
