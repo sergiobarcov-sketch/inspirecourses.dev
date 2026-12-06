@@ -367,7 +367,7 @@
     font-size: 14px;
   }
 
-  /* Students form - wider so ADD STUDENT fits cleanly */
+  /* Students form */
   .student-form-grid {
     display: grid;
     grid-template-columns: 1.3fr 1fr 1fr auto;
@@ -509,7 +509,7 @@
   .mic-icon { font-size: 42px; line-height: 1; }
   .mic-label { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
 
-  /* Auto-Graded Speaking Challenge UI */
+  /* Auto-Graded Speaking, Reading & Writing Challenge UI */
   .prompt-card {
     border: 2px solid var(--inspire-blue);
     background: var(--inspire-blue-soft);
@@ -522,8 +522,114 @@
     font-size: clamp(18px, 2.4vw, 24px);
     font-weight: 800;
     color: var(--inspire-blue);
-    margin: 6px 0 10px;
+    margin: 8px 0 12px;
+    line-height: 1.3;
   }
+  .reading-story-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--inspire-blue);
+    background: var(--white);
+    border: 1.5px solid var(--inspire-border);
+    border-radius: 10px;
+    padding: 18px;
+    margin: 12px 0 4px;
+    user-select: text;
+  }
+  .reading-q-card {
+    border: 1.5px solid var(--inspire-border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: var(--white);
+    text-align: left;
+  }
+  .reading-q-card.is-right {
+    border-color: #1A7F37;
+    background: #F4FBF6;
+  }
+  .reading-q-card.is-wrong {
+    border-color: #C92A2A;
+    background: #FFF6F6;
+  }
+  .reading-q-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--inspire-blue);
+  }
+  .reading-option-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    margin-bottom: 6px;
+    border: 1.5px solid var(--inspire-border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .reading-option-label:hover {
+    background: var(--inspire-blue-soft);
+    border-color: var(--inspire-blue);
+  }
+  .reading-option-label.correct-opt {
+    background: #E8F8EE;
+    border-color: #1A7F37;
+    color: #115524;
+  }
+  .reading-option-label.wrong-opt {
+    background: #FDECEC;
+    border-color: #C92A2A;
+    color: #8A1616;
+  }
+  .writing-fill-input {
+    border: 2px solid var(--inspire-border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--inspire-blue);
+    background: var(--white);
+    width: 100%;
+    max-width: 340px;
+    user-select: text;
+  }
+  .writing-fill-input:focus {
+    outline: none;
+    border-color: var(--inspire-blue);
+  }
+  .writing-answer-note {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .level-pill-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .level-btn {
+    border: 2px solid var(--inspire-blue);
+    background: var(--white);
+    color: var(--inspire-blue);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .level-btn.active,
+  .level-btn:hover {
+    background: var(--inspire-blue);
+    color: var(--white);
+  }
+
   .keywords-row {
     display: flex;
     flex-wrap: wrap;
@@ -786,31 +892,33 @@
         <p class="hero-subtitle">Select a module to begin your session</p>
       </div>
 
-      <!-- Exact order: Listening, Speaking, Reading, Writing -->
+      <!-- Exact order: Listening, Speaking, Reading, Writing (direct exercise access) -->
       <div class="modules-grid">
         <div class="module-card" onclick="openModulePage('Listening')">
           <div class="module-icon">🎧</div>
           <div class="module-title">Listening</div>
-          <div class="module-desc">Audio & video tasks</div>
+          <div class="module-desc">Audio & video practice</div>
         </div>
 
-        <div class="module-card" onclick="openSpeakingPage()">
+        <div class="module-card" onclick="openAutoSpeakingDirect()">
           <div class="module-icon">🎙️</div>
           <div class="module-title">Speaking</div>
-          <div class="module-desc">Auto-graded voice & timer</div>
-          <div class="module-tag">Speaking Practice →</div>
+          <div class="module-desc">1,440+ topics & voice grading</div>
+          <div class="module-tag">Start Speaking →</div>
         </div>
 
-        <div class="module-card" onclick="openModulePage('Reading')">
+        <div class="module-card" onclick="openAutoReadingDirect()">
           <div class="module-icon">📖</div>
           <div class="module-title">Reading</div>
-          <div class="module-desc">Reading tasks & texts</div>
+          <div class="module-desc">12,000+ fun stories (A1–C1)</div>
+          <div class="module-tag">Start Reading →</div>
         </div>
 
-        <div class="module-card" onclick="openModulePage('Writing')">
+        <div class="module-card" onclick="openAutoWritingDirect()">
           <div class="module-icon">✍️</div>
           <div class="module-title">Writing</div>
-          <div class="module-desc">Written tasks & responses</div>
+          <div class="module-desc">12,000+ 10-question tense sets</div>
+          <div class="module-tag">Start Writing →</div>
         </div>
       </div>
 
@@ -825,12 +933,11 @@
     <footer class="site-footer">Designed by: Sergio Barco</footer>
   </section>
 
-  <!-- ================= 2. MODULE PAGE (LISTENING / SPEAKING / READING / WRITING TASKS) ================= -->
+  <!-- ================= 2. MODULE PAGE (LISTENING TASKS) ================= -->
   <section id="module-view" class="view">
     <header class="top-header">
       <div class="header-left">
         <button type="button" class="ctrl-btn" onclick="goHome()">← HOME</button>
-        <button type="button" class="ctrl-btn primary" id="moduleSpeakingTimerBtn" style="display:none;" onclick="showView('timer')">OPEN TIMER</button>
       </div>
       <div class="header-right">
         <div class="brand-badge">
@@ -846,7 +953,7 @@
     <main class="center-main">
       <div class="page-box">
         <h2 class="page-heading" id="module-page-title">LISTENING</h2>
-        <p class="page-sub" id="module-page-desc">Assigned tasks and activities for this skill.</p>
+        <p class="page-sub" id="module-page-desc">Audio & video practice exercises.</p>
 
         <div class="filter-bar">
           <div class="field-group">
@@ -862,8 +969,8 @@
     <footer class="site-footer">Designed by: Sergio Barco</footer>
   </section>
 
-  <!-- ================= 3. SPEAKING PRACTICE PAGE ================= -->
-  <section id="speaking-view" class="view">
+  <!-- ================= 2C. AUTO-GRADED READING COMPREHENSION CHALLENGE ================= -->
+  <section id="auto-reading-view" class="view">
     <header class="top-header">
       <div class="header-left">
         <button type="button" class="ctrl-btn" onclick="goHome()">← HOME</button>
@@ -880,17 +987,130 @@
     </header>
 
     <main class="center-main">
-      <div class="page-box" style="text-align:center;">
-        <h2 class="page-heading">SPEAKING</h2>
-        <p class="page-sub">Choose auto-graded random topic recording, open the Speaking Timer, or view assigned tasks</p>
+      <div class="page-box">
+        <h2 class="page-heading">READING COMPREHENSION</h2>
+        <p class="page-sub" id="readingBankSubtitle">Choose your CEFR level (A1–C1), read the fun story, and answer the 5 questions below.</p>
 
-        <div style="display:flex; gap:20px; justify-content:center; align-items:center; flex-wrap:wrap;">
-          <button type="button" class="mic-btn" id="openAutoSpeakingBtn" aria-label="Auto-graded speaking practice">
-            <span class="mic-icon">🎤</span>
-            <span class="mic-label">AUTO-GRADED</span>
-          </button>
-          <button type="button" class="action-pill-btn" id="micPracticeBtn">Speaking Timer</button>
-          <button type="button" class="action-pill-btn secondary" onclick="openModulePage('Speaking')">Speaking Tasks</button>
+        <div class="filter-bar" style="justify-content:space-between;">
+          <div class="level-pill-group" id="readingLevelButtons">
+            <button type="button" class="level-btn active" data-lvl="A1" onclick="selectReadingLevel('A1')">A1</button>
+            <button type="button" class="level-btn" data-lvl="A2" onclick="selectReadingLevel('A2')">A2</button>
+            <button type="button" class="level-btn" data-lvl="B1" onclick="selectReadingLevel('B1')">B1</button>
+            <button type="button" class="level-btn" data-lvl="B2" onclick="selectReadingLevel('B2')">B2</button>
+            <button type="button" class="level-btn" data-lvl="C1" onclick="selectReadingLevel('C1')">C1</button>
+          </div>
+          <button type="button" class="ctrl-btn primary" onclick="loadNewReadingPassage()">NEW FUN STORY</button>
+        </div>
+
+        <div class="prompt-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span class="task-meta" id="readingLevelBadge">LEVEL: A1</span>
+              <span class="task-meta" id="readingStoryCounter">STORY #1 / 2400</span>
+            </div>
+            <span class="task-meta" id="readingGenreBadge">FUN STORY</span>
+          </div>
+          <div class="prompt-topic-text" id="readingStoryTitle">The Cat Who Wanted Coffee</div>
+          <div class="reading-story-text" id="readingStoryBody"></div>
+        </div>
+
+        <div id="readingQuestionsContainer"></div>
+
+        <button type="button" class="primary-action-btn" id="submitReadingBtn" onclick="gradeReadingQuiz()">CHECK MY 5 ANSWERS</button>
+        <div class="status-msg" id="readingValidationMsg" style="margin-top:12px;"></div>
+
+        <div id="readingResultsSection" style="display:none; margin-top:18px;">
+          <div class="score-summary-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="score-stat-box">
+              <div class="score-stat-val" id="readResScore">0</div>
+              <div class="score-stat-lbl">Final Score / 100</div>
+            </div>
+            <div class="score-stat-box">
+              <div class="score-stat-val" id="readResCorrect">0/5</div>
+              <div class="score-stat-lbl">Correct Answers</div>
+            </div>
+            <div class="score-stat-box">
+              <div class="score-stat-val" id="readResLevel">A1</div>
+              <div class="score-stat-lbl">CEFR Level</div>
+            </div>
+          </div>
+
+          <div class="task-card" style="margin-top:14px; background:var(--white); border:2px solid var(--inspire-blue);">
+            <div style="font-size:11px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:4px;">FEEDBACK (SIMPLE ENGLISH A1–A2)</div>
+            <p id="readingFeedbackText" style="margin:0; font-size:15px; font-weight:700; line-height:1.5;"></p>
+          </div>
+          <div class="status-msg" id="readAutoSaveNotice" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">Designed by: Sergio Barco</footer>
+  </section>
+
+  <!-- ================= 2D. AUTO-GRADED WRITING TENSE PRACTICE (10 QUESTIONS PER SET) ================= -->
+  <section id="auto-writing-view" class="view">
+    <header class="top-header">
+      <div class="header-left">
+        <button type="button" class="ctrl-btn" onclick="goHome()">← HOME</button>
+      </div>
+      <div class="header-right">
+        <div class="brand-badge">
+          <img class="brand-logo inspire-logo" alt="INSPIRE COURSES" src="">
+          <div class="brand-text-wrap">
+            <span class="brand-name-main">INSPIRE</span>
+            <span class="brand-name-sub">COURSES</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="center-main">
+      <div class="page-box">
+        <h2 class="page-heading">WRITING — VERB TENSES</h2>
+        <p class="page-sub" id="writingBankSubtitle">Select the verb tense you want to practice, read the instruction, and complete all 10 sentences (+ affirmative, - negative, ? question).</p>
+
+        <div class="filter-bar" style="justify-content:space-between;">
+          <div class="field-group" style="min-width:260px; flex:1; max-width:380px;">
+            <label for="writingTenseSelect">Select Verb Tense</label>
+            <select id="writingTenseSelect" onchange="loadNewWritingExercise()"></select>
+          </div>
+          <button type="button" class="ctrl-btn primary" style="height:42px; align-self:end;" onclick="loadNewWritingExercise()">NEW 10-Q SET</button>
+        </div>
+
+        <div class="prompt-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="task-meta" id="writingTenseBadge">VERB BE (PRESENT)</span>
+            <span class="task-meta" id="writingSetCounter">SET #1 / 1000 · 10 QUESTIONS</span>
+          </div>
+          <div class="prompt-topic-text" id="writingInstructionText">Complete using the correct present form of verb be (am, is, are, am not, isn't, aren't) for affirmative (+), negative (-), and question (?) sentences.</div>
+        </div>
+
+        <div id="writingQuestionsContainer"></div>
+
+        <button type="button" class="primary-action-btn" id="submitWritingBtn" onclick="gradeWritingQuiz()">CHECK MY 10 ANSWERS</button>
+        <div class="status-msg" id="writingValidationMsg" style="margin-top:12px;"></div>
+
+        <div id="writingResultsSection" style="display:none; margin-top:18px;">
+          <div class="score-summary-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="score-stat-box">
+              <div class="score-stat-val" id="writeResScore">0</div>
+              <div class="score-stat-lbl">Final Score / 100</div>
+            </div>
+            <div class="score-stat-box">
+              <div class="score-stat-val" id="writeResCorrect">0/10</div>
+              <div class="score-stat-lbl">Correct Sentences</div>
+            </div>
+            <div class="score-stat-box">
+              <div class="score-stat-val" id="writeResTense">VERB BE (PRESENT)</div>
+              <div class="score-stat-lbl">Verb Tense</div>
+            </div>
+          </div>
+
+          <div class="task-card" style="margin-top:14px; background:var(--white); border:2px solid var(--inspire-blue);">
+            <div style="font-size:11px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:4px;">FEEDBACK (SIMPLE ENGLISH A1–A2)</div>
+            <p id="writingFeedbackText" style="margin:0; font-size:15px; font-weight:700; line-height:1.5;"></p>
+          </div>
+          <div class="status-msg" id="writeAutoSaveNotice" style="margin-top:10px;"></div>
         </div>
       </div>
     </main>
@@ -902,7 +1122,8 @@
   <section id="auto-speaking-view" class="view">
     <header class="top-header">
       <div class="header-left">
-        <button type="button" class="ctrl-btn" id="backFromAutoSpeakingBtn">← SPEAKING</button>
+        <button type="button" class="ctrl-btn" id="backFromAutoSpeakingHomeBtn">← HOME</button>
+        <button type="button" class="ctrl-btn" id="openSpeakingTimerFromAutoBtn">TIMER</button>
       </div>
       <div class="header-right">
         <div class="brand-badge">
@@ -918,11 +1139,14 @@
     <main class="center-main">
       <div class="page-box" style="text-align:center;">
         <h2 class="page-heading">AUTO-GRADED SPEAKING</h2>
-        <p class="page-sub">Choose your practice time (MM:SS up to 59:59) and speak in English about the random topic.</p>
+        <p class="page-sub" id="autoBankSubtitle">Choose your practice time (MM:SS up to 59:59) and speak in English about the topic. Reference words are optional inspiration only.</p>
 
         <div class="prompt-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-            <span class="task-meta" id="autoTopicCategory">DAILY LIFE</span>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span class="task-meta" id="autoTopicCategory">DAILY ROUTINE</span>
+              <span class="task-meta" id="autoTopicCounter">TOPIC #1 / 1440</span>
+            </div>
             <button type="button" class="ctrl-btn" onclick="pickRandomSpeakingPrompt()">NEW RANDOM TOPIC</button>
           </div>
           <div class="prompt-topic-text" id="autoTopicQuestion">Tell me about your typical day from morning to night.</div>
@@ -963,8 +1187,8 @@
               <div class="score-stat-lbl">Fluency & Words</div>
             </div>
             <div class="score-stat-box">
-              <div class="score-stat-val" id="resVocabScore">0/30</div>
-              <div class="score-stat-lbl">Topic Vocabulary</div>
+              <div class="score-stat-val" id="resTopicScore">0/30</div>
+              <div class="score-stat-lbl">Topic Relevance</div>
             </div>
             <div class="score-stat-box">
               <div class="score-stat-val" id="resConnectorsScore">0/30</div>
@@ -973,25 +1197,7 @@
           </div>
 
           <p id="autoFeedbackText" style="font-size:13px; font-weight:700; margin:14px 0 0;"></p>
-
-          <!-- Student save-to-grades bar -->
-          <div id="studentSaveGradeBar" class="filter-bar" style="justify-content:center; margin-top:18px; padding-top:14px; border-top:1.5px solid var(--inspire-border);">
-            <div class="field-group">
-              <label for="autoSaveMonthSelect">Month</label>
-              <select id="autoSaveMonthSelect"></select>
-            </div>
-            <div class="field-group">
-              <label for="autoSaveSlotSelect">Class Slot</label>
-              <select id="autoSaveSlotSelect">
-                <option value="1">Class 1 - Task 1</option>
-                <option value="2">Class 2 - Task 2</option>
-                <option value="3">Class 3 - Task 3</option>
-                <option value="4">Class 4 - Task 4</option>
-              </select>
-            </div>
-            <button type="button" class="ctrl-btn primary" style="height:42px; align-self:end;" onclick="saveAutoSpeakingGrade()">SAVE SCORE TO GRADES</button>
-          </div>
-          <div class="status-msg" id="autoSaveStatus" style="margin-top:10px;"></div>
+          <div class="status-msg" id="autoSaveStatus" style="margin-top:12px;"></div>
         </div>
       </div>
     </main>
@@ -1285,44 +1491,6 @@
     "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"
   ];
 
-  const SPEAKING_PROMPTS = [
-    {
-      category: "DAILY ROUTINE",
-      question: "Tell me about your typical day from morning to night.",
-      keywords: ["wake", "morning", "breakfast", "work", "study", "lunch", "dinner", "sleep", "night", "usually"]
-    },
-    {
-      category: "FITNESS & HEALTH",
-      question: "Tell me about your gym day or favorite workout routine.",
-      keywords: ["gym", "workout", "exercise", "weights", "cardio", "run", "training", "water", "muscle", "healthy"]
-    },
-    {
-      category: "FOOD & COOKING",
-      question: "Describe your favorite meal and how you prepare or enjoy it.",
-      keywords: ["food", "meal", "cook", "eat", "delicious", "ingredients", "chicken", "rice", "vegetables", "restaurant"]
-    },
-    {
-      category: "WEEKEND & FREE TIME",
-      question: "What did you do last weekend and what do you like doing in your free time?",
-      keywords: ["weekend", "saturday", "sunday", "friends", "family", "movie", "music", "relax", "went", "played"]
-    },
-    {
-      category: "TRAVEL & PLACES",
-      question: "Describe a memorable trip or a place you would love to visit.",
-      keywords: ["trip", "travel", "visit", "city", "beach", "hotel", "vacation", "place", "flight", "experience"]
-    },
-    {
-      category: "GOALS & FUTURE",
-      question: "Why are you learning English and what are your goals for this year?",
-      keywords: ["english", "learn", "practice", "goal", "job", "future", "improve", "speak", "study", "better"]
-    }
-  ];
-
-  const CONNECTORS = [
-    "because", "then", "after", "usually", "finally", "however",
-    "also", "first", "second", "sometimes", "always", "therefore", "while"
-  ];
-
   function getTodayISO() {
     const now = new Date();
     const y = now.getFullYear();
@@ -1370,6 +1538,1269 @@
   let currentUser = null;
   let activeModuleSkill = "Listening";
 
+  function autoSaveStudentSkillScore(skill, scoreValue) {
+    if (!currentUser || currentUser.role !== "student") return null;
+    const month = getTodayISO().slice(0, 7);
+    if (!gradesMap[month]) gradesMap[month] = {};
+    if (!gradesMap[month][skill]) gradesMap[month][skill] = {};
+    if (!gradesMap[month][skill][currentUser.username]) {
+      gradesMap[month][skill][currentUser.username] = {};
+    }
+
+    const userSlots = gradesMap[month][skill][currentUser.username];
+    let targetSlot = 1;
+    for (let s = 1; s <= 4; s++) {
+      if (userSlots[s] === undefined || userSlots[s] === "") {
+        targetSlot = s;
+        break;
+      }
+      if (s === 4) targetSlot = 4;
+    }
+
+    userSlots[targetSlot] = Number(scoreValue);
+    saveJSON(GRADES_KEY, gradesMap);
+    return `Auto-saved ${scoreValue}/100 to ${skill} (${month} · Task ${targetSlot}).`;
+  }
+
+  // ================= 1,440+ SPEAKING TOPICS GENERATOR =================
+  function buildThousandPlusSpeakingBank() {
+    const categories = [
+      {
+        category: "DAILY ROUTINE",
+        subjects: [
+          "your typical weekday routine",
+          "your morning habits before starting work or school",
+          "how you organize your afternoon and evening",
+          "your ideal lazy Sunday morning",
+          "how you prepare for a busy week",
+          "your bedtime routine and how you unwind",
+          "the busiest day of your week",
+          "how your daily schedule changed this year",
+          "a habit you do every single day without fail",
+          "your favorite part of the day and why"
+        ],
+        angles: [
+          "Describe what happens step by step",
+          "Explain what you enjoy most and what you would change",
+          "Compare how it looks now versus two years ago",
+          "Give examples of the times and activities involved",
+          "Talk about who you usually share those moments with",
+          "Explain how it affects your energy and mood",
+          "Describe what happens when something unexpected interrupts it",
+          "Share tips for someone trying to build a similar routine",
+          "Mention the small details that make it special",
+          "Explain why this routine works well for you",
+          "Describe how you feel at the start and end of it",
+          "Tell a short story about a memorable day like this"
+        ],
+        topicTerms: ["day", "morning", "afternoon", "evening", "night", "wake", "woke", "breakfast", "lunch", "dinner", "eat", "ate", "work", "study", "school", "home", "sleep", "slept", "bed", "routine", "habit", "hour", "time", "schedule", "busy", "relax"],
+        referenceWords: ["wake up", "breakfast", "schedule", "afternoon", "evening", "routine", "unwind"]
+      },
+      {
+        category: "FITNESS & HEALTH",
+        subjects: [
+          "your gym day or favorite workout routine",
+          "a sport or physical activity you enjoy practicing",
+          "how you stay active during a busy week",
+          "the importance of sleep, hydration, and recovery",
+          "an outdoor exercise activity you like doing",
+          "how you motivate yourself to exercise on tired days",
+          "your favorite way to relieve stress physically",
+          "a fitness goal you want to achieve soon",
+          "healthy habits you try to maintain every month",
+          "playing team sports versus working out alone"
+        ],
+        angles: [
+          "Describe what you do from warm-up to cool-down",
+          "Explain how you feel before, during, and after",
+          "Compare indoor training with exercising outdoors",
+          "Give advice to a beginner who wants to start",
+          "Talk about the challenges and how you overcome them",
+          "Explain why consistency matters more than intensity",
+          "Describe your favorite music or environment while training",
+          "Mention how your energy levels improve afterward",
+          "Share a memorable experience from a game or workout",
+          "Explain what makes a routine fun and sustainable",
+          "Describe how you balance exercise with rest",
+          "Talk about how your health habits evolved over time"
+        ],
+        topicTerms: ["gym", "workout", "exercise", "train", "training", "weight", "weights", "cardio", "run", "running", "jog", "lift", "lifting", "stretch", "stretching", "sweat", "fit", "fitness", "health", "healthy", "muscle", "muscles", "sport", "soccer", "play", "water", "rest", "energy", "body"],
+        referenceWords: ["gym", "workout", "exercise", "weights", "cardio", "training", "healthy", "energy"]
+      },
+      {
+        category: "FOOD & COOKING",
+        subjects: [
+          "your favorite homemade meal",
+          "a traditional dish from your city or country",
+          "a restaurant or street food spot you love",
+          "a meal you know how to cook well",
+          "your favorite breakfast foods and drinks",
+          "trying an unusual or new food for the first time",
+          "how you choose between cooking at home and eating out",
+          "the perfect dinner for a family celebration",
+          "healthy snacks you enjoy during the day",
+          "a dessert or sweet treat you can never resist"
+        ],
+        angles: [
+          "Describe the ingredients, flavors, and textures",
+          "Explain step by step how it is prepared or served",
+          "Talk about who you love sharing this meal with",
+          "Describe the smell and presentation when it arrives",
+          "Explain why it reminds you of a special memory",
+          "Compare homemade versions with restaurant versions",
+          "Share when and how often you usually eat it",
+          "Explain what drink pairs best with it",
+          "Describe what makes this dish stand out from others",
+          "Tell about a funny or memorable moment while cooking",
+          "Explain why a visitor should definitely try it",
+          "Describe how you would customize it to your taste"
+        ],
+        topicTerms: ["food", "meal", "eat", "ate", "cook", "cooking", "bake", "baking", "dish", "taste", "tastes", "tasty", "delicious", "flavor", "ingredient", "ingredients", "recipe", "kitchen", "restaurant", "hungry", "sweet", "spicy", "salty", "drink", "coffee", "tea", "chicken", "meat", "vegetables", "fruit"],
+        referenceWords: ["ingredients", "delicious", "flavor", "cook", "restaurant", "homemade", "taste"]
+      },
+      {
+        category: "WEEKEND & FREE TIME",
+        subjects: [
+          "what you did last weekend",
+          "your ideal relaxing weekend with no obligations",
+          "how you spend a rainy Saturday afternoon",
+          "hanging out with friends in your free time",
+          "a hobby that helps you disconnect from screens",
+          "spending quality time with family on weekends",
+          "exploring local parks, markets, or events on Sunday",
+          "your favorite Friday night activity after a long week",
+          "a new hobby or skill you want to try soon",
+          "how you balance chores and fun on the weekend"
+        ],
+        angles: [
+          "Tell the story in chronological order",
+          "Explain why this activity recharges your batteries",
+          "Compare a quiet weekend at home with a busy weekend out",
+          "Describe the places you go and the atmosphere there",
+          "Talk about the people who make it enjoyable",
+          "Explain what you look forward to most all week",
+          "Describe a spontaneous plan that turned out great",
+          "Mention how you plan ahead or keep things flexible",
+          "Share what makes a weekend feel truly memorable",
+          "Explain how your free-time interests have changed",
+          "Describe the best weekend you had recently",
+          "Give ideas for an affordable and fun weekend"
+        ],
+        topicTerms: ["weekend", "saturday", "sunday", "friday", "free", "time", "hobby", "hobbies", "friend", "friends", "family", "go", "went", "play", "played", "watch", "watched", "movie", "movies", "music", "game", "games", "relax", "rest", "park", "outing", "fun", "enjoy"],
+        referenceWords: ["weekend", "saturday", "sunday", "friends", "relax", "hobby", "enjoy"]
+      },
+      {
+        category: "TRAVEL & PLACES",
+        subjects: [
+          "a memorable trip you took with family or friends",
+          "a beach or coastal town you enjoyed visiting",
+          "a city you would love to explore in the future",
+          "your favorite place in your own city or neighborhood",
+          "a road trip or long journey by bus, car, or plane",
+          "what you always pack when going on vacation",
+          "visiting historical landmarks, museums, or ruins",
+          "a mountain, forest, or nature destination you like",
+          "the best hotel, cabin, or place you have stayed at",
+          "traveling with a strict itinerary versus exploring freely"
+        ],
+        angles: [
+          "Describe what you saw, heard, and experienced there",
+          "Explain what surprised you most about the place",
+          "Talk about the local food, weather, and people",
+          "Share a funny or unexpected moment from the journey",
+          "Explain why you would recommend this destination",
+          "Compare visiting during high season versus quiet months",
+          "Describe how you got there and how long you stayed",
+          "Talk about the photos or souvenirs you kept",
+          "Explain what you learned from visiting that place",
+          "Describe what you would do differently next time",
+          "Explain how this trip changed your perspective",
+          "Share your dream plan if you had two free weeks"
+        ],
+        topicTerms: ["trip", "travel", "traveling", "travelling", "visit", "visited", "visiting", "place", "places", "city", "cities", "town", "country", "beach", "mountain", "mountains", "hotel", "vacation", "holiday", "flight", "fly", "flew", "bus", "car", "drive", "drove", "tour", "explore", "experience", "weather"],
+        referenceWords: ["trip", "travel", "visit", "destination", "beach", "city", "vacation", "explore"]
+      },
+      {
+        category: "GOALS & FUTURE",
+        subjects: [
+          "why you are learning English right now",
+          "your main personal or professional goals for this year",
+          "where you see yourself five years from today",
+          "a skill you are currently working hard to improve",
+          "a dream project or business idea you would like to build",
+          "how speaking English opens new opportunities for you",
+          "a challenge you want to conquer before the year ends",
+          "how you stay motivated when progress feels slow",
+          "the kind of lifestyle you want to create in the future",
+          "a milestone you recently achieved and felt proud of"
+        ],
+        angles: [
+          "Explain the steps you are taking every week",
+          "Describe how your life will look once you achieve it",
+          "Talk about who inspires or supports you along the way",
+          "Explain the biggest obstacle and how you plan to solve it",
+          "Compare your current mindset with how you thought last year",
+          "Describe the daily habits that support this goal",
+          "Explain why this goal is personally meaningful to you",
+          "Share how you celebrate small wins on the journey",
+          "Talk about what motivated you to begin in the first place",
+          "Explain what advice you would give to someone with the same goal",
+          "Describe what success means to you in practical terms",
+          "Outline your plan for the next three months"
+        ],
+        topicTerms: ["english", "language", "learn", "learning", "learned", "practice", "practicing", "goal", "goals", "plan", "plans", "future", "year", "career", "job", "work", "improve", "better", "speak", "speaking", "understand", "dream", "dreams", "succeed", "success", "study"],
+        referenceWords: ["english", "practice", "goal", "future", "improve", "career", "success"]
+      },
+      {
+        category: "WORK & STUDY",
+        subjects: [
+          "what you do at work or in your classes",
+          "a project or assignment you really enjoyed completing",
+          "working in a team versus working independently",
+          "how you stay organized when you have many deadlines",
+          "a teacher, mentor, or colleague who helped you grow",
+          "the best environment for you to concentrate and study",
+          "learning online versus learning in a classroom",
+          "a difficult problem you solved at work or school",
+          "tools or apps that help you stay productive",
+          "your dream job or ideal workplace culture"
+        ],
+        angles: [
+          "Describe your typical tasks and responsibilities",
+          "Explain what makes a project successful",
+          "Compare working in the morning versus late at night",
+          "Give examples of strategies that keep you focused",
+          "Talk about what you enjoy most about what you do",
+          "Explain how you handle stress during busy periods",
+          "Describe what skills are most important in your field",
+          "Share a lesson you learned from a mistake",
+          "Explain how communication improves teamwork",
+          "Describe what motivates you to do high-quality work",
+          "Talk about how technology changed the way you work or study",
+          "Explain what you want to learn next in your field"
+        ],
+        topicTerms: ["work", "working", "job", "office", "study", "studying", "class", "classes", "teacher", "student", "team", "project", "task", "tasks", "meeting", "deadline", "computer", "learn", "skill", "skills", "focus", "productive", "career", "business"],
+        referenceWords: ["work", "study", "team", "project", "focus", "skills", "deadline"]
+      },
+      {
+        category: "TECHNOLOGY & APPS",
+        subjects: [
+          "the apps you use most on your phone every day",
+          "how smartphones have changed daily communication",
+          "your opinion on social media and screen time",
+          "using technology to learn languages and new skills",
+          "a gadget or device you could not live without",
+          "online shopping versus visiting physical stores",
+          "how artificial intelligence is changing work and study",
+          "taking a digital detox away from phones and computers",
+          "watching videos and podcasts to learn English",
+          "how people stayed in touch before smartphones existed"
+        ],
+        angles: [
+          "Explain the main advantages and disadvantages",
+          "Describe how you use it in your daily life",
+          "Compare how things worked ten years ago with today",
+          "Give examples of good habits for healthy tech use",
+          "Explain how it saves you time or helps you organize",
+          "Talk about a feature you find super useful",
+          "Describe when technology can become a distraction",
+          "Share your rules for balancing online and offline life",
+          "Explain why certain apps become so popular",
+          "Describe what future technology you would love to see",
+          "Talk about how it helps you stay connected with others",
+          "Explain whether you prefer mobile phones or computers"
+        ],
+        topicTerms: ["phone", "smartphone", "app", "apps", "technology", "internet", "online", "computer", "laptop", "screen", "social", "media", "video", "videos", "message", "messages", "digital", "device", "website", "ai", "tool", "tools", "download", "music"],
+        referenceWords: ["smartphone", "apps", "internet", "online", "screen time", "digital", "device"]
+      },
+      {
+        category: "MOVIES, MUSIC & BOOKS",
+        subjects: [
+          "your favorite movie or TV series of all time",
+          "the type of music you listen to while working or relaxing",
+          "a book, story, or podcast that left a strong impression",
+          "watching movies in English with subtitles",
+          "going to the cinema versus watching at home",
+          "a concert, live show, or festival you enjoyed",
+          "a fictional character you find inspiring or funny",
+          "how music changes your mood during the day",
+          "recommending a great series to a friend",
+          "stories based on true events versus pure fiction"
+        ],
+        angles: [
+          "Summarize the plot or style without spoiling the ending",
+          "Explain why it connects with you emotionally",
+          "Describe the atmosphere, soundtrack, or main characters",
+          "Compare watching alone versus watching with friends",
+          "Talk about when you first discovered it",
+          "Explain how it helps you practice English vocabulary",
+          "Describe the best scene or moment you remember",
+          "Share what genres you usually avoid and why",
+          "Explain what makes a story unforgettable",
+          "Describe your ideal movie night setup at home",
+          "Talk about an artist or author you admire",
+          "Explain why other people should check it out"
+        ],
+        topicTerms: ["movie", "movies", "film", "series", "show", "watch", "watching", "music", "song", "songs", "listen", "listening", "book", "books", "read", "reading", "story", "stories", "character", "actor", "cinema", "concert", "artist", "episode", "favorite"],
+        referenceWords: ["movie", "series", "music", "book", "story", "character", "soundtrack"]
+      },
+      {
+        category: "CHILDHOOD & MEMORIES",
+        subjects: [
+          "your favorite game or toy when you were a child",
+          "a happy memory from your elementary school years",
+          "a family tradition you remember from growing up",
+          "your best childhood friend and what you did together",
+          "a birthday or holiday celebration you will never forget",
+          "what you wanted to be when you grew up",
+          "visiting your grandparents or relatives as a kid",
+          "a funny mistake or adventure from your childhood",
+          "how neighborhoods and kids' games have changed",
+          "a teacher from your childhood who inspired you"
+        ],
+        angles: [
+          "Describe the place, people, and details you remember",
+          "Explain why that memory still makes you smile",
+          "Compare childhood then with how kids grow up today",
+          "Tell the story from beginning to end",
+          "Talk about the lessons you learned from that experience",
+          "Describe the sights, sounds, or foods from that time",
+          "Explain how it shaped who you are today",
+          "Mention who was with you and what you talked about",
+          "Describe what made that day feel magical",
+          "Share whether you still keep any photos or objects from then",
+          "Explain how your perspective changed as you grew older",
+          "Describe what you miss most about those years"
+        ],
+        topicTerms: ["childhood", "kid", "kids", "child", "young", "memory", "memories", "remember", "school", "family", "grandparents", "parents", "friend", "friends", "game", "games", "play", "played", "toy", "birthday", "tradition", "grew", "past", "years"],
+        referenceWords: ["childhood", "remember", "school", "family", "tradition", "games", "growing up"]
+      },
+      {
+        category: "SHOPPING & MONEY",
+        subjects: [
+          "smart habits for saving money every month",
+          "the best purchase you made recently",
+          "shopping at local markets versus big malls",
+          "how you decide if something is worth buying",
+          "buying experiences like travel versus buying material things",
+          "a gift you loved giving or receiving",
+          "how you budget for food, fun, and bills",
+          "impulse buying and how to avoid it",
+          "supporting small local businesses in your community",
+          "what you would do if you won a free shopping spree"
+        ],
+        angles: [
+          "Explain your thought process before spending money",
+          "Describe the item or experience and why you value it",
+          "Compare prices, quality, and convenience",
+          "Give practical tips for managing a monthly budget",
+          "Talk about a time you found a great deal or discount",
+          "Explain why quality often beats buying cheap things",
+          "Describe the atmosphere of your favorite place to shop",
+          "Share how your spending habits matured over time",
+          "Explain what makes a gift truly thoughtful",
+          "Describe how you prioritize needs over wants",
+          "Talk about whether you prefer cash or digital payments",
+          "Explain how saving gives you peace of mind"
+        ],
+        topicTerms: ["money", "save", "saving", "buy", "buying", "bought", "shop", "shopping", "store", "market", "mall", "price", "prices", "cheap", "expensive", "budget", "pay", "gift", "quality", "spend", "spending", "deal", "discount", "local"],
+        referenceWords: ["money", "save", "shopping", "budget", "quality", "market", "purchase"]
+      },
+      {
+        category: "CITY LIFE & NATURE",
+        subjects: [
+          "living in a big busy city versus a quiet small town",
+          "your favorite season of the year and its weather",
+          "ways people can take better care of the environment",
+          "traffic, public transportation, and getting around your city",
+          "a park, forest, or green area where you enjoy walking",
+          "animals and pets and why people love having them",
+          "how weather affects your daily plans and mood",
+          "what makes a neighborhood friendly and safe",
+          "recycling, saving water, and reducing plastic at home",
+          "watching a sunrise, sunset, or starry night outdoors"
+        ],
+        angles: [
+          "Compare the pros and cons of both options",
+          "Describe the sounds, colors, and atmosphere in detail",
+          "Explain small actions anyone can do every day",
+          "Talk about your personal experience in your own area",
+          "Describe how things change throughout the year",
+          "Explain why spending time in nature is important",
+          "Share a memorable outdoor moment",
+          "Describe what you would improve in your community",
+          "Talk about the clothes and activities fit for that weather",
+          "Explain how city life and nature can complement each other",
+          "Describe your favorite place to walk and think",
+          "Give examples of positive changes you have noticed"
+        ],
+        topicTerms: ["city", "town", "nature", "park", "trees", "weather", "rain", "sun", "sunny", "cold", "hot", "season", "summer", "winter", "spring", "environment", "clean", "water", "traffic", "bus", "walk", "walking", "street", "neighborhood", "pet", "dog", "cat", "outdoor"],
+        referenceWords: ["city", "nature", "weather", "neighborhood", "environment", "season", "outdoor"]
+      }
+    ];
+
+    const bank = [];
+    categories.forEach(cat => {
+      cat.subjects.forEach(subj => {
+        cat.angles.forEach(angle => {
+          bank.push({
+            category: cat.category,
+            question: `Talk about ${subj}. ${angle}.`,
+            topicTerms: cat.topicTerms,
+            referenceWords: cat.referenceWords
+          });
+        });
+      });
+    });
+    return bank;
+  }
+
+  const SPEAKING_PROMPTS = buildThousandPlusSpeakingBank();
+  const usedTopicIndices = new Set();
+
+  // ================= 12,000+ FUN READING STORIES GENERATOR (2,400 PER LEVEL A1–C1) =================
+  function shuffleWithCorrect(correctStr, distractors) {
+    const items = [
+      { text: correctStr, isCorrect: true },
+      ...distractors.slice(0, 3).map(d => ({ text: d, isCorrect: false }))
+    ];
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return {
+      list: items.map(x => x.text),
+      correctIdx: items.findIndex(x => x.isCorrect)
+    };
+  }
+
+  function buildFunReadingBankByLevel() {
+    const characters = [
+      { name: "Leo", role: "a sleepy university student", shortName: "Leo", pron: "he" },
+      { name: "Mia", role: "a baker who loves experiments", shortName: "Mia", pron: "she" },
+      { name: "Barnaby", role: "a dramatic orange cat", shortName: "Barnaby", pron: "he" },
+      { name: "Toby", role: "a taxi driver with terrible GPS luck", shortName: "Toby", pron: "he" },
+      { name: "Sofia", role: "a fitness coach afraid of tiny spiders", shortName: "Sofia", pron: "she" },
+      { name: "Max", role: "a gamer trying to cook for the first time", shortName: "Max", pron: "he" },
+      { name: "Grandpa Gus", role: "a retired magician with a loud parrot", shortName: "Grandpa Gus", pron: "he" },
+      { name: "Chloe", role: "a tourist who always packs too many shoes", shortName: "Chloe", pron: "she" },
+      { name: "Bruno", role: "a golden retriever who steals left socks", shortName: "Bruno", pron: "he" },
+      { name: "Elena", role: "an office worker addicted to iced coffee", shortName: "Elena", pron: "she" },
+      { name: "Sam", role: "a night-shift security guard at a toy museum", shortName: "Sam", pron: "he" },
+      { name: "Nora", role: "a musician who practices trumpet in the bathroom", shortName: "Nora", pron: "she" },
+      { name: "Diego", role: "a soccer fan who narrates his own breakfast", shortName: "Diego", pron: "he" },
+      { name: "Pip", role: "a tiny robot vacuum with big dreams", shortName: "Pip", pron: "he" },
+      { name: "Mrs. Finch", role: "a librarian who secretly writes comic books", shortName: "Mrs. Finch", pron: "she" },
+      { name: "Oscar", role: "a chef who confuses salt with sugar", shortName: "Oscar", pron: "he" },
+      { name: "Luna", role: "a photographer chasing a sneaky raccoon", shortName: "Luna", pron: "she" },
+      { name: "Kevin", role: "a runner who entered a marathon by accident", shortName: "Kevin", pron: "he" },
+      { name: "Zoe", role: "a language learner talking to houseplants", shortName: "Zoe", pron: "she" },
+      { name: "Captain Bob", role: "a tour boat captain who gets seasick in bathtubs", shortName: "Captain Bob", pron: "he" }
+    ];
+
+    const settings = [
+      { place: "a crowded Sunday market", item: "a giant pineapple", time: "at 7:00 in the morning" },
+      { place: "the neighborhood gym", item: "a bright pink yoga mat", time: "before a big rainstorm" },
+      { place: "a tiny airport gate", item: "a suitcase full of rubber ducks", time: "five minutes before boarding" },
+      { place: "a busy city bus", item: "a box of strawberry donuts", time: "during Monday rush hour" },
+      { place: "a quiet public library", item: "a noisy squeaky sneaker", time: "on a Friday afternoon" },
+      { place: "the kitchen at midnight", item: "a broken toaster", time: "right before an online exam" },
+      { place: "a sunny beach boardwalk", item: "an oversized sombrero", time: "during a local festival" },
+      { place: "a modern tech office", item: "a mysterious red button", time: "five minutes before a meeting" },
+      { place: "a camping tent in the forest", item: "a flashlight with weak batteries", time: "at midnight under the stars" },
+      { place: "a local pizza restaurant", item: "a coupon from 1998", time: "on a busy Saturday night" }
+    ];
+
+    const twists = [
+      { genre: "COMEDY", goalA1: "wanted to take a nice photo", problemA1: "a hungry pigeon landed right on the camera", endingA1: "everyone laughed and shared bread with the bird", moral: "laughing at small mistakes makes any day better" },
+      { genre: "ADVENTURE", goalA1: "tried to win a free cup of coffee", problemA1: "the quiz machine only asked questions in backwards words", endingA1: "a friendly stranger helped solve the puzzle in ten seconds", moral: "teamwork turns confusing problems into easy wins" },
+      { genre: "DAILY LIFE", goalA1: "wanted to arrive early for an important appointment", problemA1: "two different shoes were on the wrong feet", endingA1: "people thought it was a cool new fashion trend", moral: "confidence can turn an awkward moment into style" },
+      { genre: "MYSTERY", goalA1: "looked everywhere for a missing house key", problemA1: "the key was inside an empty cereal box the whole time", endingA1: "celebrated with pancakes instead of panicking", moral: "staying calm helps you find what you lost" },
+      { genre: "ANIMAL ANTICS", goalA1: "tried to record a serious video message", problemA1: "a neighbor's parrot repeated every single word loudly", endingA1: "the funny video got thousands of happy reactions", moral: "unexpected surprises often create the best memories" },
+      { genre: "FOOD & FUN", goalA1: "planned to make a healthy green smoothie", problemA1: "forgot to put the lid on the blender", endingA1: "painted the kitchen wall green and ordered tacos instead", moral: "always check the lid before pressing start" },
+      { genre: "TRAVEL", goalA1: "wanted to practice speaking English with tourists", problemA1: "accidentally gave directions to an ice cream truck instead of the museum", endingA1: "the tourists loved the ice cream so much they said thank you twice", moral: "practicing a language is fun when you are not afraid of errors" },
+      { genre: "SPORTS", goalA1: "joined a friendly weekend race for fun", problemA1: "stopped halfway to tie a shoelace and pet a puppy", endingA1: "finished last place but won the award for biggest smile", moral: "enjoying the journey is better than rushing to finish" },
+      { genre: "TECH TROUBLE", goalA1: "tried to set a silent alarm for a quick nap", problemA1: "connected the phone to the living room speakers at full volume", endingA1: "the whole street woke up dancing to polka music", moral: "always check your Bluetooth connection before sleeping" },
+      { genre: "SURPRISE", goalA1: "wanted to buy a simple birthday gift", problemA1: "the shop wrapped a giant inflatable flamingo by mistake", endingA1: "it became the most popular gift at the entire party", moral: "sometimes the wrong package is the best surprise" },
+      { genre: "HABITS", goalA1: "promised to spend one full hour without looking at a screen", problemA1: "ended up building a castle out of spoons and cups", endingA1: "discovered a brand-new hobby without using Wi-Fi", moral: "disconnecting from phones wakes up your imagination" },
+      { genre: "NEIGHBORS", goalA1: "tried to water the balcony plants quietly", problemA1: "the hose sprayed cold water onto the mail carrier below", endingA1: "offered a towel and cold lemonade to become good friends", moral: "a kind apology can start a great friendship" }
+    ];
+
+    const levels = ["A1", "A2", "B1", "B2", "C1"];
+    const bankByLevel = { A1: [], A2: [], B1: [], B2: [], C1: [] };
+
+    levels.forEach(lvl => {
+      characters.forEach(ch => {
+        settings.forEach(st => {
+          twists.forEach(tw => {
+            let title = "";
+            let text = "";
+
+            if (lvl === "A1") {
+              title = `${ch.shortName} and ${st.item}`;
+              text = `${ch.shortName} is ${ch.role}. One day, ${ch.shortName} was at ${st.place} ${st.time} with ${st.item}. ${ch.shortName} ${tw.goalA1}. Suddenly, ${tw.problemA1}! ${ch.shortName} did not get angry. In the end, ${tw.endingA1}. Everyone learned that ${tw.moral}.`;
+            } else if (lvl === "A2") {
+              title = `A Funny Day at ${st.place}`;
+              text = `Last week, ${ch.shortName}, ${ch.role}, went to ${st.place} ${st.time}. ${ch.shortName} was carrying ${st.item} because ${ch.pron} ${tw.goalA1}. Everything was going smoothly until ${tw.problemA1}. At first, ${ch.shortName} felt surprised, but ${ch.pron} decided to stay positive. Finally, ${tw.endingA1}. It was a great reminder that ${tw.moral}.`;
+            } else if (lvl === "B1") {
+              title = `Unexpected Trouble with ${st.item}`;
+              text = `Whenever ${ch.shortName}, ${ch.role}, visits ${st.place}, something memorable seems to happen. ${st.time.charAt(0).toUpperCase() + st.time.slice(1)}, ${ch.shortName} showed up holding ${st.item} because ${ch.pron} ${tw.goalA1}. However, the plan quickly fell apart when ${tw.problemA1}. Instead of giving up, ${ch.shortName} handled the situation with humor, and ${tw.endingA1}. Looking back, ${ch.shortName} realized that ${tw.moral}.`;
+            } else if (lvl === "B2") {
+              title = `The Curious Incident at ${st.place}`;
+              text = `As ${ch.role}, ${ch.shortName} was well known around ${st.place}, yet nobody expected what unfolded ${st.time}. Equipped with ${st.item}, ${ch.shortName} had originally set out because ${ch.pron} ${tw.goalA1}. Just as things seemed under control, ${tw.problemA1}, turning an ordinary routine into pure comedy. Rather than letting embarrassment ruin the day, ${ch.shortName} improvised, and ${tw.endingA1}—proving once again that ${tw.moral}.`;
+            } else {
+              title = `Chronicles of ${ch.shortName}: ${st.item}`;
+              text = `Few people would associate ${ch.role} with high drama at ${st.place}, yet ${st.time} proved otherwise. Carrying ${st.item} with unwavering determination, ${ch.shortName} ${tw.goalA1}. Predictably, Murphy's Law intervened: ${tw.problemA1}. While a less adaptable person might have retreated in defeat, ${ch.shortName} embraced the absurdity of the moment, and consequently ${tw.endingA1}. Ultimately, the episode illustrated an enduring truth: ${tw.moral}.`;
+            }
+
+            const otherChars = characters.filter(x => x.shortName !== ch.shortName);
+            const otherPlaces = settings.filter(x => x.place !== st.place);
+            const otherTwists = twists.filter(x => x.goalA1 !== tw.goalA1);
+
+            const q1Options = shuffleWithCorrect(
+              `${ch.shortName} (${ch.role})`,
+              [
+                `${otherChars[0].shortName} (${otherChars[0].role})`,
+                `${otherChars[1].shortName} (${otherChars[1].role})`,
+                `${otherChars[2].shortName} (${otherChars[2].role})`
+              ]
+            );
+
+            const q2Options = shuffleWithCorrect(
+              `At ${st.place} ${st.time}`,
+              [
+                `At ${otherPlaces[0].place} ${otherPlaces[0].time}`,
+                `At ${otherPlaces[1].place} ${otherPlaces[1].time}`,
+                `At ${otherPlaces[2].place} ${otherPlaces[2].time}`
+              ]
+            );
+
+            const q3Options = shuffleWithCorrect(
+              `Because ${ch.shortName} ${tw.goalA1}`,
+              [
+                `Because ${ch.shortName} ${otherTwists[0].goalA1}`,
+                `Because ${ch.shortName} ${otherTwists[1].goalA1}`,
+                `Because ${ch.shortName} wanted to sell ${otherPlaces[0].item}`
+              ]
+            );
+
+            const q4Options = shuffleWithCorrect(
+              `${tw.problemA1.charAt(0).toUpperCase() + tw.problemA1.slice(1)}`,
+              [
+                `${otherTwists[0].problemA1.charAt(0).toUpperCase() + otherTwists[0].problemA1.slice(1)}`,
+                `${otherTwists[2].problemA1.charAt(0).toUpperCase() + otherTwists[2].problemA1.slice(1)}`,
+                `The building closed for three weeks`
+              ]
+            );
+
+            const q5Options = shuffleWithCorrect(
+              `${tw.endingA1.charAt(0).toUpperCase() + tw.endingA1.slice(1)}`,
+              [
+                `${otherTwists[0].endingA1.charAt(0).toUpperCase() + otherTwists[0].endingA1.slice(1)}`,
+                `${otherTwists[1].endingA1.charAt(0).toUpperCase() + otherTwists[1].endingA1.slice(1)}`,
+                `${ch.shortName} went home and never returned`
+              ]
+            );
+
+            bankByLevel[lvl].push({
+              level: lvl,
+              genre: tw.genre,
+              title,
+              text,
+              questions: [
+                { q: "1. Who is the main character in this story?", options: q1Options.list, correctIndex: q1Options.correctIdx },
+                { q: "2. Where and when did this story happen?", options: q2Options.list, correctIndex: q2Options.correctIdx },
+                { q: `3. Why did ${ch.shortName} bring ${st.item}?`, options: q3Options.list, correctIndex: q3Options.correctIdx },
+                { q: "4. What unexpected problem happened in the story?", options: q4Options.list, correctIndex: q4Options.correctIdx },
+                { q: "5. How did the story end?", options: q5Options.list, correctIndex: q5Options.correctIdx }
+              ]
+            });
+          });
+        });
+      });
+    });
+
+    return bankByLevel;
+  }
+
+  const READING_BANK = buildFunReadingBankByLevel();
+  const usedReadingIndices = { A1: new Set(), A2: new Set(), B1: new Set(), B2: new Set(), C1: new Set() };
+
+  let activeReadingLevel = "A1";
+  let currentReadingItem = null;
+  let readingQuizSubmitted = false;
+
+  function openAutoReadingDirect() {
+    const totalStories = Object.values(READING_BANK).reduce((sum, arr) => sum + arr.length, 0);
+    document.getElementById("readingBankSubtitle").textContent =
+      `Choose your CEFR level (A1–C1) from ${totalStories.toLocaleString()} fun stories, read the text, and answer the 5 questions below.`;
+    loadNewReadingPassage();
+    showView("autoReading");
+  }
+
+  function selectReadingLevel(lvl) {
+    activeReadingLevel = lvl;
+    document.querySelectorAll("#readingLevelButtons .level-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.lvl === lvl);
+    });
+    loadNewReadingPassage();
+  }
+
+  function loadNewReadingPassage() {
+    const pool = READING_BANK[activeReadingLevel] || READING_BANK.A1;
+    const usedSet = usedReadingIndices[activeReadingLevel];
+    if (usedSet.size >= pool.length) {
+      usedSet.clear();
+    }
+
+    let idx = Math.floor(Math.random() * pool.length);
+    let tries = 0;
+    while (usedSet.has(idx) && tries < 60) {
+      idx = Math.floor(Math.random() * pool.length);
+      tries++;
+    }
+    usedSet.add(idx);
+
+    currentReadingItem = pool[idx];
+    readingQuizSubmitted = false;
+
+    document.getElementById("readingLevelBadge").textContent = `LEVEL: ${activeReadingLevel}`;
+    document.getElementById("readingStoryCounter").textContent = `STORY #${idx + 1} / ${pool.length}`;
+    document.getElementById("readingGenreBadge").textContent = currentReadingItem.genre;
+    document.getElementById("readingStoryTitle").textContent = currentReadingItem.title;
+    document.getElementById("readingStoryBody").textContent = currentReadingItem.text;
+    document.getElementById("readingResultsSection").style.display = "none";
+    document.getElementById("readingValidationMsg").style.display = "none";
+    document.getElementById("readAutoSaveNotice").style.display = "none";
+    document.getElementById("submitReadingBtn").disabled = false;
+
+    const qContainer = document.getElementById("readingQuestionsContainer");
+    qContainer.innerHTML = currentReadingItem.questions.map((qObj, qIdx) => {
+      const optsHtml = qObj.options.map((optText, oIdx) => `
+        <label class="reading-option-label" id="rq_${qIdx}_opt_${oIdx}">
+          <input type="radio" name="read_q_${qIdx}" value="${oIdx}">
+          <span>${optText}</span>
+        </label>
+      `).join("");
+
+      return `
+        <div class="reading-q-card">
+          <div class="reading-q-title">${qObj.q}</div>
+          ${optsHtml}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function gradeReadingQuiz() {
+    if (!currentReadingItem || readingQuizSubmitted) return;
+    const valMsg = document.getElementById("readingValidationMsg");
+
+    const selectedAnswers = [];
+    for (let i = 0; i < currentReadingItem.questions.length; i++) {
+      const checked = document.querySelector(`input[name="read_q_${i}"]:checked`);
+      if (!checked) {
+        showMsg(valMsg, "Please answer all 5 questions before checking your score.");
+        return;
+      }
+      selectedAnswers.push(parseInt(checked.value, 10));
+    }
+
+    readingQuizSubmitted = true;
+    document.getElementById("submitReadingBtn").disabled = true;
+
+    let correctCount = 0;
+    currentReadingItem.questions.forEach((qObj, qIdx) => {
+      const chosenIdx = selectedAnswers[qIdx];
+      const rightIdx = qObj.correctIndex;
+      if (chosenIdx === rightIdx) correctCount++;
+
+      qObj.options.forEach((_, oIdx) => {
+        const lbl = document.getElementById(`rq_${qIdx}_opt_${oIdx}`);
+        const inp = lbl.querySelector("input");
+        inp.disabled = true;
+        if (oIdx === rightIdx) {
+          lbl.classList.add("correct-opt");
+        } else if (oIdx === chosenIdx && chosenIdx !== rightIdx) {
+          lbl.classList.add("wrong-opt");
+        }
+      });
+    });
+
+    const finalScore = correctCount * 20;
+
+    document.getElementById("readResScore").textContent = finalScore;
+    document.getElementById("readResCorrect").textContent = `${correctCount}/5`;
+    document.getElementById("readResLevel").textContent = activeReadingLevel;
+
+    let simpleFeedback = "";
+    if (correctCount === 5) {
+      simpleFeedback = "Awesome job! You got 5 out of 5 answers right. You read the story carefully and understood every detail. Try another story or try a higher level!";
+    } else if (correctCount === 4) {
+      simpleFeedback = "Great work! You got 4 out of 5 answers right. You understand the story very well. Look at the green answer for the 1 question you missed.";
+    } else if (correctCount === 3) {
+      simpleFeedback = "Good try! You got 3 out of 5 answers right. You understand the main idea, but check the small details in the text. Read the green answers to see why.";
+    } else {
+      simpleFeedback = `Nice effort! You got ${correctCount} out of 5 answers right. Read the story slowly one more time and look for the names, places, and actions. You can do it!`;
+    }
+
+    document.getElementById("readingFeedbackText").textContent = simpleFeedback;
+    document.getElementById("readingResultsSection").style.display = "block";
+
+    const savedMsg = autoSaveStudentSkillScore("Reading", finalScore);
+    if (savedMsg) {
+      showMsg(document.getElementById("readAutoSaveNotice"), savedMsg);
+    }
+
+    document.getElementById("readingResultsSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  // ================= 12,000+ WRITING VERB TENSE EXERCISES (10 QUESTIONS PER SET) =================
+  const WRITING_TENSES_CONFIG = [
+    {
+      id: "VERB_BE_PRESENT",
+      label: "Verb Be (Present)",
+      instruction: "Complete using the correct present form of verb be (am, is, are, am not, isn't, aren't) for affirmative (+), negative (-), and question (?) sentences."
+    },
+    {
+      id: "VERB_BE_PAST",
+      label: "Verb Be (Past)",
+      instruction: "Complete using the correct past form of verb be (was, were, wasn't, weren't) for affirmative (+), negative (-), and question (?) sentences."
+    },
+    {
+      id: "PRESENT_SIMPLE",
+      label: "Present Simple",
+      instruction: "Complete using Present Simple (+ affirmative, - negative with don't/doesn't, ? question with do/does) for all 10 sentences."
+    },
+    {
+      id: "PAST_SIMPLE",
+      label: "Past Simple",
+      instruction: "Complete using Past Simple (+ affirmative, - negative with didn't, ? question with did) for all 10 sentences."
+    },
+    {
+      id: "PAST_PARTICIPLE",
+      label: "Past Participle",
+      instruction: "Complete using the correct Past Participle form (V3) for all 10 sentences (+, -, ?)."
+    },
+    {
+      id: "PRESENT_PERFECT",
+      label: "Present Perfect",
+      instruction: "Complete using Present Perfect (+ have/has + V3, - haven't/hasn't + V3, ? Have/Has + subj + V3) for all 10 sentences."
+    },
+    {
+      id: "PAST_PERFECT",
+      label: "Past Perfect",
+      instruction: "Complete using Past Perfect (+ had + V3, - hadn't + V3, ? Had + subj + V3) for all 10 sentences."
+    },
+    {
+      id: "PRESENT_CONTINUOUS",
+      label: "Present Continuous",
+      instruction: "Complete using Present Continuous (+ am/is/are + -ing, - negative, ? question) for all 10 sentences."
+    },
+    {
+      id: "PAST_CONTINUOUS",
+      label: "Past Continuous",
+      instruction: "Complete using Past Continuous (+ was/were + -ing, - wasn't/weren't + -ing, ? Was/Were + subj + -ing) for all 10 sentences."
+    },
+    {
+      id: "FUTURE_WILL_GOING_TO",
+      label: "Future (Will / Going To)",
+      instruction: "Complete using Future (+ will / going to, - won't / not going to, ? Will / Be + subj + going to) for all 10 sentences."
+    },
+    {
+      id: "PRESENT_PERFECT_CONTINUOUS",
+      label: "Present Perfect Continuous",
+      instruction: "Complete using Present Perfect Continuous (+ have/has been + -ing, - negative, ? question) for all 10 sentences."
+    },
+    {
+      id: "PAST_PERFECT_CONTINUOUS",
+      label: "Past Perfect Continuous",
+      instruction: "Complete using Past Perfect Continuous (+ had been + -ing, - hadn't been + -ing, ? Had + subj + been + -ing) for all 10 sentences."
+    },
+    {
+      id: "FUTURE_CONTINUOUS",
+      label: "Future Continuous",
+      instruction: "Complete using Future Continuous (+ will be + -ing, - won't be + -ing, ? Will + subj + be + -ing) for all 10 sentences."
+    }
+  ];
+
+  function buildThousandPlusWritingBankByTense() {
+    const bank = {};
+    const names = ["Leo", "Mia", "Sofia", "Max", "Elena", "Diego", "Chloe", "Bruno", "Nora", "Oscar"];
+    const places = ["at home", "at school", "at the park", "in the office", "at the cafe"];
+    const actionItems = [
+      { base: "drink", third: "drinks", past: "drank", pp: "drunk", ing: "drinking", obj: "coffee every morning" },
+      { base: "play", third: "plays", past: "played", pp: "played", ing: "playing", obj: "soccer on weekends" },
+      { base: "study", third: "studies", past: "studied", pp: "studied", ing: "studying", obj: "English every evening" },
+      { base: "cook", third: "cooks", past: "cooked", pp: "cooked", ing: "cooking", obj: "dinner at home" },
+      { base: "visit", third: "visits", past: "visited", pp: "visited", ing: "visiting", obj: "the local market" },
+      { base: "read", third: "reads", past: "read", pp: "read", ing: "reading", obj: "interesting books" }
+    ];
+
+    WRITING_TENSES_CONFIG.forEach(tCfg => {
+      bank[tCfg.id] = [];
+      for (let setNum = 0; setNum < 1000; setNum++) {
+        const qs = [];
+        for (let qIdx = 0; qIdx < 10; qIdx++) {
+          const modeCycle = qIdx % 3; // 0 = affirmative (+), 1 = negative (-), 2 = question (?)
+          const signLabel = modeCycle === 0 ? "(+)" : (modeCycle === 1 ? "(-)" : "(?)");
+          const subj = qIdx === 0 ? "I" : (qIdx === 4 ? "They" : (qIdx === 7 ? "We" : names[(setNum + qIdx) % names.length]));
+          const altPlace = places[(setNum * 3 + qIdx) % places.length];
+          const act = actionItems[(setNum + qIdx) % actionItems.length];
+
+          if (tCfg.id === "VERB_BE_PRESENT") {
+            const isI = subj === "I";
+            const isPluralOrYou = subj === "They" || subj === "We" || subj === "You";
+            const posForm = isI ? "am" : (isPluralOrYou ? "are" : "is");
+            const negForms = isI ? ["am not", "i'm not"] : (isPluralOrYou ? ["are not", "aren't"] : ["is not", "isn't"]);
+
+            if (modeCycle === 0) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____ ${altPlace} today. (be)`,
+                accepted: [posForm],
+                displayAnswer: posForm
+              });
+            } else if (modeCycle === 1) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${altPlace} right now. (not / be)`,
+                accepted: negForms,
+                displayAnswer: `${negForms[0]} (${negForms[1]})`
+              });
+            } else {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} ready for class today? (be)`,
+                accepted: [posForm],
+                displayAnswer: posForm
+              });
+            }
+          } else if (tCfg.id === "VERB_BE_PAST") {
+            const useWere = subj === "They" || subj === "We" || subj === "You";
+            const posForm = useWere ? "were" : "was";
+            const negForms = useWere ? ["were not", "weren't"] : ["was not", "wasn't"];
+
+            if (modeCycle === 0) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____ ${altPlace} yesterday. (be)`,
+                accepted: [posForm],
+                displayAnswer: posForm
+              });
+            } else if (modeCycle === 1) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${altPlace} last night. (not / be)`,
+                accepted: negForms,
+                displayAnswer: `${negForms[0]} (${negForms[1]})`
+              });
+            } else {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} at the park yesterday? (be)`,
+                accepted: [posForm],
+                displayAnswer: posForm
+              });
+            }
+          } else if (tCfg.id === "PRESENT_SIMPLE") {
+            const is3rd = !["I", "We", "They", "You"].includes(subj);
+            const auxNeg = is3rd ? ["does not", "doesn't"] : ["do not", "don't"];
+            const auxQ = is3rd ? "does" : "do";
+
+            if (modeCycle === 0) {
+              const ans = is3rd ? act.third : act.base;
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____ ${act.obj}. (${act.base})`,
+                accepted: [ans],
+                displayAnswer: ans
+              });
+            } else if (modeCycle === 1) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${act.obj}. (not / ${act.base})`,
+                accepted: [
+                  `${auxNeg[0]} ${act.base}`,
+                  `${auxNeg[1]} ${act.base}`
+                ],
+                displayAnswer: `${auxNeg[1]} ${act.base}`
+              });
+            } else {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} ${act.obj}? (${act.base})`,
+                accepted: [auxQ],
+                displayAnswer: auxQ
+              });
+            }
+          } else if (tCfg.id === "PAST_SIMPLE") {
+            if (modeCycle === 0) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____ ${act.obj} yesterday. (${act.base})`,
+                accepted: [act.past],
+                displayAnswer: act.past
+              });
+            } else if (modeCycle === 1) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${act.obj} yesterday. (not / ${act.base})`,
+                accepted: [`did not ${act.base}`, `didn't ${act.base}`],
+                displayAnswer: `didn't ${act.base}`
+              });
+            } else {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} ${act.obj} yesterday? (${act.base})`,
+                accepted: ["did"],
+                displayAnswer: "did"
+              });
+            }
+          } else if (tCfg.id === "PAST_PARTICIPLE") {
+            if (modeCycle === 0) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} The task was ____ on time. (${act.base})`,
+                accepted: [act.pp],
+                displayAnswer: act.pp
+              });
+            } else if (modeCycle === 1) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} The task was not ____ yet. (${act.base})`,
+                accepted: [act.pp],
+                displayAnswer: act.pp
+              });
+            } else {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} Was the task ____ before noon? (${act.base})`,
+                accepted: [act.pp],
+                displayAnswer: act.pp
+              });
+            }
+          } else if (tCfg.id === "PRESENT_PERFECT") {
+            const isHave = ["I", "We", "They", "You"].includes(subj);
+            const auxPos = isHave ? "have" : "has";
+            const auxNeg = isHave ? ["have not", "haven't"] : ["has not", "hasn't"];
+
+            if (modeCycle === 0) {
+              const ans = `${auxPos} ${act.pp}`;
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${act.obj}. (${act.base})`,
+                accepted: [ans, act.pp],
+                displayAnswer: ans
+              });
+            } else if (modeCycle === 1) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____________ ${act.obj} yet. (not / ${act.base})`,
+                accepted: [`${auxNeg[0]} ${act.pp}`, `${auxNeg[1]} ${act.pp}`, act.pp],
+                displayAnswer: `${auxNeg[1]} ${act.pp}`
+              });
+            } else {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} ${act.obj} before? (${act.base})`,
+                accepted: [auxPos],
+                displayAnswer: auxPos
+              });
+            }
+          } else if (tCfg.id === "PAST_PERFECT") {
+            if (modeCycle === 0) {
+              const ans = `had ${act.pp}`;
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} By 8:00 AM, ${subj} ________ ${act.obj}. (${act.base})`,
+                accepted: [ans, act.pp],
+                displayAnswer: ans
+              });
+            } else if (modeCycle === 1) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} Before 8:00 AM, ${subj} ____________ ${act.obj}. (not / ${act.base})`,
+                accepted: [`had not ${act.pp}`, `hadn't ${act.pp}`, act.pp],
+                displayAnswer: `hadn't ${act.pp}`
+              });
+            } else {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} ${act.obj} before noon? (${act.base})`,
+                accepted: ["had"],
+                displayAnswer: "had"
+              });
+            }
+          } else if (tCfg.id === "PRESENT_CONTINUOUS") {
+            const isI = subj === "I";
+            const isPluralOrYou = subj === "They" || subj === "We" || subj === "You";
+            const auxPos = isI ? "am" : (isPluralOrYou ? "are" : "is");
+            const auxNeg = isI ? ["am not", "i'm not"] : (isPluralOrYou ? ["are not", "aren't"] : ["is not", "isn't"]);
+
+            if (modeCycle === 0) {
+              const ans = `${auxPos} ${act.ing}`;
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${act.obj} right now. (${act.base})`,
+                accepted: [ans, act.ing],
+                displayAnswer: ans
+              });
+            } else if (modeCycle === 1) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____________ ${act.obj} right now. (not / ${act.base})`,
+                accepted: [`${auxNeg[0]} ${act.ing}`, `${auxNeg[1]} ${act.ing}`, act.ing],
+                displayAnswer: `${auxNeg[1]} ${act.ing}`
+              });
+            } else {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} ${act.obj} right now? (${act.base})`,
+                accepted: [auxPos],
+                displayAnswer: auxPos
+              });
+            }
+          } else if (tCfg.id === "PAST_CONTINUOUS") {
+            const useWere = subj === "They" || subj === "We" || subj === "You";
+            const auxPos = useWere ? "were" : "was";
+            const auxNeg = useWere ? ["were not", "weren't"] : ["was not", "wasn't"];
+
+            if (modeCycle === 0) {
+              const ans = `${auxPos} ${act.ing}`;
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${act.obj} at 6:00 PM. (${act.base})`,
+                accepted: [ans, act.ing],
+                displayAnswer: ans
+              });
+            } else if (modeCycle === 1) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____________ ${act.obj} at 6:00 PM. (not / ${act.base})`,
+                accepted: [`${auxNeg[0]} ${act.ing}`, `${auxNeg[1]} ${act.ing}`, act.ing],
+                displayAnswer: `${auxNeg[1]} ${act.ing}`
+              });
+            } else {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} ${act.obj} at 6:00 PM? (${act.base})`,
+                accepted: [auxPos],
+                displayAnswer: auxPos
+              });
+            }
+          } else if (tCfg.id === "FUTURE_WILL_GOING_TO") {
+            const isI = subj === "I";
+            const isPluralOrYou = subj === "They" || subj === "We" || subj === "You";
+            const beGoing = isI ? "am going to" : (isPluralOrYou ? "are going to" : "is going to");
+
+            if (modeCycle === 0) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${act.obj} tomorrow. (${act.base})`,
+                accepted: [`will ${act.base}`, `${beGoing} ${act.base}`],
+                displayAnswer: `will ${act.base} / ${beGoing} ${act.base}`
+              });
+            } else if (modeCycle === 1) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____________ ${act.obj} tomorrow. (not / ${act.base})`,
+                accepted: [`will not ${act.base}`, `won't ${act.base}`],
+                displayAnswer: `won't ${act.base}`
+              });
+            } else {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} ${act.obj} tomorrow? (${act.base})`,
+                accepted: ["will"],
+                displayAnswer: "will"
+              });
+            }
+          } else if (tCfg.id === "PRESENT_PERFECT_CONTINUOUS") {
+            const isHave = ["I", "We", "They", "You"].includes(subj);
+            const auxPos = isHave ? "have been" : "has been";
+            const auxNeg = isHave ? ["have not been", "haven't been"] : ["has not been", "hasn't been"];
+
+            if (modeCycle === 0) {
+              const ans = `${auxPos} ${act.ing}`;
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____________ ${act.obj} for hours. (${act.base})`,
+                accepted: [ans, act.ing],
+                displayAnswer: ans
+              });
+            } else if (modeCycle === 1) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________________ ${act.obj} today. (not / ${act.base})`,
+                accepted: [`${auxNeg[0]} ${act.ing}`, `${auxNeg[1]} ${act.ing}`, act.ing],
+                displayAnswer: `${auxNeg[1]} ${act.ing}`
+              });
+            } else {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} been ${act.obj} today? (${act.base})`,
+                accepted: [isHave ? "have" : "has"],
+                displayAnswer: isHave ? "have" : "has"
+              });
+            }
+          } else if (tCfg.id === "PAST_PERFECT_CONTINUOUS") {
+            if (modeCycle === 0) {
+              const ans = `had been ${act.ing}`;
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____________ ${act.obj} before it rained. (${act.base})`,
+                accepted: [ans, act.ing],
+                displayAnswer: ans
+              });
+            } else if (modeCycle === 1) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________________ ${act.obj} before it rained. (not / ${act.base})`,
+                accepted: [`had not been ${act.ing}`, `hadn't been ${act.ing}`, act.ing],
+                displayAnswer: `hadn't been ${act.ing}`
+              });
+            } else {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} been ${act.obj} before it rained? (${act.base})`,
+                accepted: ["had"],
+                displayAnswer: "had"
+              });
+            }
+          } else {
+            // FUTURE_CONTINUOUS
+            if (modeCycle === 0) {
+              const ans = `will be ${act.ing}`;
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${act.obj} at this time tomorrow. (${act.base})`,
+                accepted: [ans, act.ing],
+                displayAnswer: ans
+              });
+            } else if (modeCycle === 1) {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____________ ${act.obj} at this time tomorrow. (not / ${act.base})`,
+                accepted: [`will not be ${act.ing}`, `won't be ${act.ing}`, act.ing],
+                displayAnswer: `won't be ${act.ing}`
+              });
+            } else {
+              qs.push({
+                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} be ${act.obj} at this time tomorrow? (${act.base})`,
+                accepted: ["will"],
+                displayAnswer: "will"
+              });
+            }
+          }
+        }
+        bank[tCfg.id].push({
+          tenseId: tCfg.id,
+          tenseLabel: tCfg.label,
+          instruction: tCfg.instruction,
+          questions: qs
+        });
+      }
+    });
+
+    return bank;
+  }
+
+  const WRITING_BANK = buildThousandPlusWritingBankByTense();
+  const usedWritingIndices = {};
+  WRITING_TENSES_CONFIG.forEach(t => { usedWritingIndices[t.id] = new Set(); });
+
+  let currentWritingExercise = null;
+  let writingQuizSubmitted = false;
+
+  function initWritingTenseSelector() {
+    const sel = document.getElementById("writingTenseSelect");
+    sel.innerHTML = "";
+    WRITING_TENSES_CONFIG.forEach(t => {
+      const opt = document.createElement("option");
+      opt.value = t.id;
+      opt.textContent = t.label;
+      sel.appendChild(opt);
+    });
+  }
+  initWritingTenseSelector();
+
+  function openAutoWritingDirect() {
+    const totalSets = Object.values(WRITING_BANK).reduce((sum, arr) => sum + arr.length, 0);
+    document.getElementById("writingBankSubtitle").textContent =
+      `Select a verb tense (${totalSets.toLocaleString()} sets available), read the instruction, and complete all 10 sentences (+ affirmative, - negative, ? question).`;
+    loadNewWritingExercise();
+    showView("autoWriting");
+  }
+
+  function loadNewWritingExercise() {
+    const tenseId = document.getElementById("writingTenseSelect").value || "VERB_BE_PRESENT";
+    const pool = WRITING_BANK[tenseId] || WRITING_BANK["VERB_BE_PRESENT"];
+    const usedSet = usedWritingIndices[tenseId];
+    if (usedSet.size >= pool.length) usedSet.clear();
+
+    let idx = Math.floor(Math.random() * pool.length);
+    let tries = 0;
+    while (usedSet.has(idx) && tries < 60) {
+      idx = Math.floor(Math.random() * pool.length);
+      tries++;
+    }
+    usedSet.add(idx);
+
+    currentWritingExercise = pool[idx];
+    writingQuizSubmitted = false;
+
+    document.getElementById("writingTenseBadge").textContent = currentWritingExercise.tenseLabel.toUpperCase();
+    document.getElementById("writingSetCounter").textContent = `SET #${idx + 1} / ${pool.length} · ${currentWritingExercise.questions.length} QUESTIONS`;
+    document.getElementById("writingInstructionText").textContent = currentWritingExercise.instruction;
+    document.getElementById("writingResultsSection").style.display = "none";
+    document.getElementById("writingValidationMsg").style.display = "none";
+    document.getElementById("writeAutoSaveNotice").style.display = "none";
+    document.getElementById("submitWritingBtn").disabled = false;
+
+    const qContainer = document.getElementById("writingQuestionsContainer");
+    qContainer.innerHTML = currentWritingExercise.questions.map((qObj, qIdx) => `
+      <div class="reading-q-card" id="wq_card_${qIdx}">
+        <div class="reading-q-title">${qObj.prompt}</div>
+        <input type="text" class="writing-fill-input" id="wq_input_${qIdx}" placeholder="Type your answer..." autocomplete="off">
+        <div class="writing-answer-note" id="wq_note_${qIdx}"></div>
+      </div>
+    `).join("");
+  }
+
+  function gradeWritingQuiz() {
+    if (!currentWritingExercise || writingQuizSubmitted) return;
+    const valMsg = document.getElementById("writingValidationMsg");
+    const totalQ = currentWritingExercise.questions.length;
+
+    const answers = [];
+    for (let i = 0; i < totalQ; i++) {
+      const inp = document.getElementById(`wq_input_${i}`);
+      const val = inp.value.trim();
+      if (!val) {
+        showMsg(valMsg, `Please complete all ${totalQ} sentences before checking your writing.`);
+        return;
+      }
+      answers.push(val.toLowerCase().replace(/\s+/g, " "));
+    }
+
+    writingQuizSubmitted = true;
+    document.getElementById("submitWritingBtn").disabled = true;
+
+    let correctCount = 0;
+    currentWritingExercise.questions.forEach((qObj, qIdx) => {
+      const userAns = answers[qIdx];
+      const card = document.getElementById(`wq_card_${qIdx}`);
+      const inp = document.getElementById(`wq_input_${qIdx}`);
+      const note = document.getElementById(`wq_note_${qIdx}`);
+      inp.disabled = true;
+
+      const isRight = qObj.accepted.some(acc => acc.toLowerCase().replace(/\s+/g, " ") === userAns);
+      if (isRight) {
+        correctCount++;
+        card.classList.add("is-right");
+        note.style.color = "#115524";
+        note.textContent = "Correct!";
+      } else {
+        card.classList.add("is-wrong");
+        note.style.color = "#8A1616";
+        note.textContent = `Answer: ${qObj.displayAnswer}`;
+      }
+    });
+
+    const finalScore = Math.round((correctCount / totalQ) * 100);
+
+    document.getElementById("writeResScore").textContent = finalScore;
+    document.getElementById("writeResCorrect").textContent = `${correctCount}/${totalQ}`;
+    document.getElementById("writeResTense").textContent = currentWritingExercise.tenseLabel.toUpperCase();
+
+    let simpleFeedback = "";
+    if (correctCount === totalQ) {
+      simpleFeedback = `Great job! You got ${totalQ} out of ${totalQ} sentences right in ${currentWritingExercise.tenseLabel}. Keep going!`;
+    } else if (correctCount >= Math.ceil(totalQ * 0.6)) {
+      simpleFeedback = `Good work! You got ${correctCount} out of ${totalQ} sentences right. Check the red sentences to see the correct form for (+), (-), and (?).`;
+    } else {
+      simpleFeedback = `Nice try! You got ${correctCount} out of ${totalQ} sentences right. Look at (+), (-), and (?) in each sentence, check the answers in red, and try a new set!`;
+    }
+
+    document.getElementById("writingFeedbackText").textContent = simpleFeedback;
+    document.getElementById("writingResultsSection").style.display = "block";
+
+    const savedMsg = autoSaveStudentSkillScore("Writing", finalScore);
+    if (savedMsg) {
+      showMsg(document.getElementById("writeAutoSaveNotice"), savedMsg);
+    }
+
+    document.getElementById("writingResultsSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  const CONNECTORS = [
+    "because", "then", "after", "usually", "finally", "however",
+    "also", "first", "second", "sometimes", "always", "therefore", "while"
+  ];
+
   function requestNotificationPermissionOnLoad() {
     if ("Notification" in window && Notification.permission === "default") {
       Notification.requestPermission().catch(() => {});
@@ -1381,7 +2812,8 @@
     login: document.getElementById("login-view"),
     home: document.getElementById("home-view"),
     module: document.getElementById("module-view"),
-    speaking: document.getElementById("speaking-view"),
+    autoReading: document.getElementById("auto-reading-view"),
+    autoWriting: document.getElementById("auto-writing-view"),
     autoSpeaking: document.getElementById("auto-speaking-view"),
     grades: document.getElementById("grades-view"),
     tasks: document.getElementById("tasks-view"),
@@ -1400,8 +2832,7 @@
     const selects = [
       document.getElementById("moduleMonthSelect"),
       document.getElementById("gradesMonthSelect"),
-      document.getElementById("taskMonthInput"),
-      document.getElementById("autoSaveMonthSelect")
+      document.getElementById("taskMonthInput")
     ];
     selects.forEach(sel => {
       sel.innerHTML = "";
@@ -1505,10 +2936,6 @@
     showView("home");
   }
 
-  function openSpeakingPage() {
-    showView("speaking");
-  }
-
   // ================= AUTO-GRADED SPEAKING ENGINE =================
   let currentSpeakingPrompt = SPEAKING_PROMPTS[0];
   let isRecordingAuto = false;
@@ -1520,12 +2947,10 @@
   let autoTimerInterval = null;
   let autoConfiguredSeconds = 60;
   let autoSecondsLeft = 60;
-  let lastAutoScore = null;
 
   const autoMinSelect = document.getElementById("autoMinSelect");
   const autoSecSelect = document.getElementById("autoSecSelect");
 
-  // Populate MM:SS up to 59:59 for Auto-Graded Speaking
   for (let m = 0; m <= 59; m++) {
     const opt = document.createElement("option");
     opt.value = m;
@@ -1570,15 +2995,26 @@
   autoSecSelect.addEventListener("change", syncAutoDurationDisplay);
 
   function pickRandomSpeakingPrompt() {
-    const candidates = SPEAKING_PROMPTS.filter(p => p.question !== currentSpeakingPrompt.question);
-    const chosen = candidates[Math.floor(Math.random() * candidates.length)] || SPEAKING_PROMPTS[0];
+    if (usedTopicIndices.size >= SPEAKING_PROMPTS.length) {
+      usedTopicIndices.clear();
+    }
+    let idx = Math.floor(Math.random() * SPEAKING_PROMPTS.length);
+    let attempts = 0;
+    while (usedTopicIndices.has(idx) && attempts < 50) {
+      idx = Math.floor(Math.random() * SPEAKING_PROMPTS.length);
+      attempts++;
+    }
+    usedTopicIndices.add(idx);
+
+    const chosen = SPEAKING_PROMPTS[idx];
     currentSpeakingPrompt = chosen;
 
     document.getElementById("autoTopicCategory").textContent = chosen.category;
+    document.getElementById("autoTopicCounter").textContent = `TOPIC #${idx + 1} / ${SPEAKING_PROMPTS.length}`;
     document.getElementById("autoTopicQuestion").textContent = chosen.question;
     document.getElementById("autoTopicKeywords").innerHTML =
-      `<span style="font-size:11px; font-weight:800; margin-right:4px;">SUGGESTED WORDS:</span>` +
-      chosen.keywords.map(k => `<span class="kw-chip">${k}</span>`).join("");
+      `<span style="font-size:11px; font-weight:800; margin-right:4px;">REFERENCE WORDS (OPTIONAL):</span>` +
+      chosen.referenceWords.map(k => `<span class="kw-chip">${k}</span>`).join("");
 
     resetAutoSpeakingUI();
   }
@@ -1586,7 +3022,6 @@
   function resetAutoSpeakingUI() {
     finalTranscriptText = "";
     interimTranscriptText = "";
-    lastAutoScore = null;
     autoConfiguredSeconds = getSelectedAutoDurationSeconds();
     autoSecondsLeft = autoConfiguredSeconds;
     document.getElementById("autoSpeakClock").textContent = formatMMSS(autoConfiguredSeconds);
@@ -1594,6 +3029,7 @@
       "Your spoken English transcript will appear here as you speak...";
     document.getElementById("autoResultsSection").style.display = "none";
     document.getElementById("autoAudioPlaybackWrap").style.display = "none";
+    document.getElementById("autoSaveStatus").style.display = "none";
     document.getElementById("recordAutoIcon").textContent = "🎙️";
     document.getElementById("recordAutoLabel").textContent = "START RECORDING";
     document.getElementById("recordAutoBtn").classList.remove("recording");
@@ -1601,21 +3037,25 @@
     autoSecSelect.disabled = false;
   }
 
-  document.getElementById("openAutoSpeakingBtn").addEventListener("click", () => {
+  function openAutoSpeakingDirect() {
+    document.getElementById("autoBankSubtitle").textContent =
+      `Choose your practice time (MM:SS up to 59:59) and speak in English about any of the ${SPEAKING_PROMPTS.length} topics. Reference words are optional inspiration only.`;
     pickRandomSpeakingPrompt();
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     document.getElementById("speechSupportNotice").textContent = SpeechRec
       ? "Microphone & English Speech Recognition ready."
       : "Browser speech recognition unavailable. Use Chrome or Edge for automatic transcription.";
-
-    const saveBar = document.getElementById("studentSaveGradeBar");
-    saveBar.style.display = currentUser && currentUser.role === "student" ? "flex" : "none";
     showView("autoSpeaking");
+  }
+
+  document.getElementById("backFromAutoSpeakingHomeBtn").addEventListener("click", () => {
+    stopAutoSpeaking(true);
+    showView("home");
   });
 
-  document.getElementById("backFromAutoSpeakingBtn").addEventListener("click", () => {
+  document.getElementById("openSpeakingTimerFromAutoBtn").addEventListener("click", () => {
     stopAutoSpeaking(true);
-    showView("speaking");
+    showView("timer");
   });
 
   document.getElementById("recordAutoBtn").addEventListener("click", () => {
@@ -1742,14 +3182,18 @@
     const words = clean.split(/\s+/).filter(Boolean);
     const wordCount = words.length;
 
-    // Proportional word target based on selected practice duration (~55 words per minute, capped for long sessions)
     const minutesChosen = Math.max(0.25, Math.min(10, autoConfiguredSeconds / 60));
     const targetWords = Math.round(55 * minutesChosen);
     const fluencyScore = Math.min(40, Math.round((wordCount / targetWords) * 40));
 
     const uniqueWords = new Set(words);
-    const matchedKeywords = currentSpeakingPrompt.keywords.filter(kw => uniqueWords.has(kw));
-    const vocabScore = Math.min(30, Math.round((matchedKeywords.length / 4) * 30));
+    const topicMatches = currentSpeakingPrompt.topicTerms.filter(term => uniqueWords.has(term));
+    let topicScore = 0;
+    if (wordCount > 0) {
+      if (topicMatches.length >= 2) topicScore = 30;
+      else if (topicMatches.length === 1) topicScore = 18;
+      else topicScore = 6;
+    }
 
     const matchedConnectors = CONNECTORS.filter(c => uniqueWords.has(c));
     const connectorPts = Math.min(18, matchedConnectors.length * 6);
@@ -1757,57 +3201,39 @@
     const varietyPts = wordCount >= 10 ? Math.min(12, Math.round(uniqueRatio * 18)) : 0;
     const connectorsScore = Math.min(30, connectorPts + varietyPts);
 
-    const totalScore = wordCount === 0 ? 0 : Math.min(100, fluencyScore + vocabScore + connectorsScore);
-    lastAutoScore = totalScore;
+    const totalScore = wordCount === 0 ? 0 : Math.min(100, fluencyScore + topicScore + connectorsScore);
 
     document.getElementById("resTotalScore").textContent = totalScore;
     document.getElementById("resFluencyScore").textContent = `${fluencyScore}/40`;
-    document.getElementById("resVocabScore").textContent = `${vocabScore}/30`;
+    document.getElementById("resTopicScore").textContent = `${topicScore}/30`;
     document.getElementById("resConnectorsScore").textContent = `${connectorsScore}/30`;
 
     let feedback = "";
     if (wordCount === 0) {
       feedback = "No speech detected. Check your microphone permission and speak clearly in English.";
     } else if (totalScore >= 85) {
-      feedback = `Excellent fluency (${wordCount} words) and strong use of topic vocabulary (${matchedKeywords.join(", ") || "general terms"}).`;
+      feedback = `Great job! You talked about the topic (${currentSpeakingPrompt.category}) and spoke ${wordCount} words.`;
     } else if (totalScore >= 65) {
-      feedback = `Good job (${wordCount} words). Try adding more connectors (because, then, usually) and suggested topic words.`;
+      feedback = `Good job! You spoke ${wordCount} words. Keep talking about the topic and use simple connectors like "because" or "then".`;
     } else {
-      feedback = `Keep practicing (${wordCount} words). Aim for longer sentences using the suggested vocabulary above.`;
+      feedback = `Good try! You spoke ${wordCount} words. Try saying more about the topic in simple English.`;
     }
 
     document.getElementById("autoFeedbackText").textContent = feedback;
     document.getElementById("autoResultsSection").style.display = "block";
-  }
 
-  function saveAutoSpeakingGrade() {
-    if (!currentUser || currentUser.role !== "student" || lastAutoScore === null) return;
-    const month = document.getElementById("autoSaveMonthSelect").value;
-    const slot = parseInt(document.getElementById("autoSaveSlotSelect").value, 10);
-
-    if (!gradesMap[month]) gradesMap[month] = {};
-    if (!gradesMap[month]["Speaking"]) gradesMap[month]["Speaking"] = {};
-    if (!gradesMap[month]["Speaking"][currentUser.username]) {
-      gradesMap[month]["Speaking"][currentUser.username] = {};
+    const savedMsg = autoSaveStudentSkillScore("Speaking", totalScore);
+    if (savedMsg) {
+      showMsg(document.getElementById("autoSaveStatus"), savedMsg);
     }
-
-    gradesMap[month]["Speaking"][currentUser.username][slot] = lastAutoScore;
-    saveJSON(GRADES_KEY, gradesMap);
-
-    showMsg(
-      document.getElementById("autoSaveStatus"),
-      `Score ${lastAutoScore}/100 saved to Speaking (${month} - Class ${slot}).`
-    );
   }
 
-  // ================= MODULE TASKS =================
+  // ================= MODULE TASKS (LISTENING) =================
   function openModulePage(skill) {
     activeModuleSkill = skill;
     document.getElementById("module-page-title").textContent = skill.toUpperCase();
     document.getElementById("module-page-desc").textContent =
-      `${skill} tasks (4 classes per month).`;
-    document.getElementById("moduleSpeakingTimerBtn").style.display =
-      skill === "Speaking" ? "inline-block" : "none";
+      `${skill} practice exercises.`;
     renderModuleTasks();
     showView("module");
   }
@@ -1820,7 +3246,7 @@
       .sort((a, b) => a.slot - b.slot);
 
     if (matching.length === 0) {
-      container.innerHTML = `<div class="task-card">No tasks uploaded for ${activeModuleSkill} in ${month} yet.</div>`;
+      container.innerHTML = `<div class="task-card">No ${activeModuleSkill} audio/video exercises uploaded for ${month} yet.</div>`;
       return;
     }
 
@@ -2169,15 +3595,10 @@
     showMsg(statusEl, `Student "${displayName}" registered.`);
   });
 
-  // Speaking Practice -> Timer
-  document.getElementById("micPracticeBtn").addEventListener("click", () => {
-    showView("timer");
-  });
-
   document.getElementById("backToSpeakingBtn").addEventListener("click", (e) => {
     e.stopPropagation();
     pauseTimer();
-    showView("speaking");
+    showView("autoSpeaking");
   });
 
   // ================= TIMER LOGIC (UP TO 59:59 MM:SS) =================
