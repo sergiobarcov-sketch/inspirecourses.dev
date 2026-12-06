@@ -509,7 +509,7 @@
   .mic-icon { font-size: 42px; line-height: 1; }
   .mic-label { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
 
-  /* Auto-Graded Speaking, Reading & Writing Challenge UI */
+  /* Auto-Graded Speaking, Reading, Listening & Writing Challenge UI */
   .prompt-card {
     border: 2px solid var(--inspire-blue);
     background: var(--inspire-blue-soft);
@@ -897,7 +897,8 @@
         <div class="module-card" onclick="openModulePage('Listening')">
           <div class="module-icon">🎧</div>
           <div class="module-title">Listening</div>
-          <div class="module-desc">Audio & video practice</div>
+          <div class="module-desc">Test audio bank (A1–C2)</div>
+          <div class="module-tag">Start Listening →</div>
         </div>
 
         <div class="module-card" onclick="openAutoSpeakingDirect()">
@@ -917,7 +918,7 @@
         <div class="module-card" onclick="openAutoWritingDirect()">
           <div class="module-icon">✍️</div>
           <div class="module-title">Writing</div>
-          <div class="module-desc">12,000+ 10-question tense sets</div>
+          <div class="module-desc">12,000+ verb tense exercises</div>
           <div class="module-tag">Start Writing →</div>
         </div>
       </div>
@@ -933,11 +934,11 @@
     <footer class="site-footer">Designed by: Sergio Barco</footer>
   </section>
 
-  <!-- ================= 2. MODULE PAGE (LISTENING TASKS) ================= -->
+  <!-- ================= 2. MODULE PAGE (LISTENING TEST BANK A1–C2 + TEACHER TASKS) ================= -->
   <section id="module-view" class="view">
     <header class="top-header">
       <div class="header-left">
-        <button type="button" class="ctrl-btn" onclick="goHome()">← HOME</button>
+        <button type="button" class="ctrl-btn" onclick="stopListeningAudio(); goHome();">← HOME</button>
       </div>
       <div class="header-right">
         <div class="brand-badge">
@@ -953,16 +954,74 @@
     <main class="center-main">
       <div class="page-box">
         <h2 class="page-heading" id="module-page-title">LISTENING</h2>
-        <p class="page-sub" id="module-page-desc">Audio & video practice exercises.</p>
+        <p class="page-sub" id="module-page-desc">Test audio bank (1 per CEFR level: A1–C2) + monthly tasks.</p>
 
-        <div class="filter-bar">
-          <div class="field-group">
-            <label for="moduleMonthSelect">Month</label>
-            <select id="moduleMonthSelect" onchange="renderModuleTasks()"></select>
+        <!-- Test Audio Bank A1 - C2 -->
+        <div class="prompt-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <div class="level-pill-group" id="listeningLevelButtons">
+              <button type="button" class="level-btn active" data-lvl="A1" onclick="selectListeningLevel('A1')">A1</button>
+              <button type="button" class="level-btn" data-lvl="A2" onclick="selectListeningLevel('A2')">A2</button>
+              <button type="button" class="level-btn" data-lvl="B1" onclick="selectListeningLevel('B1')">B1</button>
+              <button type="button" class="level-btn" data-lvl="B2" onclick="selectListeningLevel('B2')">B2</button>
+              <button type="button" class="level-btn" data-lvl="C1" onclick="selectListeningLevel('C1')">C1</button>
+              <button type="button" class="level-btn" data-lvl="C2" onclick="selectListeningLevel('C2')">C2</button>
+            </div>
+            <span class="task-meta" id="listeningTestBadge">TEST AUDIO · LEVEL A1</span>
           </div>
+
+          <div class="prompt-topic-text" id="listeningAudioTitle">Morning Coffee & Bus</div>
+          <p style="margin:0 0 14px; font-size:13px; font-weight:700;" id="listeningAudioHint">
+            Press Play Audio, listen carefully, and answer the 5 questions below.
+          </p>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="ctrl-btn primary" id="playListeningBtn" onclick="playListeningAudio()">▶ PLAY AUDIO</button>
+            <button type="button" class="ctrl-btn" id="stopListeningBtn" onclick="stopListeningAudio()">⏹ STOP</button>
+            <span class="task-meta" id="listeningAudioStatus">READY</span>
+          </div>
+
+          <div class="transcript-box" id="listeningScriptBox" style="display:none; min-height:auto; margin-top:12px;"></div>
         </div>
 
-        <div id="moduleTasksList"></div>
+        <div id="listeningQuestionsContainer"></div>
+
+        <button type="button" class="primary-action-btn" id="submitListeningBtn" onclick="gradeListeningQuiz()">CHECK MY 5 ANSWERS</button>
+        <div class="status-msg" id="listeningValidationMsg" style="margin-top:12px;"></div>
+
+        <div id="listeningResultsSection" style="display:none; margin-top:18px;">
+          <div class="score-summary-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="score-stat-box">
+              <div class="score-stat-val" id="listenResScore">0</div>
+              <div class="score-stat-lbl">Final Score / 100</div>
+            </div>
+            <div class="score-stat-box">
+              <div class="score-stat-val" id="listenResCorrect">0/5</div>
+              <div class="score-stat-lbl">Correct Answers</div>
+            </div>
+            <div class="score-stat-box">
+              <div class="score-stat-val" id="listenResLevel">A1</div>
+              <div class="score-stat-lbl">CEFR Level</div>
+            </div>
+          </div>
+
+          <div class="task-card" style="margin-top:14px; background:var(--white); border:2px solid var(--inspire-blue);">
+            <div style="font-size:11px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:4px;">FEEDBACK (SIMPLE ENGLISH A1–A2)</div>
+            <p id="listeningFeedbackText" style="margin:0; font-size:15px; font-weight:700; line-height:1.5;"></p>
+          </div>
+          <div class="status-msg" id="listenAutoSaveNotice" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- Monthly Teacher Tasks -->
+        <div style="margin-top:28px; padding-top:20px; border-top:2px solid var(--inspire-border);">
+          <div class="filter-bar">
+            <div class="field-group">
+              <label for="moduleMonthSelect">Monthly Teacher Tasks</label>
+              <select id="moduleMonthSelect" onchange="renderModuleTasks()"></select>
+            </div>
+          </div>
+          <div id="moduleTasksList"></div>
+        </div>
       </div>
     </main>
 
@@ -1047,7 +1106,7 @@
     <footer class="site-footer">Designed by: Sergio Barco</footer>
   </section>
 
-  <!-- ================= 2D. AUTO-GRADED WRITING TENSE PRACTICE (10 QUESTIONS PER SET) ================= -->
+  <!-- ================= 2D. AUTO-GRADED WRITING TENSE PRACTICE ================= -->
   <section id="auto-writing-view" class="view">
     <header class="top-header">
       <div class="header-left">
@@ -1067,27 +1126,27 @@
     <main class="center-main">
       <div class="page-box">
         <h2 class="page-heading">WRITING — VERB TENSES</h2>
-        <p class="page-sub" id="writingBankSubtitle">Select the verb tense you want to practice, read the instruction, and complete all 10 sentences (+ affirmative, - negative, ? question).</p>
+        <p class="page-sub" id="writingBankSubtitle">Select the verb tense you want to practice, read the instruction, and complete the 5 sentences.</p>
 
         <div class="filter-bar" style="justify-content:space-between;">
           <div class="field-group" style="min-width:260px; flex:1; max-width:380px;">
             <label for="writingTenseSelect">Select Verb Tense</label>
             <select id="writingTenseSelect" onchange="loadNewWritingExercise()"></select>
           </div>
-          <button type="button" class="ctrl-btn primary" style="height:42px; align-self:end;" onclick="loadNewWritingExercise()">NEW 10-Q SET</button>
+          <button type="button" class="ctrl-btn primary" style="height:42px; align-self:end;" onclick="loadNewWritingExercise()">NEW EXERCISE</button>
         </div>
 
         <div class="prompt-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-            <span class="task-meta" id="writingTenseBadge">VERB BE (PRESENT)</span>
-            <span class="task-meta" id="writingSetCounter">SET #1 / 1000 · 10 QUESTIONS</span>
+            <span class="task-meta" id="writingTenseBadge">VERB BE</span>
+            <span class="task-meta" id="writingSetCounter">SET #1 / 1000</span>
           </div>
-          <div class="prompt-topic-text" id="writingInstructionText">Complete using the correct present form of verb be (am, is, are, am not, isn't, aren't) for affirmative (+), negative (-), and question (?) sentences.</div>
+          <div class="prompt-topic-text" id="writingInstructionText">Complete using the correct form of verb be (am, is, are, was, were).</div>
         </div>
 
         <div id="writingQuestionsContainer"></div>
 
-        <button type="button" class="primary-action-btn" id="submitWritingBtn" onclick="gradeWritingQuiz()">CHECK MY 10 ANSWERS</button>
+        <button type="button" class="primary-action-btn" id="submitWritingBtn" onclick="gradeWritingQuiz()">CHECK MY WRITING</button>
         <div class="status-msg" id="writingValidationMsg" style="margin-top:12px;"></div>
 
         <div id="writingResultsSection" style="display:none; margin-top:18px;">
@@ -1097,11 +1156,11 @@
               <div class="score-stat-lbl">Final Score / 100</div>
             </div>
             <div class="score-stat-box">
-              <div class="score-stat-val" id="writeResCorrect">0/10</div>
+              <div class="score-stat-val" id="writeResCorrect">0/5</div>
               <div class="score-stat-lbl">Correct Sentences</div>
             </div>
             <div class="score-stat-box">
-              <div class="score-stat-val" id="writeResTense">VERB BE (PRESENT)</div>
+              <div class="score-stat-val" id="writeResTense">VERB BE</div>
               <div class="score-stat-lbl">Verb Tense</div>
             </div>
           </div>
@@ -1560,6 +1619,231 @@
     userSlots[targetSlot] = Number(scoreValue);
     saveJSON(GRADES_KEY, gradesMap);
     return `Auto-saved ${scoreValue}/100 to ${skill} (${month} · Task ${targetSlot}).`;
+  }
+
+  // ================= TEST LISTENING BANK (1 AUDIO PER LEVEL: A1–C2) =================
+  const LISTENING_TEST_BANK = {
+    A1: {
+      level: "A1",
+      title: "Morning Coffee & The Bus",
+      rate: 0.92,
+      script: "Hello! My name is Leo. Every morning I wake up at seven o'clock. I drink one cup of hot coffee and eat two bananas. At seven thirty, I walk to the bus stop. The blue bus arrives at seven forty. I go to school and my English class starts at eight.",
+      questions: [
+        { q: "1. What is the speaker's name?", options: ["Leo", "Max", "Sam", "Tom"], correctIndex: 0 },
+        { q: "2. What time does Leo wake up?", options: ["6:00", "7:00", "7:30", "8:00"], correctIndex: 1 },
+        { q: "3. What does he eat for breakfast?", options: ["Pizza and soda", "Two bananas", "Eggs and toast", "Pancakes"], correctIndex: 1 },
+        { q: "4. What color is the bus?", options: ["Red", "Green", "Blue", "Yellow"], correctIndex: 2 },
+        { q: "5. When does his English class start?", options: ["At 7:30", "At 7:40", "At 8:00", "At 9:00"], correctIndex: 2 }
+      ]
+    },
+    A2: {
+      level: "A2",
+      title: "A Rainy Saturday at the Market",
+      rate: 0.96,
+      script: "Last Saturday, Mia went to the outdoor market with her brother. They wanted to buy fresh apples and bread for a picnic. Suddenly, it started to rain heavily. They ran into a small cafe, ordered hot chocolate, and waited until the rain stopped an hour later.",
+      questions: [
+        { q: "1. Who went to the market with Mia?", options: ["Her sister", "Her brother", "Her teacher", "Her boss"], correctIndex: 1 },
+        { q: "2. What did they want to buy?", options: ["Shoes and hats", "Apples and bread", "Fish and rice", "Books and pens"], correctIndex: 1 },
+        { q: "3. What happened suddenly?", options: ["It started to rain heavily", "The market closed early", "They lost their money", "The bus broke down"], correctIndex: 0 },
+        { q: "4. Where did they go for shelter?", options: ["A movie theater", "A small cafe", "A train station", "A library"], correctIndex: 1 },
+        { q: "5. How long did they wait?", options: ["Ten minutes", "Thirty minutes", "An hour", "Three hours"], correctIndex: 2 }
+      ]
+    },
+    B1: {
+      level: "B1",
+      title: "Changing Workout Habits",
+      rate: 1.0,
+      script: "For years, Sofia used to go to the gym late in the evening, but she often felt too tired after work. Two months ago, she switched to forty-minute morning sessions before breakfast. Now she has much more energy during the day, although waking up early was difficult during the first week.",
+      questions: [
+        { q: "1. Why did evening workouts stop working well for Sofia?", options: ["The gym was too crowded", "She often felt too tired after work", "Her membership expired", "It was too expensive"], correctIndex: 1 },
+        { q: "2. When did she change her routine?", options: ["Two days ago", "Two months ago", "Last year", "Last week"], correctIndex: 1 },
+        { q: "3. How long are her morning sessions?", options: ["Twenty minutes", "Forty minutes", "Ninety minutes", "Two hours"], correctIndex: 1 },
+        { q: "4. What is the main benefit she notices now?", options: ["More energy during the day", "Fewer meetings at work", "Cheaper groceries", "Longer weekends"], correctIndex: 0 },
+        { q: "5. What was hard at first?", options: ["Finding a gym partner", "Waking up early in week one", "Doing cardio exercises", "Drinking water"], correctIndex: 1 }
+      ]
+    },
+    B2: {
+      level: "B2",
+      title: "Why Short Breaks Improve Focus",
+      rate: 1.03,
+      script: "Many professionals believe that working nonstop for hours proves dedication, yet productivity research suggests the opposite. Taking brief five-to-ten-minute breaks every hour helps restore mental attention and prevents decision fatigue. Even stepping away from a screen to stretch or walk outside can noticeably improve accuracy on complex tasks.",
+      questions: [
+        { q: "1. What mistaken belief do many professionals have?", options: ["Working nonstop proves dedication", "Breaks are illegal at work", "Coffee ruins concentration", "Emails are always urgent"], correctIndex: 0 },
+        { q: "2. How long are the recommended brief breaks?", options: ["1 to 2 minutes", "5 to 10 minutes", "30 to 45 minutes", "1 full hour"], correctIndex: 1 },
+        { q: "3. What do short breaks help prevent?", options: ["Travel delays", "Decision fatigue", "Software updates", "Salary cuts"], correctIndex: 1 },
+        { q: "4. What simple action is mentioned away from a screen?", options: ["Sleeping for two hours", "Stretching or walking outside", "Checking social media", "Skipping lunch"], correctIndex: 1 },
+        { q: "5. What improves on complex tasks?", options: ["Speed only", "Accuracy", "Loud music", "Longer hours"], correctIndex: 1 }
+      ]
+    },
+    C1: {
+      level: "C1",
+      title: "Adaptability in Fast-Changing Teams",
+      rate: 1.06,
+      script: "When teams face sudden shifts in priorities or technology, rigid plans often fail before they even get underway. High-performing groups rely less on exhaustive micromanagement and more on clear shared goals paired with rapid feedback loops. That balance gives members enough autonomy to solve problems on the fly while staying aligned with the bigger picture.",
+      questions: [
+        { q: "1. What often happens to rigid plans during sudden shifts?", options: ["They become more popular", "They often fail early", "They eliminate all risks", "They require no updates"], correctIndex: 1 },
+        { q: "2. What do high-performing groups rely less on?", options: ["Clear goals", "Exhaustive micromanagement", "Team collaboration", "Problem solving"], correctIndex: 1 },
+        { q: "3. What is paired with clear shared goals?", options: ["Strict dress codes", "Rapid feedback loops", "Longer weekly reports", "Fixed schedules"], correctIndex: 1 },
+        { q: "4. What does autonomy allow team members to do?", options: ["Ignore deadlines", "Solve problems on the fly", "Work in total isolation", "Avoid communication"], correctIndex: 1 },
+        { q: "5. What must stay aligned despite flexibility?", options: ["The bigger picture", "Office furniture", "Lunch menus", "Time zones"], correctIndex: 0 }
+      ]
+    },
+    C2: {
+      level: "C2",
+      title: "The Paradox of Effortless Expertise",
+      rate: 1.08,
+      script: "What strikes observers as effortless mastery in a seasoned craftsperson is rarely the product of casual talent alone; rather, it reflects thousands of hours of deliberate pattern recognition and self-correction. Paradoxically, the smoother the execution looks from the outside, the less visible the underlying cognitive calibration becomes—which is precisely why novices so frequently underestimate the discipline required to sustain it.",
+      questions: [
+        { q: "1. What is behind seemingly effortless mastery?", options: ["Pure luck", "Deliberate pattern recognition and self-correction", "Avoiding practice", "Copying others blindly"], correctIndex: 1 },
+        { q: "2. What becomes less visible as execution looks smoother?", options: ["Underlying cognitive calibration", "The physical instrument", "The audience", "The clock"], correctIndex: 0 },
+        { q: "3. Why do novices often underestimate the craft?", options: ["They practice too much", "The discipline behind smooth execution is hidden", "Experts give false advice", "Rules never change"], correctIndex: 1 },
+        { q: "4. How does the speaker characterize 'casual talent alone'?", options: ["Sufficient on its own", "Rarely enough by itself", "Better than practice", "Unrelated to skill"], correctIndex: 1 },
+        { q: "5. What tone does the passage use toward mastery?", options: ["Dismissive", "Analytical and appreciative", "Sarcastic", "Indifferent"], correctIndex: 1 }
+      ]
+    }
+  };
+
+  let activeListeningLevel = "A1";
+  let listeningQuizSubmitted = false;
+
+  function selectListeningLevel(lvl) {
+    stopListeningAudio();
+    activeListeningLevel = lvl;
+    document.querySelectorAll("#listeningLevelButtons .level-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.lvl === lvl);
+    });
+    renderListeningTestExercise();
+  }
+
+  function renderListeningTestExercise() {
+    const item = LISTENING_TEST_BANK[activeListeningLevel] || LISTENING_TEST_BANK.A1;
+    listeningQuizSubmitted = false;
+
+    document.getElementById("listeningTestBadge").textContent = `TEST AUDIO · LEVEL ${item.level}`;
+    document.getElementById("listeningAudioTitle").textContent = item.title;
+    document.getElementById("listeningAudioStatus").textContent = "READY";
+    document.getElementById("listeningScriptBox").style.display = "none";
+    document.getElementById("listeningScriptBox").textContent = `Transcript (${item.level}): ${item.script}`;
+    document.getElementById("listeningResultsSection").style.display = "none";
+    document.getElementById("listeningValidationMsg").style.display = "none";
+    document.getElementById("listenAutoSaveNotice").style.display = "none";
+    document.getElementById("submitListeningBtn").disabled = false;
+
+    const qContainer = document.getElementById("listeningQuestionsContainer");
+    qContainer.innerHTML = item.questions.map((qObj, qIdx) => {
+      const optsHtml = qObj.options.map((optText, oIdx) => `
+        <label class="reading-option-label" id="lq_${qIdx}_opt_${oIdx}">
+          <input type="radio" name="listen_q_${qIdx}" value="${oIdx}">
+          <span>${optText}</span>
+        </label>
+      `).join("");
+
+      return `
+        <div class="reading-q-card">
+          <div class="reading-q-title">${qObj.q}</div>
+          ${optsHtml}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function playListeningAudio() {
+    const item = LISTENING_TEST_BANK[activeListeningLevel] || LISTENING_TEST_BANK.A1;
+    const statusEl = document.getElementById("listeningAudioStatus");
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(item.script);
+      utter.lang = "en-US";
+      utter.rate = item.rate || 1.0;
+
+      utter.onstart = () => {
+        statusEl.textContent = "PLAYING AUDIO...";
+      };
+      utter.onend = () => {
+        statusEl.textContent = "FINISHED";
+      };
+      utter.onerror = () => {
+        statusEl.textContent = "TRANSCRIPT SHOWN";
+        document.getElementById("listeningScriptBox").style.display = "block";
+      };
+
+      window.speechSynthesis.speak(utter);
+    } else {
+      statusEl.textContent = "TRANSCRIPT SHOWN";
+      document.getElementById("listeningScriptBox").style.display = "block";
+    }
+  }
+
+  function stopListeningAudio() {
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch {}
+    }
+    const statusEl = document.getElementById("listeningAudioStatus");
+    if (statusEl) statusEl.textContent = "STOPPED";
+  }
+
+  function gradeListeningQuiz() {
+    const item = LISTENING_TEST_BANK[activeListeningLevel] || LISTENING_TEST_BANK.A1;
+    if (!item || listeningQuizSubmitted) return;
+    const valMsg = document.getElementById("listeningValidationMsg");
+
+    const selectedAnswers = [];
+    for (let i = 0; i < item.questions.length; i++) {
+      const checked = document.querySelector(`input[name="listen_q_${i}"]:checked`);
+      if (!checked) {
+        showMsg(valMsg, "Please answer all 5 listening questions before checking your score.");
+        return;
+      }
+      selectedAnswers.push(parseInt(checked.value, 10));
+    }
+
+    listeningQuizSubmitted = true;
+    document.getElementById("submitListeningBtn").disabled = true;
+    document.getElementById("listeningScriptBox").style.display = "block";
+
+    let correctCount = 0;
+    item.questions.forEach((qObj, qIdx) => {
+      const chosenIdx = selectedAnswers[qIdx];
+      const rightIdx = qObj.correctIndex;
+      if (chosenIdx === rightIdx) correctCount++;
+
+      qObj.options.forEach((_, oIdx) => {
+        const lbl = document.getElementById(`lq_${qIdx}_opt_${oIdx}`);
+        const inp = lbl.querySelector("input");
+        inp.disabled = true;
+        if (oIdx === rightIdx) {
+          lbl.classList.add("correct-opt");
+        } else if (oIdx === chosenIdx && chosenIdx !== rightIdx) {
+          lbl.classList.add("wrong-opt");
+        }
+      });
+    });
+
+    const finalScore = correctCount * 20;
+
+    document.getElementById("listenResScore").textContent = finalScore;
+    document.getElementById("listenResCorrect").textContent = `${correctCount}/5`;
+    document.getElementById("listenResLevel").textContent = item.level;
+
+    let simpleFeedback = "";
+    if (correctCount === 5) {
+      simpleFeedback = `Great job! You got 5 out of 5 answers right on level ${item.level}. You listened very carefully!`;
+    } else if (correctCount >= 3) {
+      simpleFeedback = `Good work! You got ${correctCount} out of 5 answers right. Read the audio script below and check the green answers.`;
+    } else {
+      simpleFeedback = `Nice try! You got ${correctCount} out of 5 answers right. Listen again and read the script below to practice your ear.`;
+    }
+
+    document.getElementById("listeningFeedbackText").textContent = simpleFeedback;
+    document.getElementById("listeningResultsSection").style.display = "block";
+
+    const savedMsg = autoSaveStudentSkillScore("Listening", finalScore);
+    if (savedMsg) {
+      showMsg(document.getElementById("listenAutoSaveNotice"), savedMsg);
+    }
+
+    document.getElementById("listeningResultsSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   // ================= 1,440+ SPEAKING TOPICS GENERATOR =================
@@ -2255,72 +2539,151 @@
     document.getElementById("readingResultsSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  // ================= 12,000+ WRITING VERB TENSE EXERCISES (10 QUESTIONS PER SET) =================
+  // ================= 12,000+ WRITING VERB TENSE EXERCISES GENERATOR =================
   const WRITING_TENSES_CONFIG = [
     {
-      id: "VERB_BE_PRESENT",
-      label: "Verb Be (Present)",
-      instruction: "Complete using the correct present form of verb be (am, is, are, am not, isn't, aren't) for affirmative (+), negative (-), and question (?) sentences."
-    },
-    {
-      id: "VERB_BE_PAST",
-      label: "Verb Be (Past)",
-      instruction: "Complete using the correct past form of verb be (was, were, wasn't, weren't) for affirmative (+), negative (-), and question (?) sentences."
+      id: "VERB_BE",
+      label: "Verb Be",
+      instruction: "Complete using the correct form of verb be (am, is, are, was, were).",
+      examples: [
+        { sub: "I", time: "now", place: "at home", adj: "happy", ansNow: ["am"], ansPast: ["was"] },
+        { sub: "She", time: "today", place: "at the park", adj: "excited", ansNow: ["is"], ansPast: ["was"] },
+        { sub: "They", time: "this morning", place: "in class", adj: "ready", ansNow: ["are"], ansPast: ["were"] },
+        { sub: "We", time: "right now", place: "in the kitchen", adj: "hungry", ansNow: ["are"], ansPast: ["were"] },
+        { sub: "He", time: "today", place: "at the gym", adj: "tired", ansNow: ["is"], ansPast: ["was"] }
+      ]
     },
     {
       id: "PRESENT_SIMPLE",
       label: "Present Simple",
-      instruction: "Complete using Present Simple (+ affirmative, - negative with don't/doesn't, ? question with do/does) for all 10 sentences."
+      instruction: "Complete using the correct Present Simple form of the verb in parentheses.",
+      examples: [
+        { base: "drink", third: "drinks", sub: "She", obj: "coffee every morning" },
+        { base: "play", third: "plays", sub: "He", obj: "soccer on Saturdays" },
+        { base: "study", third: "studies", sub: "Mia", obj: "English every night" },
+        { base: "cook", third: "cooks", sub: "My dad", obj: "pasta on Sundays" },
+        { base: "walk", third: "walks", sub: "Leo", obj: "to school in the morning" }
+      ]
     },
     {
       id: "PAST_SIMPLE",
       label: "Past Simple",
-      instruction: "Complete using Past Simple (+ affirmative, - negative with didn't, ? question with did) for all 10 sentences."
+      instruction: "Complete using the correct Past Simple form of the verb in parentheses.",
+      examples: [
+        { base: "visit", past: "visited", sub: "We", obj: "a museum last weekend" },
+        { base: "go", past: "went", sub: "She", obj: "to the market yesterday" },
+        { base: "eat", past: "ate", sub: "They", obj: "tacos for dinner last night" },
+        { base: "watch", past: "watched", sub: "He", obj: "a funny movie on Friday" },
+        { base: "buy", past: "bought", sub: "I", obj: "a new notebook yesterday" }
+      ]
     },
     {
       id: "PAST_PARTICIPLE",
       label: "Past Participle",
-      instruction: "Complete using the correct Past Participle form (V3) for all 10 sentences (+, -, ?)."
+      instruction: "Complete using the correct Past Participle form (V3) of the verb in parentheses.",
+      examples: [
+        { base: "write", pp: "written", frame: "The funny story was ____ by a young student." },
+        { base: "break", pp: "broken", frame: "The old cup is ____ on the table." },
+        { base: "sing", pp: "sung", frame: "That song was ____ at the school party." },
+        { base: "eat", pp: "eaten", frame: "All the cookies were ____ before noon." },
+        { base: "take", pp: "taken", frame: "Great photos were ____ during the trip." }
+      ]
     },
     {
       id: "PRESENT_PERFECT",
       label: "Present Perfect",
-      instruction: "Complete using Present Perfect (+ have/has + V3, - haven't/hasn't + V3, ? Have/Has + subj + V3) for all 10 sentences."
+      instruction: "Complete using Present Perfect (have / has + past participle) of the verb in parentheses.",
+      examples: [
+        { base: "finish", pp: "finished", sub: "I", obj: "my homework already" },
+        { base: "see", pp: "seen", sub: "She", obj: "that movie three times" },
+        { base: "travel", pp: "traveled", sub: "They", obj: "to many cities" },
+        { base: "clean", pp: "cleaned", sub: "He", obj: "his room today" },
+        { base: "learn", pp: "learned", sub: "We", obj: "many new English words" }
+      ]
     },
     {
       id: "PAST_PERFECT",
       label: "Past Perfect",
-      instruction: "Complete using Past Perfect (+ had + V3, - hadn't + V3, ? Had + subj + V3) for all 10 sentences."
+      instruction: "Complete using Past Perfect (had + past participle) of the verb in parentheses.",
+      examples: [
+        { base: "leave", pp: "had left", sub: "When we arrived, they", obj: "already" },
+        { base: "start", pp: "had started", sub: "By 8:00 AM, the class", obj: "already" },
+        { base: "finish", pp: "had finished", sub: "Before dinner, she", obj: "her tasks" },
+        { base: "eat", pp: "had eaten", sub: "When he got home, we", obj: "already" },
+        { base: "rain", pp: "had rained", sub: "The streets were wet because it", obj: "heavily" }
+      ]
     },
     {
       id: "PRESENT_CONTINUOUS",
       label: "Present Continuous",
-      instruction: "Complete using Present Continuous (+ am/is/are + -ing, - negative, ? question) for all 10 sentences."
+      instruction: "Complete using Present Continuous (am / is / are + -ing) of the verb in parentheses.",
+      examples: [
+        { base: "read", ing: "reading", sub: "I", obj: "an interesting book right now" },
+        { base: "listen", ing: "listening", sub: "She", obj: "to music at the moment" },
+        { base: "run", ing: "running", sub: "They", obj: "in the park right now" },
+        { base: "make", ing: "making", sub: "He", obj: "breakfast in the kitchen now" },
+        { base: "practice", ing: "practicing", sub: "We", obj: "English speaking today" }
+      ]
     },
     {
       id: "PAST_CONTINUOUS",
       label: "Past Continuous",
-      instruction: "Complete using Past Continuous (+ was/were + -ing, - wasn't/weren't + -ing, ? Was/Were + subj + -ing) for all 10 sentences."
+      instruction: "Complete using Past Continuous (was / were + -ing) of the verb in parentheses.",
+      examples: [
+        { base: "sleep", ing: "sleeping", sub: "I", auxPast: "was", obj: "when the alarm rang" },
+        { base: "cook", ing: "cooking", sub: "She", auxPast: "was", obj: "when her friends arrived" },
+        { base: "play", ing: "playing", sub: "They", auxPast: "were", obj: "soccer when it started to rain" },
+        { base: "drive", ing: "driving", sub: "He", auxPast: "was", obj: "home at 7:00 PM" },
+        { base: "study", ing: "studying", sub: "We", auxPast: "were", obj: "together yesterday evening" }
+      ]
     },
     {
       id: "FUTURE_WILL_GOING_TO",
       label: "Future (Will / Going To)",
-      instruction: "Complete using Future (+ will / going to, - won't / not going to, ? Will / Be + subj + going to) for all 10 sentences."
+      instruction: "Complete using the correct future form (will / am going to / is going to / are going to) for the prompt.",
+      examples: [
+        { sub: "I", hint: "will / am going to", obj: "call you later tonight" },
+        { sub: "She", hint: "is going to / will", obj: "visit her family next month" },
+        { sub: "They", hint: "are going to / will", obj: "travel in December" },
+        { sub: "He", hint: "will / is going to", obj: "help us with the project" },
+        { sub: "We", hint: "are going to / will", obj: "practice more tomorrow" }
+      ]
     },
     {
       id: "PRESENT_PERFECT_CONTINUOUS",
       label: "Present Perfect Continuous",
-      instruction: "Complete using Present Perfect Continuous (+ have/has been + -ing, - negative, ? question) for all 10 sentences."
+      instruction: "Complete using Present Perfect Continuous (have / has been + -ing) of the verb in parentheses.",
+      examples: [
+        { base: "wait", ing: "waiting", sub: "I", aux: "have been", obj: "for the bus for twenty minutes" },
+        { base: "work", ing: "working", sub: "She", aux: "has been", obj: "on this project all morning" },
+        { base: "train", ing: "training", sub: "They", aux: "have been", obj: "hard for the tournament" },
+        { base: "practice", ing: "practicing", sub: "He", aux: "has been", obj: "speaking English every day" },
+        { base: "learn", ing: "learning", sub: "We", aux: "have been", obj: "new grammar rules this month" }
+      ]
     },
     {
       id: "PAST_PERFECT_CONTINUOUS",
       label: "Past Perfect Continuous",
-      instruction: "Complete using Past Perfect Continuous (+ had been + -ing, - hadn't been + -ing, ? Had + subj + been + -ing) for all 10 sentences."
+      instruction: "Complete using Past Perfect Continuous (had been + -ing) of the verb in parentheses.",
+      examples: [
+        { base: "walk", ing: "walking", sub: "They", obj: "for an hour before they found the cafe" },
+        { base: "study", ing: "studying", sub: "She", obj: "all afternoon before the test" },
+        { base: "drive", ing: "driving", sub: "He", obj: "for three hours before taking a break" },
+        { base: "cook", ing: "cooking", sub: "I", obj: "before the guests arrived" },
+        { base: "practice", ing: "practicing", sub: "We", obj: "for weeks before the presentation" }
+      ]
     },
     {
       id: "FUTURE_CONTINUOUS",
       label: "Future Continuous",
-      instruction: "Complete using Future Continuous (+ will be + -ing, - won't be + -ing, ? Will + subj + be + -ing) for all 10 sentences."
+      instruction: "Complete using Future Continuous (will be + -ing) of the verb in parentheses.",
+      examples: [
+        { base: "work", ing: "working", sub: "I", obj: "at this time tomorrow" },
+        { base: "travel", ing: "traveling", sub: "She", obj: "this time next week" },
+        { base: "relax", ing: "relaxing", sub: "They", obj: "on the beach this weekend" },
+        { base: "study", ing: "studying", sub: "He", obj: "at 8:00 PM tonight" },
+        { base: "celebrate", ing: "celebrating", sub: "We", obj: "together next month" }
+      ]
     }
   ];
 
@@ -2328,332 +2691,139 @@
     const bank = {};
     const names = ["Leo", "Mia", "Sofia", "Max", "Elena", "Diego", "Chloe", "Bruno", "Nora", "Oscar"];
     const places = ["at home", "at school", "at the park", "in the office", "at the cafe"];
-    const actionItems = [
-      { base: "drink", third: "drinks", past: "drank", pp: "drunk", ing: "drinking", obj: "coffee every morning" },
-      { base: "play", third: "plays", past: "played", pp: "played", ing: "playing", obj: "soccer on weekends" },
-      { base: "study", third: "studies", past: "studied", pp: "studied", ing: "studying", obj: "English every evening" },
-      { base: "cook", third: "cooks", past: "cooked", pp: "cooked", ing: "cooking", obj: "dinner at home" },
-      { base: "visit", third: "visits", past: "visited", pp: "visited", ing: "visiting", obj: "the local market" },
-      { base: "read", third: "reads", past: "read", pp: "read", ing: "reading", obj: "interesting books" }
-    ];
 
     WRITING_TENSES_CONFIG.forEach(tCfg => {
       bank[tCfg.id] = [];
       for (let setNum = 0; setNum < 1000; setNum++) {
         const qs = [];
-        for (let qIdx = 0; qIdx < 10; qIdx++) {
-          const modeCycle = qIdx % 3; // 0 = affirmative (+), 1 = negative (-), 2 = question (?)
-          const signLabel = modeCycle === 0 ? "(+)" : (modeCycle === 1 ? "(-)" : "(?)");
-          const subj = qIdx === 0 ? "I" : (qIdx === 4 ? "They" : (qIdx === 7 ? "We" : names[(setNum + qIdx) % names.length]));
+        for (let qIdx = 0; qIdx < 5; qIdx++) {
+          const altPerson = names[(setNum + qIdx) % names.length];
           const altPlace = places[(setNum * 3 + qIdx) % places.length];
-          const act = actionItems[(setNum + qIdx) % actionItems.length];
 
-          if (tCfg.id === "VERB_BE_PRESENT") {
-            const isI = subj === "I";
-            const isPluralOrYou = subj === "They" || subj === "We" || subj === "You";
-            const posForm = isI ? "am" : (isPluralOrYou ? "are" : "is");
-            const negForms = isI ? ["am not", "i'm not"] : (isPluralOrYou ? ["are not", "aren't"] : ["is not", "isn't"]);
-
-            if (modeCycle === 0) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____ ${altPlace} today. (be)`,
-                accepted: [posForm],
-                displayAnswer: posForm
-              });
-            } else if (modeCycle === 1) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${altPlace} right now. (not / be)`,
-                accepted: negForms,
-                displayAnswer: `${negForms[0]} (${negForms[1]})`
-              });
+          if (tCfg.id === "VERB_BE") {
+            const isPast = (setNum + qIdx) % 2 === 1;
+            const subj = qIdx === 0 ? "I" : (qIdx === 3 || qIdx === 4 ? "We" : altPerson);
+            let accepted = [];
+            let hintVerb = "be";
+            if (subj === "I") {
+              accepted = isPast ? ["was"] : ["am"];
+              hintVerb = isPast ? "be — past" : "be — present";
+            } else if (subj === "We") {
+              accepted = isPast ? ["were"] : ["are"];
+              hintVerb = isPast ? "be — past" : "be — present";
             } else {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} ready for class today? (be)`,
-                accepted: [posForm],
-                displayAnswer: posForm
-              });
+              accepted = isPast ? ["was"] : ["is"];
+              hintVerb = isPast ? "be — past" : "be — present";
             }
-          } else if (tCfg.id === "VERB_BE_PAST") {
-            const useWere = subj === "They" || subj === "We" || subj === "You";
-            const posForm = useWere ? "were" : "was";
-            const negForms = useWere ? ["were not", "weren't"] : ["was not", "wasn't"];
-
-            if (modeCycle === 0) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____ ${altPlace} yesterday. (be)`,
-                accepted: [posForm],
-                displayAnswer: posForm
-              });
-            } else if (modeCycle === 1) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${altPlace} last night. (not / be)`,
-                accepted: negForms,
-                displayAnswer: `${negForms[0]} (${negForms[1]})`
-              });
-            } else {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} at the park yesterday? (be)`,
-                accepted: [posForm],
-                displayAnswer: posForm
-              });
-            }
+            const timeLabel = isPast ? "yesterday" : "right now";
+            qs.push({
+              prompt: `${qIdx + 1}. ${subj} ____ ${altPlace} ${timeLabel}. (${hintVerb})`,
+              accepted,
+              displayAnswer: accepted[0]
+            });
           } else if (tCfg.id === "PRESENT_SIMPLE") {
-            const is3rd = !["I", "We", "They", "You"].includes(subj);
-            const auxNeg = is3rd ? ["does not", "doesn't"] : ["do not", "don't"];
-            const auxQ = is3rd ? "does" : "do";
-
-            if (modeCycle === 0) {
-              const ans = is3rd ? act.third : act.base;
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____ ${act.obj}. (${act.base})`,
-                accepted: [ans],
-                displayAnswer: ans
-              });
-            } else if (modeCycle === 1) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${act.obj}. (not / ${act.base})`,
-                accepted: [
-                  `${auxNeg[0]} ${act.base}`,
-                  `${auxNeg[1]} ${act.base}`
-                ],
-                displayAnswer: `${auxNeg[1]} ${act.base}`
-              });
-            } else {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} ${act.obj}? (${act.base})`,
-                accepted: [auxQ],
-                displayAnswer: auxQ
-              });
-            }
+            const useSingular3rd = qIdx === 0 || qIdx === 1 || qIdx === 2;
+            const subj = useSingular3rd ? altPerson : (qIdx === 3 ? "They" : "We");
+            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
+            const ans = useSingular3rd ? verbObj.third : verbObj.base;
+            qs.push({
+              prompt: `${qIdx + 1}. ${subj} ____ ${verbObj.obj}. (${verbObj.base})`,
+              accepted: [ans],
+              displayAnswer: ans
+            });
           } else if (tCfg.id === "PAST_SIMPLE") {
-            if (modeCycle === 0) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____ ${act.obj} yesterday. (${act.base})`,
-                accepted: [act.past],
-                displayAnswer: act.past
-              });
-            } else if (modeCycle === 1) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${act.obj} yesterday. (not / ${act.base})`,
-                accepted: [`did not ${act.base}`, `didn't ${act.base}`],
-                displayAnswer: `didn't ${act.base}`
-              });
-            } else {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} ${act.obj} yesterday? (${act.base})`,
-                accepted: ["did"],
-                displayAnswer: "did"
-              });
-            }
+            const subj = qIdx === 4 ? "I" : altPerson;
+            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
+            qs.push({
+              prompt: `${qIdx + 1}. ${subj} ____ ${verbObj.obj}. (${verbObj.base})`,
+              accepted: [verbObj.past],
+              displayAnswer: verbObj.past
+            });
           } else if (tCfg.id === "PAST_PARTICIPLE") {
-            if (modeCycle === 0) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} The task was ____ on time. (${act.base})`,
-                accepted: [act.pp],
-                displayAnswer: act.pp
-              });
-            } else if (modeCycle === 1) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} The task was not ____ yet. (${act.base})`,
-                accepted: [act.pp],
-                displayAnswer: act.pp
-              });
-            } else {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} Was the task ____ before noon? (${act.base})`,
-                accepted: [act.pp],
-                displayAnswer: act.pp
-              });
-            }
+            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
+            const sent = verbObj.frame.replace("____", "________");
+            qs.push({
+              prompt: `${qIdx + 1}. ${sent} (${verbObj.base})`,
+              accepted: [verbObj.pp],
+              displayAnswer: verbObj.pp
+            });
           } else if (tCfg.id === "PRESENT_PERFECT") {
-            const isHave = ["I", "We", "They", "You"].includes(subj);
-            const auxPos = isHave ? "have" : "has";
-            const auxNeg = isHave ? ["have not", "haven't"] : ["has not", "hasn't"];
-
-            if (modeCycle === 0) {
-              const ans = `${auxPos} ${act.pp}`;
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${act.obj}. (${act.base})`,
-                accepted: [ans, act.pp],
-                displayAnswer: ans
-              });
-            } else if (modeCycle === 1) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____________ ${act.obj} yet. (not / ${act.base})`,
-                accepted: [`${auxNeg[0]} ${act.pp}`, `${auxNeg[1]} ${act.pp}`, act.pp],
-                displayAnswer: `${auxNeg[1]} ${act.pp}`
-              });
-            } else {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} ${act.obj} before? (${act.base})`,
-                accepted: [auxPos],
-                displayAnswer: auxPos
-              });
-            }
+            const subj = qIdx === 0 ? "I" : (qIdx === 4 ? "We" : altPerson);
+            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
+            const aux = subj === "I" || subj === "We" ? "have" : "has";
+            const fullAns = `${aux} ${verbObj.pp}`;
+            qs.push({
+              prompt: `${qIdx + 1}. ${subj} ________ ${verbObj.obj}. (${verbObj.base})`,
+              accepted: [fullAns, verbObj.pp],
+              displayAnswer: fullAns
+            });
           } else if (tCfg.id === "PAST_PERFECT") {
-            if (modeCycle === 0) {
-              const ans = `had ${act.pp}`;
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} By 8:00 AM, ${subj} ________ ${act.obj}. (${act.base})`,
-                accepted: [ans, act.pp],
-                displayAnswer: ans
-              });
-            } else if (modeCycle === 1) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} Before 8:00 AM, ${subj} ____________ ${act.obj}. (not / ${act.base})`,
-                accepted: [`had not ${act.pp}`, `hadn't ${act.pp}`, act.pp],
-                displayAnswer: `hadn't ${act.pp}`
-              });
-            } else {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} ${act.obj} before noon? (${act.base})`,
-                accepted: ["had"],
-                displayAnswer: "had"
-              });
-            }
+            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
+            const fullAns = `had ${verbObj.pp}`;
+            qs.push({
+              prompt: `${qIdx + 1}. ${verbObj.sub} ________ ${verbObj.obj}. (${verbObj.base})`,
+              accepted: [fullAns, verbObj.pp],
+              displayAnswer: fullAns
+            });
           } else if (tCfg.id === "PRESENT_CONTINUOUS") {
-            const isI = subj === "I";
-            const isPluralOrYou = subj === "They" || subj === "We" || subj === "You";
-            const auxPos = isI ? "am" : (isPluralOrYou ? "are" : "is");
-            const auxNeg = isI ? ["am not", "i'm not"] : (isPluralOrYou ? ["are not", "aren't"] : ["is not", "isn't"]);
-
-            if (modeCycle === 0) {
-              const ans = `${auxPos} ${act.ing}`;
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${act.obj} right now. (${act.base})`,
-                accepted: [ans, act.ing],
-                displayAnswer: ans
-              });
-            } else if (modeCycle === 1) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____________ ${act.obj} right now. (not / ${act.base})`,
-                accepted: [`${auxNeg[0]} ${act.ing}`, `${auxNeg[1]} ${act.ing}`, act.ing],
-                displayAnswer: `${auxNeg[1]} ${act.ing}`
-              });
-            } else {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} ${act.obj} right now? (${act.base})`,
-                accepted: [auxPos],
-                displayAnswer: auxPos
-              });
-            }
+            const subj = qIdx === 0 ? "I" : (qIdx === 4 ? "We" : altPerson);
+            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
+            const aux = subj === "I" ? "am" : (subj === "We" ? "are" : "is");
+            const fullAns = `${aux} ${verbObj.ing}`;
+            qs.push({
+              prompt: `${qIdx + 1}. ${subj} ________ ${verbObj.obj}. (${verbObj.base})`,
+              accepted: [fullAns, verbObj.ing],
+              displayAnswer: fullAns
+            });
           } else if (tCfg.id === "PAST_CONTINUOUS") {
-            const useWere = subj === "They" || subj === "We" || subj === "You";
-            const auxPos = useWere ? "were" : "was";
-            const auxNeg = useWere ? ["were not", "weren't"] : ["was not", "wasn't"];
-
-            if (modeCycle === 0) {
-              const ans = `${auxPos} ${act.ing}`;
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${act.obj} at 6:00 PM. (${act.base})`,
-                accepted: [ans, act.ing],
-                displayAnswer: ans
-              });
-            } else if (modeCycle === 1) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____________ ${act.obj} at 6:00 PM. (not / ${act.base})`,
-                accepted: [`${auxNeg[0]} ${act.ing}`, `${auxNeg[1]} ${act.ing}`, act.ing],
-                displayAnswer: `${auxNeg[1]} ${act.ing}`
-              });
-            } else {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} ${act.obj} at 6:00 PM? (${act.base})`,
-                accepted: [auxPos],
-                displayAnswer: auxPos
-              });
-            }
+            const subj = qIdx === 0 ? "I" : (qIdx === 4 ? "We" : altPerson);
+            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
+            const aux = subj === "We" ? "were" : "was";
+            const fullAns = `${aux} ${verbObj.ing}`;
+            qs.push({
+              prompt: `${qIdx + 1}. ${subj} ________ ${verbObj.obj}. (${verbObj.base})`,
+              accepted: [fullAns, verbObj.ing],
+              displayAnswer: fullAns
+            });
           } else if (tCfg.id === "FUTURE_WILL_GOING_TO") {
-            const isI = subj === "I";
-            const isPluralOrYou = subj === "They" || subj === "We" || subj === "You";
-            const beGoing = isI ? "am going to" : (isPluralOrYou ? "are going to" : "is going to");
-
-            if (modeCycle === 0) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${act.obj} tomorrow. (${act.base})`,
-                accepted: [`will ${act.base}`, `${beGoing} ${act.base}`],
-                displayAnswer: `will ${act.base} / ${beGoing} ${act.base}`
-              });
-            } else if (modeCycle === 1) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____________ ${act.obj} tomorrow. (not / ${act.base})`,
-                accepted: [`will not ${act.base}`, `won't ${act.base}`],
-                displayAnswer: `won't ${act.base}`
-              });
-            } else {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} ${act.obj} tomorrow? (${act.base})`,
-                accepted: ["will"],
-                displayAnswer: "will"
-              });
-            }
+            const subj = qIdx === 0 ? "I" : (qIdx === 4 ? "We" : altPerson);
+            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
+            const beForm = subj === "I" ? "am going to" : (subj === "We" ? "are going to" : "is going to");
+            const mainV = verbObj.obj.split(" ")[0];
+            const rest = verbObj.obj.split(" ").slice(1).join(" ");
+            qs.push({
+              prompt: `${qIdx + 1}. ${subj} ________ ${mainV} ${rest}. (${mainV})`,
+              accepted: [`will ${mainV}`, `${beForm} ${mainV}`],
+              displayAnswer: `will ${mainV} / ${beForm} ${mainV}`
+            });
           } else if (tCfg.id === "PRESENT_PERFECT_CONTINUOUS") {
-            const isHave = ["I", "We", "They", "You"].includes(subj);
-            const auxPos = isHave ? "have been" : "has been";
-            const auxNeg = isHave ? ["have not been", "haven't been"] : ["has not been", "hasn't been"];
-
-            if (modeCycle === 0) {
-              const ans = `${auxPos} ${act.ing}`;
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____________ ${act.obj} for hours. (${act.base})`,
-                accepted: [ans, act.ing],
-                displayAnswer: ans
-              });
-            } else if (modeCycle === 1) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________________ ${act.obj} today. (not / ${act.base})`,
-                accepted: [`${auxNeg[0]} ${act.ing}`, `${auxNeg[1]} ${act.ing}`, act.ing],
-                displayAnswer: `${auxNeg[1]} ${act.ing}`
-              });
-            } else {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} been ${act.obj} today? (${act.base})`,
-                accepted: [isHave ? "have" : "has"],
-                displayAnswer: isHave ? "have" : "has"
-              });
-            }
+            const subj = qIdx === 0 ? "I" : (qIdx === 4 ? "We" : altPerson);
+            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
+            const aux = subj === "I" || subj === "We" ? "have been" : "has been";
+            const fullAns = `${aux} ${verbObj.ing}`;
+            qs.push({
+              prompt: `${qIdx + 1}. ${subj} ____________ ${verbObj.obj}. (${verbObj.base})`,
+              accepted: [fullAns, verbObj.ing],
+              displayAnswer: fullAns
+            });
           } else if (tCfg.id === "PAST_PERFECT_CONTINUOUS") {
-            if (modeCycle === 0) {
-              const ans = `had been ${act.ing}`;
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____________ ${act.obj} before it rained. (${act.base})`,
-                accepted: [ans, act.ing],
-                displayAnswer: ans
-              });
-            } else if (modeCycle === 1) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________________ ${act.obj} before it rained. (not / ${act.base})`,
-                accepted: [`had not been ${act.ing}`, `hadn't been ${act.ing}`, act.ing],
-                displayAnswer: `hadn't been ${act.ing}`
-              });
-            } else {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} been ${act.obj} before it rained? (${act.base})`,
-                accepted: ["had"],
-                displayAnswer: "had"
-              });
-            }
+            const subj = qIdx === 0 ? "I" : (qIdx === 4 ? "We" : altPerson);
+            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
+            const fullAns = `had been ${verbObj.ing}`;
+            qs.push({
+              prompt: `${qIdx + 1}. ${subj} ____________ ${verbObj.obj}. (${verbObj.base})`,
+              accepted: [fullAns, verbObj.ing],
+              displayAnswer: fullAns
+            });
           } else {
-            // FUTURE_CONTINUOUS
-            if (modeCycle === 0) {
-              const ans = `will be ${act.ing}`;
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ________ ${act.obj} at this time tomorrow. (${act.base})`,
-                accepted: [ans, act.ing],
-                displayAnswer: ans
-              });
-            } else if (modeCycle === 1) {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ${subj} ____________ ${act.obj} at this time tomorrow. (not / ${act.base})`,
-                accepted: [`will not be ${act.ing}`, `won't be ${act.ing}`, act.ing],
-                displayAnswer: `won't be ${act.ing}`
-              });
-            } else {
-              qs.push({
-                prompt: `${qIdx + 1}. ${signLabel} ____ ${subj} be ${act.obj} at this time tomorrow? (${act.base})`,
-                accepted: ["will"],
-                displayAnswer: "will"
-              });
-            }
+            const subj = qIdx === 0 ? "I" : (qIdx === 4 ? "We" : altPerson);
+            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
+            const fullAns = `will be ${verbObj.ing}`;
+            qs.push({
+              prompt: `${qIdx + 1}. ${subj} ________ ${verbObj.obj}. (${verbObj.base})`,
+              accepted: [fullAns, verbObj.ing],
+              displayAnswer: fullAns
+            });
           }
         }
         bank[tCfg.id].push({
@@ -2690,14 +2860,14 @@
   function openAutoWritingDirect() {
     const totalSets = Object.values(WRITING_BANK).reduce((sum, arr) => sum + arr.length, 0);
     document.getElementById("writingBankSubtitle").textContent =
-      `Select a verb tense (${totalSets.toLocaleString()} sets available), read the instruction, and complete all 10 sentences (+ affirmative, - negative, ? question).`;
+      `Select a verb tense (${totalSets.toLocaleString()} sets available), read the instruction, and complete all 5 sentences.`;
     loadNewWritingExercise();
     showView("autoWriting");
   }
 
   function loadNewWritingExercise() {
-    const tenseId = document.getElementById("writingTenseSelect").value || "VERB_BE_PRESENT";
-    const pool = WRITING_BANK[tenseId] || WRITING_BANK["VERB_BE_PRESENT"];
+    const tenseId = document.getElementById("writingTenseSelect").value || "VERB_BE";
+    const pool = WRITING_BANK[tenseId] || WRITING_BANK["VERB_BE"];
     const usedSet = usedWritingIndices[tenseId];
     if (usedSet.size >= pool.length) usedSet.clear();
 
@@ -2713,7 +2883,7 @@
     writingQuizSubmitted = false;
 
     document.getElementById("writingTenseBadge").textContent = currentWritingExercise.tenseLabel.toUpperCase();
-    document.getElementById("writingSetCounter").textContent = `SET #${idx + 1} / ${pool.length} · ${currentWritingExercise.questions.length} QUESTIONS`;
+    document.getElementById("writingSetCounter").textContent = `SET #${idx + 1} / ${pool.length}`;
     document.getElementById("writingInstructionText").textContent = currentWritingExercise.instruction;
     document.getElementById("writingResultsSection").style.display = "none";
     document.getElementById("writingValidationMsg").style.display = "none";
@@ -2733,14 +2903,13 @@
   function gradeWritingQuiz() {
     if (!currentWritingExercise || writingQuizSubmitted) return;
     const valMsg = document.getElementById("writingValidationMsg");
-    const totalQ = currentWritingExercise.questions.length;
 
     const answers = [];
-    for (let i = 0; i < totalQ; i++) {
+    for (let i = 0; i < currentWritingExercise.questions.length; i++) {
       const inp = document.getElementById(`wq_input_${i}`);
       const val = inp.value.trim();
       if (!val) {
-        showMsg(valMsg, `Please complete all ${totalQ} sentences before checking your writing.`);
+        showMsg(valMsg, "Please complete all 5 sentences before checking your writing.");
         return;
       }
       answers.push(val.toLowerCase().replace(/\s+/g, " "));
@@ -2770,19 +2939,19 @@
       }
     });
 
-    const finalScore = Math.round((correctCount / totalQ) * 100);
+    const finalScore = correctCount * 20;
 
     document.getElementById("writeResScore").textContent = finalScore;
-    document.getElementById("writeResCorrect").textContent = `${correctCount}/${totalQ}`;
+    document.getElementById("writeResCorrect").textContent = `${correctCount}/5`;
     document.getElementById("writeResTense").textContent = currentWritingExercise.tenseLabel.toUpperCase();
 
     let simpleFeedback = "";
-    if (correctCount === totalQ) {
-      simpleFeedback = `Great job! You got ${totalQ} out of ${totalQ} sentences right in ${currentWritingExercise.tenseLabel}. Keep going!`;
-    } else if (correctCount >= Math.ceil(totalQ * 0.6)) {
-      simpleFeedback = `Good work! You got ${correctCount} out of ${totalQ} sentences right. Check the red sentences to see the correct form for (+), (-), and (?).`;
+    if (correctCount === 5) {
+      simpleFeedback = `Great job! You got 5 out of 5 sentences right in ${currentWritingExercise.tenseLabel}. Keep going!`;
+    } else if (correctCount >= 3) {
+      simpleFeedback = `Good work! You got ${correctCount} out of 5 sentences right. Check the red sentences to see the correct verb form.`;
     } else {
-      simpleFeedback = `Nice try! You got ${correctCount} out of ${totalQ} sentences right. Look at (+), (-), and (?) in each sentence, check the answers in red, and try a new set!`;
+      simpleFeedback = `Nice try! You got ${correctCount} out of 5 sentences right. Read the instruction and the correct answers in red, then try a new set!`;
     }
 
     document.getElementById("writingFeedbackText").textContent = simpleFeedback;
@@ -2921,6 +3090,7 @@
 
   document.getElementById("logoutBtn").addEventListener("click", () => {
     pauseTimer();
+    stopListeningAudio();
     stopAutoSpeaking(true);
     currentUser = null;
     usernameInput.value = "";
@@ -2931,6 +3101,7 @@
 
   function goHome() {
     pauseTimer();
+    stopListeningAudio();
     stopAutoSpeaking(true);
     if (currentUser) applyRoleUI();
     showView("home");
@@ -3228,12 +3399,13 @@
     }
   }
 
-  // ================= MODULE TASKS (LISTENING) =================
+  // ================= MODULE TASKS (LISTENING TEST BANK + MONTHLY TASKS) =================
   function openModulePage(skill) {
     activeModuleSkill = skill;
     document.getElementById("module-page-title").textContent = skill.toUpperCase();
     document.getElementById("module-page-desc").textContent =
-      `${skill} practice exercises.`;
+      "Test audio bank (1 per CEFR level: A1–C2) + monthly tasks.";
+    renderListeningTestExercise();
     renderModuleTasks();
     showView("module");
   }
@@ -3246,7 +3418,7 @@
       .sort((a, b) => a.slot - b.slot);
 
     if (matching.length === 0) {
-      container.innerHTML = `<div class="task-card">No ${activeModuleSkill} audio/video exercises uploaded for ${month} yet.</div>`;
+      container.innerHTML = `<div class="task-card">No extra ${activeModuleSkill} tasks uploaded for ${month} yet.</div>`;
       return;
     }
 
