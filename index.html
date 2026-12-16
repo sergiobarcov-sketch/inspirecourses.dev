@@ -382,7 +382,8 @@
     white-space: nowrap;
   }
 
-  .status-msg {
+  .status-msg,
+  .student-status {
     display: none;
     font-size: 13px;
     font-weight: 700;
@@ -468,6 +469,7 @@
     text-transform: uppercase;
     background: var(--white);
     border: 1px solid var(--inspire-blue);
+    color: var(--inspire-blue);
     padding: 4px 10px;
     border-radius: 999px;
   }
@@ -545,12 +547,13 @@
     text-align: left;
   }
   .reading-q-card.is-right {
-    border-color: #1A7F37;
-    background: #F4FBF6;
+    border-color: var(--inspire-blue);
+    background: var(--inspire-blue-soft);
   }
-  .reading-q-card.is-wrong {
-    border-color: #C92A2A;
-    background: #FFF6F6;
+  .reading-q-card.is-wrong,
+  .reading-q-card.is-check {
+    border-color: var(--inspire-blue-dark);
+    background: var(--inspire-blue-soft);
   }
   .reading-q-title {
     font-size: 15px;
@@ -569,6 +572,8 @@
     cursor: pointer;
     font-size: 14px;
     font-weight: 600;
+    color: var(--inspire-blue);
+    background: var(--white);
     transition: all 0.15s ease;
   }
   .reading-option-label:hover {
@@ -576,14 +581,16 @@
     border-color: var(--inspire-blue);
   }
   .reading-option-label.correct-opt {
-    background: #E8F8EE;
-    border-color: #1A7F37;
-    color: #115524;
+    background: var(--inspire-blue-soft);
+    border-color: var(--inspire-blue);
+    color: var(--inspire-blue-dark);
+    font-weight: 800;
   }
   .reading-option-label.wrong-opt {
-    background: #FDECEC;
-    border-color: #C92A2A;
-    color: #8A1616;
+    background: var(--white);
+    border-color: var(--inspire-blue-dark);
+    color: var(--inspire-blue-dark);
+    text-decoration: line-through;
   }
   .writing-fill-input {
     border: 2px solid var(--inspire-border);
@@ -594,7 +601,7 @@
     color: var(--inspire-blue);
     background: var(--white);
     width: 100%;
-    max-width: 340px;
+    max-width: 360px;
     user-select: text;
   }
   .writing-fill-input:focus {
@@ -605,6 +612,7 @@
     margin-top: 8px;
     font-size: 12px;
     font-weight: 800;
+    color: var(--inspire-blue);
   }
   .level-pill-group {
     display: flex;
@@ -673,14 +681,10 @@
     background: var(--white);
     font-size: 14px;
     font-weight: 800;
+    color: var(--inspire-blue);
     display: none;
   }
-  .color-feedback-box.is-ok {
-    display: block;
-    border-color: #1A7F37;
-    background: #E8F8EE;
-    color: #115524;
-  }
+  .color-feedback-box.is-ok,
   .color-feedback-box.is-try {
     display: block;
     border-color: var(--inspire-blue);
@@ -702,6 +706,7 @@
     border-radius: 999px;
     border: 1.5px solid var(--inspire-blue);
     background: var(--white);
+    color: var(--inspire-blue);
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
@@ -710,7 +715,7 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    border: 1px solid rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--inspire-blue);
   }
 
   .keywords-row {
@@ -1258,7 +1263,7 @@
     <main class="center-main">
       <div class="page-box">
         <h2 class="page-heading">WRITING — VERB TENSES</h2>
-        <p class="page-sub" id="writingBankSubtitle">Select the verb tense you want to practice, read the instruction, and complete the 5 sentences.</p>
+        <p class="page-sub" id="writingBankSubtitle">Select the verb tense you want to practice, read the instruction, and complete all 10 sentences.</p>
 
         <div class="filter-bar" style="justify-content:space-between;">
           <div class="field-group" style="min-width:260px; flex:1; max-width:380px;">
@@ -1273,7 +1278,7 @@
             <span class="task-meta" id="writingTenseBadge">VERB BE (PRESENT)</span>
             <span class="task-meta" id="writingSetCounter">SET #1 / 1000</span>
           </div>
-          <div class="prompt-topic-text" id="writingInstructionText">Complete using the correct present form of verb be (am, is, are).</div>
+          <div class="prompt-topic-text" id="writingInstructionText">Complete 10 mixed sentences (+ affirmative, - negative, ? question) with am, is, or are.</div>
         </div>
 
         <div id="writingQuestionsContainer"></div>
@@ -1288,7 +1293,7 @@
               <div class="score-stat-lbl">Final Score / 100</div>
             </div>
             <div class="score-stat-box">
-              <div class="score-stat-val" id="writeResCorrect">0/5</div>
+              <div class="score-stat-val" id="writeResCorrect">0/10</div>
               <div class="score-stat-lbl">Correct Sentences</div>
             </div>
             <div class="score-stat-box">
@@ -1336,7 +1341,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
               <span class="task-meta" id="autoTopicCategory">DAILY ROUTINE</span>
-              <span class="task-meta" id="autoTopicCounter">TOPIC #1 / 120</span>
+              <span class="task-meta" id="autoTopicCounter">TOPIC #1 / 70</span>
             </div>
             <button type="button" class="ctrl-btn" onclick="pickRandomSpeakingPrompt()">NEW TOPIC</button>
           </div>
@@ -1757,20 +1762,20 @@
   // ================= COLORS SPELLING GAME (12 COLORS, NO GRADE SAVED) =================
   const COLOR_WORDS_BANK = {
     LEVEL1: [
-      { word: "red", accepted: ["red"], hex: "#E03131" },
+      { word: "red", accepted: ["red"], hex: "#0047AB" },
       { word: "blue", accepted: ["blue"], hex: "#1C7ED6" },
-      { word: "green", accepted: ["green"], hex: "#2F9E44" },
-      { word: "yellow", accepted: ["yellow"], hex: "#FCC419" },
-      { word: "black", accepted: ["black"], hex: "#18191A" },
+      { word: "green", accepted: ["green"], hex: "#339AF0" },
+      { word: "yellow", accepted: ["yellow"], hex: "#74C0FC" },
+      { word: "black", accepted: ["black"], hex: "#003380" },
       { word: "white", accepted: ["white"], hex: "#FFFFFF" }
     ],
     LEVEL2: [
-      { word: "orange", accepted: ["orange"], hex: "#F76707" },
-      { word: "purple", accepted: ["purple"], hex: "#7950F2" },
-      { word: "pink", accepted: ["pink"], hex: "#F06595" },
-      { word: "brown", accepted: ["brown"], hex: "#8B4513" },
-      { word: "gray", accepted: ["gray", "grey"], hex: "#868E96" },
-      { word: "silver", accepted: ["silver", "gold"], hex: "#CED4DA" }
+      { word: "orange", accepted: ["orange"], hex: "#4DABF7" },
+      { word: "purple", accepted: ["purple"], hex: "#1864AB" },
+      { word: "pink", accepted: ["pink"], hex: "#A5D8FF" },
+      { word: "brown", accepted: ["brown"], hex: "#1971C2" },
+      { word: "gray", accepted: ["gray", "grey"], hex: "#D0EBFF" },
+      { word: "silver", accepted: ["silver", "gold"], hex: "#E7F5FF" }
     ]
   };
 
@@ -2047,7 +2052,7 @@
     if (correctCount === 5) {
       simpleFeedback = "Great job! You got 5 out of 5 answers right!";
     } else if (correctCount >= 3) {
-      simpleFeedback = `Good job! You got ${correctCount} out of 5 answers right. Check the green answers.`;
+      simpleFeedback = `Good job! You got ${correctCount} out of 5 answers right. Check the highlighted answers.`;
     } else {
       simpleFeedback = `Nice try! You got ${correctCount} out of 5 answers right. Listen again and read the text below.`;
     }
@@ -2063,9 +2068,8 @@
     document.getElementById("listeningResultsSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  // ================= KID-FRIENDLY SPEAKING TOPICS (A1–A2, SHORT 1-SENTENCE PROMPTS + 24H NO-REPEAT LOCK) =================
+  // ================= KID-FRIENDLY SPEAKING TOPICS (A1–A2 + 24H NO-REPEAT LOCK) =================
   const SPEAKING_PROMPTS = [
-    // DAILY ROUTINE
     { id: "sp_01", category: "DAILY ROUTINE", question: "Talk about your morning.", topicTerms: ["morning", "wake", "breakfast", "school", "brush", "eat", "time"], referenceWords: ["wake up", "breakfast", "school", "morning"] },
     { id: "sp_02", category: "DAILY ROUTINE", question: "Talk about your favorite breakfast.", topicTerms: ["breakfast", "eat", "drink", "milk", "eggs", "bread", "fruit", "morning"], referenceWords: ["eggs", "milk", "bread", "fruit"] },
     { id: "sp_03", category: "DAILY ROUTINE", question: "Talk about what you do after school.", topicTerms: ["school", "afternoon", "homework", "play", "eat", "home", "watch"], referenceWords: ["homework", "play", "home", "afternoon"] },
@@ -2077,7 +2081,6 @@
     { id: "sp_09", category: "DAILY ROUTINE", question: "Talk about your bedroom.", topicTerms: ["room", "bedroom", "bed", "desk", "toys", "books", "blue", "clean"], referenceWords: ["bed", "books", "toys", "desk"] },
     { id: "sp_10", category: "DAILY ROUTINE", question: "Talk about what you are wearing today.", topicTerms: ["wear", "wearing", "shirt", "shoes", "pants", "jeans", "color", "blue", "black"], referenceWords: ["shirt", "shoes", "pants", "color"] },
 
-    // ANIMALS & PETS
     { id: "sp_11", category: "ANIMALS & PETS", question: "Talk about your favorite animal.", topicTerms: ["animal", "dog", "cat", "lion", "tiger", "bird", "big", "cute", "fast"], referenceWords: ["dog", "cat", "cute", "fast"] },
     { id: "sp_12", category: "ANIMALS & PETS", question: "Talk about a pet you have or want.", topicTerms: ["pet", "dog", "cat", "fish", "play", "feed", "cute", "name", "home"], referenceWords: ["pet", "play", "cute", "name"] },
     { id: "sp_13", category: "ANIMALS & PETS", question: "Talk about dogs and cats.", topicTerms: ["dog", "dogs", "cat", "cats", "play", "sleep", "run", "cute", "funny"], referenceWords: ["dogs", "cats", "play", "funny"] },
@@ -2087,7 +2090,6 @@
     { id: "sp_17", category: "ANIMALS & PETS", question: "Talk about birds.", topicTerms: ["bird", "birds", "fly", "sky", "tree", "sing", "wings", "small"], referenceWords: ["fly", "sky", "trees", "sing"] },
     { id: "sp_18", category: "ANIMALS & PETS", question: "Talk about dinosaurs.", topicTerms: ["dinosaur", "dinosaurs", "big", "old", "teeth", "tail", "strong", "scary"], referenceWords: ["big", "strong", "teeth", "tail"] },
 
-    // FOOD & DRINKS
     { id: "sp_19", category: "FOOD & DRINKS", question: "Talk about your favorite food.", topicTerms: ["food", "eat", "pizza", "tacos", "chicken", "pasta", "delicious", "yummy"], referenceWords: ["pizza", "tacos", "chicken", "yummy"] },
     { id: "sp_20", category: "FOOD & DRINKS", question: "Talk about your favorite fruit.", topicTerms: ["fruit", "apple", "banana", "orange", "strawberry", "sweet", "red", "yellow"], referenceWords: ["apple", "banana", "strawberry", "sweet"] },
     { id: "sp_21", category: "FOOD & DRINKS", question: "Talk about your favorite ice cream.", topicTerms: ["ice", "cream", "chocolate", "vanilla", "strawberry", "cold", "sweet", "cone"], referenceWords: ["chocolate", "vanilla", "cold", "sweet"] },
@@ -2097,7 +2099,6 @@
     { id: "sp_25", category: "FOOD & DRINKS", question: "Talk about food you do not like.", topicTerms: ["food", "eat", "like", "vegetables", "onion", "fish", "spicy", "taste"], referenceWords: ["taste", "spicy", "vegetables", "eat"] },
     { id: "sp_26", category: "FOOD & DRINKS", question: "Talk about dinner with your family.", topicTerms: ["dinner", "family", "eat", "night", "table", "talk", "food", "mom", "dad"], referenceWords: ["family", "table", "dinner", "talk"] },
 
-    // FAMILY & FRIENDS
     { id: "sp_27", category: "FAMILY & FRIENDS", question: "Talk about your family.", topicTerms: ["family", "mom", "dad", "brother", "sister", "love", "home", "happy"], referenceWords: ["mom", "dad", "brother", "sister"] },
     { id: "sp_28", category: "FAMILY & FRIENDS", question: "Talk about your best friend.", topicTerms: ["friend", "best", "play", "school", "funny", "nice", "talk", "games"], referenceWords: ["best friend", "play", "funny", "school"] },
     { id: "sp_29", category: "FAMILY & FRIENDS", question: "Talk about your mom or dad.", topicTerms: ["mom", "dad", "mother", "father", "nice", "help", "cook", "work", "love"], referenceWords: ["nice", "help", "cook", "love"] },
@@ -2105,7 +2106,6 @@
     { id: "sp_31", category: "FAMILY & FRIENDS", question: "Talk about what you do with your friends.", topicTerms: ["friends", "play", "soccer", "games", "talk", "laugh", "park", "school"], referenceWords: ["play", "games", "laugh", "park"] },
     { id: "sp_32", category: "FAMILY & FRIENDS", question: "Talk about a fun birthday party.", topicTerms: ["birthday", "party", "cake", "friends", "gifts", "balloons", "happy", "sing"], referenceWords: ["cake", "gifts", "friends", "happy"] },
 
-    // SPORTS & GAMES
     { id: "sp_33", category: "SPORTS & GAMES", question: "Talk about your favorite sport.", topicTerms: ["sport", "soccer", "basketball", "swim", "run", "play", "ball", "team", "fun"], referenceWords: ["soccer", "ball", "team", "fun"] },
     { id: "sp_34", category: "SPORTS & GAMES", question: "Talk about soccer.", topicTerms: ["soccer", "ball", "goal", "kick", "run", "team", "field", "play"], referenceWords: ["ball", "goal", "run", "team"] },
     { id: "sp_35", category: "SPORTS & GAMES", question: "Talk about your favorite video game.", topicTerms: ["game", "video", "play", "fun", "levels", "friends", "screen", "win"], referenceWords: ["play", "fun", "levels", "friends"] },
@@ -2115,7 +2115,6 @@
     { id: "sp_39", category: "SPORTS & GAMES", question: "Talk about your favorite toy.", topicTerms: ["toy", "toys", "play", "car", "doll", "blocks", "ball", "fun"], referenceWords: ["play", "blocks", "car", "fun"] },
     { id: "sp_40", category: "SPORTS & GAMES", question: "Talk about board games.", topicTerms: ["game", "games", "play", "family", "dice", "cards", "win", "fun"], referenceWords: ["family", "cards", "win", "fun"] },
 
-    // SCHOOL & LEARNING
     { id: "sp_41", category: "SCHOOL", question: "Talk about your favorite school subject.", topicTerms: ["school", "class", "english", "math", "art", "music", "science", "like"], referenceWords: ["English", "math", "art", "science"] },
     { id: "sp_42", category: "SCHOOL", question: "Talk about your English class.", topicTerms: ["english", "class", "teacher", "words", "speak", "read", "learn", "fun"], referenceWords: ["teacher", "words", "speak", "learn"] },
     { id: "sp_43", category: "SCHOOL", question: "Talk about your backpack and school things.", topicTerms: ["backpack", "bag", "book", "books", "pencil", "pen", "notebook", "eraser"], referenceWords: ["books", "pencil", "notebook", "bag"] },
@@ -2123,7 +2122,6 @@
     { id: "sp_45", category: "SCHOOL", question: "Talk about drawing and painting.", topicTerms: ["draw", "drawing", "paint", "colors", "paper", "picture", "art", "blue", "red"], referenceWords: ["colors", "paper", "art", "picture"] },
     { id: "sp_46", category: "SCHOOL", question: "Talk about a good teacher.", topicTerms: ["teacher", "nice", "kind", "help", "class", "learn", "funny", "school"], referenceWords: ["nice", "help", "class", "funny"] },
 
-    // MOVIES, MUSIC & SUPERHEROES
     { id: "sp_47", category: "MOVIES & MUSIC", question: "Talk about your favorite movie.", topicTerms: ["movie", "watch", "funny", "cool", "character", "hero", "cinema", "like"], referenceWords: ["watch", "funny", "cool", "hero"] },
     { id: "sp_48", category: "MOVIES & MUSIC", question: "Talk about your favorite cartoon.", topicTerms: ["cartoon", "watch", "tv", "funny", "character", "animals", "like"], referenceWords: ["watch", "funny", "TV", "character"] },
     { id: "sp_49", category: "MOVIES & MUSIC", question: "Talk about your favorite superhero.", topicTerms: ["superhero", "hero", "strong", "fly", "fast", "power", "save", "cool"], referenceWords: ["strong", "fly", "fast", "power"] },
@@ -2131,7 +2129,6 @@
     { id: "sp_51", category: "MOVIES & MUSIC", question: "Talk about your favorite book or story.", topicTerms: ["book", "story", "read", "pages", "pictures", "funny", "adventure"], referenceWords: ["read", "story", "pictures", "adventure"] },
     { id: "sp_52", category: "MOVIES & MUSIC", question: "Talk about dancing and singing.", topicTerms: ["dance", "sing", "music", "song", "party", "happy", "fun"], referenceWords: ["music", "song", "party", "fun"] },
 
-    // PLACES & TRAVEL
     { id: "sp_53", category: "PLACES & TRAVEL", question: "Talk about the beach.", topicTerms: ["beach", "sand", "sea", "water", "sun", "hot", "swim", "waves"], referenceWords: ["sand", "water", "sun", "swim"] },
     { id: "sp_54", category: "PLACES & TRAVEL", question: "Talk about the park.", topicTerms: ["park", "trees", "grass", "dogs", "walk", "play", "green", "sunny"], referenceWords: ["trees", "grass", "walk", "play"] },
     { id: "sp_55", category: "PLACES & TRAVEL", question: "Talk about your city or town.", topicTerms: ["city", "town", "streets", "houses", "parks", "cars", "stores", "live"], referenceWords: ["streets", "parks", "stores", "live"] },
@@ -2139,14 +2136,12 @@
     { id: "sp_57", category: "PLACES & TRAVEL", question: "Talk about camping in the forest.", topicTerms: ["camp", "camping", "forest", "tent", "trees", "fire", "stars", "night"], referenceWords: ["tent", "trees", "fire", "stars"] },
     { id: "sp_58", category: "PLACES & TRAVEL", question: "Talk about going to the supermarket.", topicTerms: ["store", "supermarket", "buy", "food", "fruit", "milk", "cart", "mom", "dad"], referenceWords: ["buy", "food", "fruit", "cart"] },
 
-    // WEATHER & SEASONS
     { id: "sp_59", category: "WEATHER & SEASONS", question: "Talk about the weather today.", topicTerms: ["weather", "sunny", "cloudy", "rainy", "windy", "hot", "cold", "sky"], referenceWords: ["sunny", "cloudy", "hot", "cold"] },
     { id: "sp_60", category: "WEATHER & SEASONS", question: "Talk about rainy days.", topicTerms: ["rain", "rainy", "water", "umbrella", "wet", "home", "clouds", "cold"], referenceWords: ["umbrella", "wet", "home", "clouds"] },
     { id: "sp_61", category: "WEATHER & SEASONS", question: "Talk about sunny days.", topicTerms: ["sun", "sunny", "hot", "sky", "blue", "play", "outside", "park"], referenceWords: ["hot", "blue sky", "play", "outside"] },
     { id: "sp_62", category: "WEATHER & SEASONS", question: "Talk about summer.", topicTerms: ["summer", "hot", "sun", "vacation", "beach", "pool", "ice", "cream"], referenceWords: ["hot", "vacation", "beach", "pool"] },
     { id: "sp_63", category: "WEATHER & SEASONS", question: "Talk about winter.", topicTerms: ["winter", "cold", "jacket", "sweater", "snow", "hot", "chocolate"], referenceWords: ["cold", "jacket", "sweater", "snow"] },
 
-    // FUN & IMAGINATION
     { id: "sp_64", category: "FUN & IMAGINATION", question: "Talk about your favorite color.", topicTerms: ["color", "blue", "red", "green", "yellow", "black", "purple", "like"], referenceWords: ["blue", "red", "green", "yellow"] },
     { id: "sp_65", category: "FUN & IMAGINATION", question: "Talk about what makes you happy.", topicTerms: ["happy", "smile", "laugh", "family", "friends", "play", "food", "music"], referenceWords: ["smile", "family", "friends", "play"] },
     { id: "sp_66", category: "FUN & IMAGINATION", question: "Talk about a robot helper.", topicTerms: ["robot", "help", "clean", "room", "smart", "buttons", "cool", "machine"], referenceWords: ["clean", "room", "smart", "cool"] },
@@ -2156,7 +2151,6 @@
     { id: "sp_70", category: "FUN & IMAGINATION", question: "Talk about yourself.", topicTerms: ["name", "years", "old", "live", "like", "school", "favorite", "happy"], referenceWords: ["name", "years old", "live", "like"] }
   ];
 
-  // 24-hour anti-repeat lock for Speaking topics
   const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
   function getActive24HourUsedTopicMap() {
@@ -2457,9 +2451,9 @@
     if (correctCount === 5) {
       simpleFeedback = "Awesome job! You got 5 out of 5 answers right. You read the story carefully and understood every detail. Try another story or try a higher level!";
     } else if (correctCount === 4) {
-      simpleFeedback = "Great work! You got 4 out of 5 answers right. You understand the story very well. Look at the green answer for the 1 question you missed.";
+      simpleFeedback = "Great work! You got 4 out of 5 answers right. You understand the story very well. Look at the highlighted answer for the 1 question you missed.";
     } else if (correctCount === 3) {
-      simpleFeedback = "Good try! You got 3 out of 5 answers right. You understand the main idea, but check the small details in the text. Read the green answers to see why.";
+      simpleFeedback = "Good try! You got 3 out of 5 answers right. You understand the main idea, but check the small details in the text. Read the highlighted answers to see why.";
     } else {
       simpleFeedback = `Nice effort! You got ${correctCount} out of 5 answers right. Read the story slowly one more time and look for the names, places, and actions. You can do it!`;
     }
@@ -2475,309 +2469,482 @@
     document.getElementById("readingResultsSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  // ================= 13,000+ WRITING VERB TENSE EXERCISES GENERATOR (VERB BE PRESENT & PAST SEPARATED) =================
+  // ================= 13,000+ WRITING VERB TENSE EXERCISES (10 MIXED + / - / ? PER ROUND) =================
   const WRITING_TENSES_CONFIG = [
     {
       id: "VERB_BE_PRESENT",
       label: "Verb Be (Present)",
-      instruction: "Complete using the correct present form of verb be (am, is, are).",
-      examples: [
-        { sub: "I", place: "at home", ans: "am" },
-        { sub: "She", place: "at the park", ans: "is" },
-        { sub: "They", place: "in class", ans: "are" },
-        { sub: "We", place: "in the kitchen", ans: "are" },
-        { sub: "He", place: "at the gym", ans: "is" }
-      ]
+      instruction: "Complete 10 mixed sentences (+ affirmative, - negative, ? question) with am, is, or are."
     },
     {
       id: "VERB_BE_PAST",
       label: "Verb Be (Past)",
-      instruction: "Complete using the correct past form of verb be (was, were).",
-      examples: [
-        { sub: "I", place: "at home", ans: "was" },
-        { sub: "She", place: "at the park", ans: "was" },
-        { sub: "They", place: "in class", ans: "were" },
-        { sub: "We", place: "in the kitchen", ans: "were" },
-        { sub: "He", place: "at the gym", ans: "was" }
-      ]
+      instruction: "Complete 10 mixed sentences (+ affirmative, - negative, ? question) with was or were."
     },
     {
       id: "PRESENT_SIMPLE",
       label: "Present Simple",
-      instruction: "Complete using the correct Present Simple form of the verb in parentheses.",
-      examples: [
-        { base: "drink", third: "drinks", sub: "She", obj: "coffee every morning" },
-        { base: "play", third: "plays", sub: "He", obj: "soccer on Saturdays" },
-        { base: "study", third: "studies", sub: "Mia", obj: "English every night" },
-        { base: "cook", third: "cooks", sub: "My dad", obj: "pasta on Sundays" },
-        { base: "walk", third: "walks", sub: "Leo", obj: "to school in the morning" }
-      ]
+      instruction: "Complete 10 mixed sentences (+ affirmative, - negative, ? question) in Present Simple."
     },
     {
       id: "PAST_SIMPLE",
       label: "Past Simple",
-      instruction: "Complete using the correct Past Simple form of the verb in parentheses.",
-      examples: [
-        { base: "visit", past: "visited", sub: "We", obj: "a museum last weekend" },
-        { base: "go", past: "went", sub: "She", obj: "to the market yesterday" },
-        { base: "eat", past: "ate", sub: "They", obj: "tacos for dinner last night" },
-        { base: "watch", past: "watched", sub: "He", obj: "a funny movie on Friday" },
-        { base: "buy", past: "bought", sub: "I", obj: "a new notebook yesterday" }
-      ]
+      instruction: "Complete 10 mixed sentences (+ affirmative, - negative, ? question) in Past Simple."
     },
     {
       id: "PAST_PARTICIPLE",
       label: "Past Participle",
-      instruction: "Complete using the correct Past Participle form (V3) of the verb in parentheses.",
-      examples: [
-        { base: "write", pp: "written", frame: "The funny story was ____ by a young student." },
-        { base: "break", pp: "broken", frame: "The old cup is ____ on the table." },
-        { base: "sing", pp: "sung", frame: "That song was ____ at the school party." },
-        { base: "eat", pp: "eaten", frame: "All the cookies were ____ before noon." },
-        { base: "take", pp: "taken", frame: "Great photos were ____ during the trip." }
-      ]
+      instruction: "Complete 10 mixed sentences (+ affirmative, - negative, ? question) using Past Participle (V3)."
     },
     {
       id: "PRESENT_PERFECT",
       label: "Present Perfect",
-      instruction: "Complete using Present Perfect (have / has + past participle) of the verb in parentheses.",
-      examples: [
-        { base: "finish", pp: "finished", sub: "I", obj: "my homework already" },
-        { base: "see", pp: "seen", sub: "She", obj: "that movie three times" },
-        { base: "travel", pp: "traveled", sub: "They", obj: "to many cities" },
-        { base: "clean", pp: "cleaned", sub: "He", obj: "his room today" },
-        { base: "learn", pp: "learned", sub: "We", obj: "many new English words" }
-      ]
+      instruction: "Complete 10 mixed sentences (+ affirmative, - negative, ? question) in Present Perfect."
     },
     {
       id: "PAST_PERFECT",
       label: "Past Perfect",
-      instruction: "Complete using Past Perfect (had + past participle) of the verb in parentheses.",
-      examples: [
-        { base: "leave", pp: "had left", sub: "When we arrived, they", obj: "already" },
-        { base: "start", pp: "had started", sub: "By 8:00 AM, the class", obj: "already" },
-        { base: "finish", pp: "had finished", sub: "Before dinner, she", obj: "her tasks" },
-        { base: "eat", pp: "had eaten", sub: "When he got home, we", obj: "already" },
-        { base: "rain", pp: "had rained", sub: "The streets were wet because it", obj: "heavily" }
-      ]
+      instruction: "Complete 10 mixed sentences (+ affirmative, - negative, ? question) in Past Perfect."
     },
     {
       id: "PRESENT_CONTINUOUS",
       label: "Present Continuous",
-      instruction: "Complete using Present Continuous (am / is / are + -ing) of the verb in parentheses.",
-      examples: [
-        { base: "read", ing: "reading", sub: "I", obj: "an interesting book right now" },
-        { base: "listen", ing: "listening", sub: "She", obj: "to music at the moment" },
-        { base: "run", ing: "running", sub: "They", obj: "in the park right now" },
-        { base: "make", ing: "making", sub: "He", obj: "breakfast in the kitchen now" },
-        { base: "practice", ing: "practicing", sub: "We", obj: "English speaking today" }
-      ]
+      instruction: "Complete 10 mixed sentences (+ affirmative, - negative, ? question) in Present Continuous."
     },
     {
       id: "PAST_CONTINUOUS",
       label: "Past Continuous",
-      instruction: "Complete using Past Continuous (was / were + -ing) of the verb in parentheses.",
-      examples: [
-        { base: "sleep", ing: "sleeping", sub: "I", auxPast: "was", obj: "when the alarm rang" },
-        { base: "cook", ing: "cooking", sub: "She", auxPast: "was", obj: "when her friends arrived" },
-        { base: "play", ing: "playing", sub: "They", auxPast: "were", obj: "soccer when it started to rain" },
-        { base: "drive", ing: "driving", sub: "He", auxPast: "was", obj: "home at 7:00 PM" },
-        { base: "study", ing: "studying", sub: "We", auxPast: "were", obj: "together yesterday evening" }
-      ]
+      instruction: "Complete 10 mixed sentences (+ affirmative, - negative, ? question) in Past Continuous."
     },
     {
       id: "FUTURE_WILL_GOING_TO",
       label: "Future (Will / Going To)",
-      instruction: "Complete using the correct future form (will / am going to / is going to / are going to) for the prompt.",
-      examples: [
-        { sub: "I", hint: "will / am going to", obj: "call you later tonight" },
-        { sub: "She", hint: "is going to / will", obj: "visit her family next month" },
-        { sub: "They", hint: "are going to / will", obj: "travel in December" },
-        { sub: "He", hint: "will / is going to", obj: "help us with the project" },
-        { sub: "We", hint: "are going to / will", obj: "practice more tomorrow" }
-      ]
+      instruction: "Complete 10 mixed sentences (+ affirmative, - negative, ? question) using future forms."
     },
     {
       id: "PRESENT_PERFECT_CONTINUOUS",
       label: "Present Perfect Continuous",
-      instruction: "Complete using Present Perfect Continuous (have / has been + -ing) of the verb in parentheses.",
-      examples: [
-        { base: "wait", ing: "waiting", sub: "I", aux: "have been", obj: "for the bus for twenty minutes" },
-        { base: "work", ing: "working", sub: "She", aux: "has been", obj: "on this project all morning" },
-        { base: "train", ing: "training", sub: "They", aux: "have been", obj: "hard for the tournament" },
-        { base: "practice", ing: "practicing", sub: "He", aux: "has been", obj: "speaking English every day" },
-        { base: "learn", ing: "learning", sub: "We", aux: "have been", obj: "new grammar rules this month" }
-      ]
+      instruction: "Complete 10 mixed sentences (+ affirmative, - negative, ? question) in Present Perfect Continuous."
     },
     {
       id: "PAST_PERFECT_CONTINUOUS",
       label: "Past Perfect Continuous",
-      instruction: "Complete using Past Perfect Continuous (had been + -ing) of the verb in parentheses.",
-      examples: [
-        { base: "walk", ing: "walking", sub: "They", obj: "for an hour before they found the cafe" },
-        { base: "study", ing: "studying", sub: "She", obj: "all afternoon before the test" },
-        { base: "drive", ing: "driving", sub: "He", obj: "for three hours before taking a break" },
-        { base: "cook", ing: "cooking", sub: "I", obj: "before the guests arrived" },
-        { base: "practice", ing: "practicing", sub: "We", obj: "for weeks before the presentation" }
-      ]
+      instruction: "Complete 10 mixed sentences (+ affirmative, - negative, ? question) in Past Perfect Continuous."
     },
     {
       id: "FUTURE_CONTINUOUS",
       label: "Future Continuous",
-      instruction: "Complete using Future Continuous (will be + -ing) of the verb in parentheses.",
-      examples: [
-        { base: "work", ing: "working", sub: "I", obj: "at this time tomorrow" },
-        { base: "travel", ing: "traveling", sub: "She", obj: "this time next week" },
-        { base: "relax", ing: "relaxing", sub: "They", obj: "on the beach this weekend" },
-        { base: "study", ing: "studying", sub: "He", obj: "at 8:00 PM tonight" },
-        { base: "celebrate", ing: "celebrating", sub: "We", obj: "together next month" }
-      ]
+      instruction: "Complete 10 mixed sentences (+ affirmative, - negative, ? question) in Future Continuous."
     }
   ];
 
+  const WRITING_SUBJECT_POOL = [
+    { label: "I", person: "I", isPluralOrYou: false, thirdSing: false, isFirst: true },
+    { label: "you", person: "you", isPluralOrYou: true, thirdSing: false, isFirst: false },
+    { label: "he", person: "he", isPluralOrYou: false, thirdSing: true, isFirst: false },
+    { label: "she", person: "she", isPluralOrYou: false, thirdSing: true, isFirst: false },
+    { label: "we", person: "we", isPluralOrYou: true, thirdSing: false, isFirst: false },
+    { label: "they", person: "they", isPluralOrYou: true, thirdSing: false, isFirst: false },
+    { label: "Leo", person: "he", isPluralOrYou: false, thirdSing: true, isFirst: false },
+    { label: "Mia", person: "she", isPluralOrYou: false, thirdSing: true, isFirst: false },
+    { label: "Sofia and Max", person: "they", isPluralOrYou: true, thirdSing: false, isFirst: false },
+    { label: "My friend", person: "he", isPluralOrYou: false, thirdSing: true, isFirst: false }
+  ];
+
+  const WRITING_VERBS_POOL = [
+    { base: "drink", third: "drinks", past: "drank", pp: "drunk", ing: "drinking", obj: "coffee in the morning", place: "at the cafe" },
+    { base: "play", third: "plays", past: "played", pp: "played", ing: "playing", obj: "soccer after school", place: "at the park" },
+    { base: "study", third: "studies", past: "studied", pp: "studied", ing: "studying", obj: "English every day", place: "in the library" },
+    { base: "cook", third: "cooks", past: "cooked", pp: "cooked", ing: "cooking", obj: "dinner at home", place: "in the kitchen" },
+    { base: "read", third: "reads", past: "read", pp: "read", ing: "reading", obj: "a fun book", place: "at home" },
+    { base: "walk", third: "walks", past: "walked", pp: "walked", ing: "walking", obj: "to school", place: "in the park" },
+    { base: "watch", third: "watches", past: "watched", pp: "watched", ing: "watching", obj: "a funny movie", place: "at home" },
+    { base: "work", third: "works", past: "worked", pp: "worked", ing: "working", obj: "on a new project", place: "at the office" },
+    { base: "visit", third: "visits", past: "visited", pp: "visited", ing: "visiting", obj: "our family", place: "in the city" },
+    { base: "listen", third: "listens", past: "listened", pp: "listened", ing: "listening", obj: "to music", place: "in the room" }
+  ];
+
+  function normalizeWritingInput(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/[’]/g, "'")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function buildTenRandomWritingQuestions(tenseId, seedOffset) {
+    const subjects = shuffleArray(WRITING_SUBJECT_POOL);
+    const verbs = shuffleArray(WRITING_VERBS_POOL);
+    const formsPattern = shuffleArray(["+", "+", "+", "-", "-", "-", "?", "?", "?", "+"]);
+
+    const questions = [];
+    for (let i = 0; i < 10; i++) {
+      const subj = subjects[i % subjects.length];
+      const v = verbs[(i + seedOffset) % verbs.length];
+      const mode = formsPattern[i];
+      const qNum = i + 1;
+
+      if (tenseId === "VERB_BE_PRESENT") {
+        const bePos = subj.isFirst ? "am" : (subj.isPluralOrYou ? "are" : "is");
+        const capBePos = bePos.charAt(0).toUpperCase() + bePos.slice(1);
+        if (mode === "+") {
+          questions.push({
+            prompt: `${qNum}. (+) ${subj.label} ____ ${v.place} today. (be)`,
+            accepted: [bePos],
+            displayAnswer: bePos
+          });
+        } else if (mode === "-") {
+          const accepted = subj.isFirst
+            ? ["am not", "'m not", "m not"]
+            : (subj.isPluralOrYou ? ["are not", "aren't"] : ["is not", "isn't"]);
+          const displayAnswer = subj.isFirst
+            ? "am not / 'm not"
+            : (subj.isPluralOrYou ? "are not / aren't" : "is not / isn't");
+          questions.push({
+            prompt: `${qNum}. (-) ${subj.label} ________ ${v.place} today. (be + not)`,
+            accepted,
+            displayAnswer
+          });
+        } else {
+          questions.push({
+            prompt: `${qNum}. (?) ____ ${subj.label} ${v.place} today? (be)`,
+            accepted: [bePos, capBePos.toLowerCase()],
+            displayAnswer: capBePos
+          });
+        }
+      } else if (tenseId === "VERB_BE_PAST") {
+        const bePast = subj.isPluralOrYou ? "were" : "was";
+        const capBePast = bePast.charAt(0).toUpperCase() + bePast.slice(1);
+        if (mode === "+") {
+          questions.push({
+            prompt: `${qNum}. (+) ${subj.label} ____ ${v.place} yesterday. (be)`,
+            accepted: [bePast],
+            displayAnswer: bePast
+          });
+        } else if (mode === "-") {
+          const accepted = subj.isPluralOrYou ? ["were not", "weren't"] : ["was not", "wasn't"];
+          const displayAnswer = subj.isPluralOrYou ? "were not / weren't" : "was not / wasn't";
+          questions.push({
+            prompt: `${qNum}. (-) ${subj.label} ________ ${v.place} yesterday. (be + not)`,
+            accepted,
+            displayAnswer
+          });
+        } else {
+          questions.push({
+            prompt: `${qNum}. (?) ____ ${subj.label} ${v.place} yesterday? (be)`,
+            accepted: [bePast],
+            displayAnswer: capBePast
+          });
+        }
+      } else if (tenseId === "PRESENT_SIMPLE") {
+        const auxPos = subj.thirdSing ? "does" : "do";
+        if (mode === "+") {
+          const ans = subj.thirdSing ? v.third : v.base;
+          questions.push({
+            prompt: `${qNum}. (+) ${subj.label} ____ ${v.obj}. (${v.base})`,
+            accepted: [ans],
+            displayAnswer: ans
+          });
+        } else if (mode === "-") {
+          const accepted = subj.thirdSing
+            ? [`does not ${v.base}`, `doesn't ${v.base}`]
+            : [`do not ${v.base}`, `don't ${v.base}`];
+          const displayAnswer = subj.thirdSing
+            ? `does not ${v.base} / doesn't ${v.base}`
+            : `do not ${v.base} / don't ${v.base}`;
+          questions.push({
+            prompt: `${qNum}. (-) ${subj.label} ________ ${v.obj}. (${v.base})`,
+            accepted,
+            displayAnswer
+          });
+        } else {
+          const ans = `${auxPos} ${subj.label} ${v.base}`;
+          questions.push({
+            prompt: `${qNum}. (?) ________ ${v.obj}? (${v.base})`,
+            accepted: [ans, `${auxPos} ${subj.label.toLowerCase()} ${v.base}`],
+            displayAnswer: `${auxPos.charAt(0).toUpperCase() + auxPos.slice(1)} ${subj.label} ${v.base}`
+          });
+        }
+      } else if (tenseId === "PAST_SIMPLE") {
+        if (mode === "+") {
+          questions.push({
+            prompt: `${qNum}. (+) ${subj.label} ____ ${v.obj} yesterday. (${v.base})`,
+            accepted: [v.past],
+            displayAnswer: v.past
+          });
+        } else if (mode === "-") {
+          questions.push({
+            prompt: `${qNum}. (-) ${subj.label} ________ ${v.obj} yesterday. (${v.base})`,
+            accepted: [`did not ${v.base}`, `didn't ${v.base}`],
+            displayAnswer: `did not ${v.base} / didn't ${v.base}`
+          });
+        } else {
+          const ans = `did ${subj.label} ${v.base}`;
+          questions.push({
+            prompt: `${qNum}. (?) ________ ${v.obj} yesterday? (${v.base})`,
+            accepted: [ans, `did ${subj.label.toLowerCase()} ${v.base}`],
+            displayAnswer: `Did ${subj.label} ${v.base}`
+          });
+        }
+      } else if (tenseId === "PAST_PARTICIPLE") {
+        if (mode === "+") {
+          questions.push({
+            prompt: `${qNum}. (+) The activity was ____ by ${subj.label} today. (${v.base})`,
+            accepted: [v.pp],
+            displayAnswer: v.pp
+          });
+        } else if (mode === "-") {
+          questions.push({
+            prompt: `${qNum}. (-) The activity was not ____ by ${subj.label} today. (${v.base})`,
+            accepted: [v.pp],
+            displayAnswer: v.pp
+          });
+        } else {
+          questions.push({
+            prompt: `${qNum}. (?) Was the activity ____ by ${subj.label} today? (${v.base})`,
+            accepted: [v.pp],
+            displayAnswer: v.pp
+          });
+        }
+      } else if (tenseId === "PRESENT_PERFECT") {
+        const haveWord = subj.thirdSing ? "has" : "have";
+        if (mode === "+") {
+          questions.push({
+            prompt: `${qNum}. (+) ${subj.label} ________ ${v.obj} today. (${v.base})`,
+            accepted: [`${haveWord} ${v.pp}`, v.pp],
+            displayAnswer: `${haveWord} ${v.pp}`
+          });
+        } else if (mode === "-") {
+          const accepted = subj.thirdSing
+            ? [`has not ${v.pp}`, `hasn't ${v.pp}`, `has not been ${v.pp}`, `hasn't been ${v.pp}`]
+            : [`have not ${v.pp}`, `haven't ${v.pp}`, `have not been ${v.pp}`, `haven't been ${v.pp}`];
+          const displayAnswer = subj.thirdSing
+            ? `has not ${v.pp} / hasn't ${v.pp}`
+            : `have not ${v.pp} / haven't ${v.pp}`;
+          questions.push({
+            prompt: `${qNum}. (-) ${subj.label} ____________ ${v.obj} today. (${v.base})`,
+            accepted,
+            displayAnswer
+          });
+        } else {
+          const ans = `${haveWord} ${subj.label} ${v.pp}`;
+          questions.push({
+            prompt: `${qNum}. (?) ____________ ${v.obj} today? (${v.base})`,
+            accepted: [ans, `${haveWord} ${subj.label.toLowerCase()} ${v.pp}`],
+            displayAnswer: `${haveWord.charAt(0).toUpperCase() + haveWord.slice(1)} ${subj.label} ${v.pp}`
+          });
+        }
+      } else if (tenseId === "PAST_PERFECT") {
+        if (mode === "+") {
+          questions.push({
+            prompt: `${qNum}. (+) ${subj.label} ________ ${v.obj} before 8:00. (${v.base})`,
+            accepted: [`had ${v.pp}`, v.pp],
+            displayAnswer: `had ${v.pp}`
+          });
+        } else if (mode === "-") {
+          questions.push({
+            prompt: `${qNum}. (-) ${subj.label} ____________ ${v.obj} before 8:00. (${v.base})`,
+            accepted: [`had not ${v.pp}`, `hadn't ${v.pp}`],
+            displayAnswer: `had not ${v.pp} / hadn't ${v.pp}`
+          });
+        } else {
+          const ans = `had ${subj.label} ${v.pp}`;
+          questions.push({
+            prompt: `${qNum}. (?) ____________ ${v.obj} before 8:00? (${v.base})`,
+            accepted: [ans, `had ${subj.label.toLowerCase()} ${v.pp}`],
+            displayAnswer: `Had ${subj.label} ${v.pp}`
+          });
+        }
+      } else if (tenseId === "PRESENT_CONTINUOUS") {
+        const beNow = subj.isFirst ? "am" : (subj.isPluralOrYou ? "are" : "is");
+        if (mode === "+") {
+          questions.push({
+            prompt: `${qNum}. (+) ${subj.label} ________ ${v.obj} right now. (${v.base})`,
+            accepted: [`${beNow} ${v.ing}`, v.ing],
+            displayAnswer: `${beNow} ${v.ing}`
+          });
+        } else if (mode === "-") {
+          const accepted = subj.isFirst
+            ? [`am not ${v.ing}`, `'m not ${v.ing}`]
+            : (subj.isPluralOrYou
+              ? [`are not ${v.ing}`, `aren't ${v.ing}`]
+              : [`is not ${v.ing}`, `isn't ${v.ing}`]);
+          const displayAnswer = subj.isFirst
+            ? `am not ${v.ing} / 'm not ${v.ing}`
+            : (subj.isPluralOrYou
+              ? `are not ${v.ing} / aren't ${v.ing}`
+              : `is not ${v.ing} / isn't ${v.ing}`);
+          questions.push({
+            prompt: `${qNum}. (-) ${subj.label} ____________ ${v.obj} right now. (${v.base})`,
+            accepted,
+            displayAnswer
+          });
+        } else {
+          const ans = `${beNow} ${subj.label} ${v.ing}`;
+          questions.push({
+            prompt: `${qNum}. (?) ____________ ${v.obj} right now? (${v.base})`,
+            accepted: [ans, `${beNow} ${subj.label.toLowerCase()} ${v.ing}`],
+            displayAnswer: `${beNow.charAt(0).toUpperCase() + beNow.slice(1)} ${subj.label} ${v.ing}`
+          });
+        }
+      } else if (tenseId === "PAST_CONTINUOUS") {
+        const bePast = subj.isPluralOrYou ? "were" : "was";
+        if (mode === "+") {
+          questions.push({
+            prompt: `${qNum}. (+) ${subj.label} ________ ${v.obj} at 6:00 PM. (${v.base})`,
+            accepted: [`${bePast} ${v.ing}`, v.ing],
+            displayAnswer: `${bePast} ${v.ing}`
+          });
+        } else if (mode === "-") {
+          const accepted = subj.isPluralOrYou
+            ? [`were not ${v.ing}`, `weren't ${v.ing}`]
+            : [`was not ${v.ing}`, `wasn't ${v.ing}`];
+          const displayAnswer = subj.isPluralOrYou
+            ? `were not ${v.ing} / weren't ${v.ing}`
+            : `was not ${v.ing} / wasn't ${v.ing}`;
+          questions.push({
+            prompt: `${qNum}. (-) ${subj.label} ____________ ${v.obj} at 6:00 PM. (${v.base})`,
+            accepted,
+            displayAnswer
+          });
+        } else {
+          const ans = `${bePast} ${subj.label} ${v.ing}`;
+          questions.push({
+            prompt: `${qNum}. (?) ____________ ${v.obj} at 6:00 PM? (${v.base})`,
+            accepted: [ans, `${bePast} ${subj.label.toLowerCase()} ${v.ing}`],
+            displayAnswer: `${bePast.charAt(0).toUpperCase() + bePast.slice(1)} ${subj.label} ${v.ing}`
+          });
+        }
+      } else if (tenseId === "FUTURE_WILL_GOING_TO") {
+        const goingBe = subj.isFirst ? "am going to" : (subj.isPluralOrYou ? "are going to" : "is going to");
+        if (mode === "+") {
+          questions.push({
+            prompt: `${qNum}. (+) ${subj.label} ________ ${v.obj} tomorrow. (${v.base})`,
+            accepted: [`will ${v.base}`, `${goingBe} ${v.base}`],
+            displayAnswer: `will ${v.base} / ${goingBe} ${v.base}`
+          });
+        } else if (mode === "-") {
+          const goingNot = subj.isFirst
+            ? `am not going to ${v.base}`
+            : (subj.isPluralOrYou ? `are not going to ${v.base} / aren't going to ${v.base}` : `is not going to ${v.base} / isn't going to ${v.base}`);
+          const accepted = [
+            `will not ${v.base}`,
+            `won't ${v.base}`,
+            `am not going to ${v.base}`,
+            `'m not going to ${v.base}`,
+            `are not going to ${v.base}`,
+            `aren't going to ${v.base}`,
+            `is not going to ${v.base}`,
+            `isn't going to ${v.base}`
+          ];
+          questions.push({
+            prompt: `${qNum}. (-) ${subj.label} ____________ ${v.obj} tomorrow. (${v.base})`,
+            accepted,
+            displayAnswer: `will not ${v.base} / won't ${v.base} / ${goingNot}`
+          });
+        } else {
+          const ansWill = `will ${subj.label} ${v.base}`;
+          const bePart = subj.isFirst ? "am" : (subj.isPluralOrYou ? "are" : "is");
+          const ansGoing = `${bePart} ${subj.label} going to ${v.base}`;
+          questions.push({
+            prompt: `${qNum}. (?) ____________ ${v.obj} tomorrow? (${v.base})`,
+            accepted: [
+              ansWill,
+              `will ${subj.label.toLowerCase()} ${v.base}`,
+              ansGoing,
+              `${bePart} ${subj.label.toLowerCase()} going to ${v.base}`
+            ],
+            displayAnswer: `Will ${subj.label} ${v.base} / ${bePart.charAt(0).toUpperCase() + bePart.slice(1)} ${subj.label} going to ${v.base}`
+          });
+        }
+      } else if (tenseId === "PRESENT_PERFECT_CONTINUOUS") {
+        const haveWord = subj.thirdSing ? "has" : "have";
+        if (mode === "+") {
+          questions.push({
+            prompt: `${qNum}. (+) ${subj.label} ____________ ${v.obj} for an hour. (${v.base})`,
+            accepted: [`${haveWord} been ${v.ing}`, `been ${v.ing}`],
+            displayAnswer: `${haveWord} been ${v.ing}`
+          });
+        } else if (mode === "-") {
+          const accepted = subj.thirdSing
+            ? [`has not been ${v.ing}`, `hasn't been ${v.ing}`]
+            : [`have not been ${v.ing}`, `haven't been ${v.ing}`];
+          const displayAnswer = subj.thirdSing
+            ? `has not been ${v.ing} / hasn't been ${v.ing}`
+            : `have not been ${v.ing} / haven't been ${v.ing}`;
+          questions.push({
+            prompt: `${qNum}. (-) ${subj.label} ________________ ${v.obj} for an hour. (${v.base})`,
+            accepted,
+            displayAnswer
+          });
+        } else {
+          const ans = `${haveWord} ${subj.label} been ${v.ing}`;
+          questions.push({
+            prompt: `${qNum}. (?) ________________ ${v.obj} for an hour? (${v.base})`,
+            accepted: [ans, `${haveWord} ${subj.label.toLowerCase()} been ${v.ing}`],
+            displayAnswer: `${haveWord.charAt(0).toUpperCase() + haveWord.slice(1)} ${subj.label} been ${v.ing}`
+          });
+        }
+      } else if (tenseId === "PAST_PERFECT_CONTINUOUS") {
+        if (mode === "+") {
+          questions.push({
+            prompt: `${qNum}. (+) ${subj.label} ____________ ${v.obj} before it rained. (${v.base})`,
+            accepted: [`had been ${v.ing}`, `been ${v.ing}`],
+            displayAnswer: `had been ${v.ing}`
+          });
+        } else if (mode === "-") {
+          questions.push({
+            prompt: `${qNum}. (-) ${subj.label} ________________ ${v.obj} before it rained. (${v.base})`,
+            accepted: [`had not been ${v.ing}`, `hadn't been ${v.ing}`],
+            displayAnswer: `had not been ${v.ing} / hadn't been ${v.ing}`
+          });
+        } else {
+          const ans = `had ${subj.label} been ${v.ing}`;
+          questions.push({
+            prompt: `${qNum}. (?) ________________ ${v.obj} before it rained? (${v.base})`,
+            accepted: [ans, `had ${subj.label.toLowerCase()} been ${v.ing}`],
+            displayAnswer: `Had ${subj.label} been ${v.ing}`
+          });
+        }
+      } else {
+        if (mode === "+") {
+          questions.push({
+            prompt: `${qNum}. (+) ${subj.label} ________ ${v.obj} at this time tomorrow. (${v.base})`,
+            accepted: [`will be ${v.ing}`, `be ${v.ing}`],
+            displayAnswer: `will be ${v.ing}`
+          });
+        } else if (mode === "-") {
+          questions.push({
+            prompt: `${qNum}. (-) ${subj.label} ____________ ${v.obj} at this time tomorrow. (${v.base})`,
+            accepted: [`will not be ${v.ing}`, `won't be ${v.ing}`],
+            displayAnswer: `will not be ${v.ing} / won't be ${v.ing}`
+          });
+        } else {
+          const ans = `will ${subj.label} be ${v.ing}`;
+          questions.push({
+            prompt: `${qNum}. (?) ____________ ${v.obj} at this time tomorrow? (${v.base})`,
+            accepted: [ans, `will ${subj.label.toLowerCase()} be ${v.ing}`],
+            displayAnswer: `Will ${subj.label} be ${v.ing}`
+          });
+        }
+      }
+    }
+    return questions;
+  }
+
   function buildThousandPlusWritingBankByTense() {
     const bank = {};
-    const names = ["Leo", "Mia", "Sofia", "Max", "Elena", "Diego", "Chloe", "Bruno", "Nora", "Oscar"];
-    const places = ["at home", "at school", "at the park", "in the office", "at the cafe"];
-
     WRITING_TENSES_CONFIG.forEach(tCfg => {
       bank[tCfg.id] = [];
       for (let setNum = 0; setNum < 1000; setNum++) {
-        const qs = [];
-        for (let qIdx = 0; qIdx < 5; qIdx++) {
-          const altPerson = names[(setNum + qIdx) % names.length];
-          const altPlace = places[(setNum * 3 + qIdx) % places.length];
-
-          if (tCfg.id === "VERB_BE_PRESENT") {
-            const subj = qIdx === 0 ? "I" : (qIdx === 3 ? "We" : (qIdx === 4 ? "They" : altPerson));
-            const ans = subj === "I" ? "am" : (subj === "We" || subj === "They" ? "are" : "is");
-            qs.push({
-              prompt: `${qIdx + 1}. ${subj} ____ ${altPlace} right now. (be)`,
-              accepted: [ans],
-              displayAnswer: ans
-            });
-          } else if (tCfg.id === "VERB_BE_PAST") {
-            const subj = qIdx === 0 ? "I" : (qIdx === 3 ? "We" : (qIdx === 4 ? "They" : altPerson));
-            const ans = subj === "We" || subj === "They" ? "were" : "was";
-            qs.push({
-              prompt: `${qIdx + 1}. ${subj} ____ ${altPlace} yesterday. (be)`,
-              accepted: [ans],
-              displayAnswer: ans
-            });
-          } else if (tCfg.id === "PRESENT_SIMPLE") {
-            const useSingular3rd = qIdx === 0 || qIdx === 1 || qIdx === 2;
-            const subj = useSingular3rd ? altPerson : (qIdx === 3 ? "They" : "We");
-            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
-            const ans = useSingular3rd ? verbObj.third : verbObj.base;
-            qs.push({
-              prompt: `${qIdx + 1}. ${subj} ____ ${verbObj.obj}. (${verbObj.base})`,
-              accepted: [ans],
-              displayAnswer: ans
-            });
-          } else if (tCfg.id === "PAST_SIMPLE") {
-            const subj = qIdx === 4 ? "I" : altPerson;
-            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
-            qs.push({
-              prompt: `${qIdx + 1}. ${subj} ____ ${verbObj.obj}. (${verbObj.base})`,
-              accepted: [verbObj.past],
-              displayAnswer: verbObj.past
-            });
-          } else if (tCfg.id === "PAST_PARTICIPLE") {
-            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
-            const sent = verbObj.frame.replace("____", "________");
-            qs.push({
-              prompt: `${qIdx + 1}. ${sent} (${verbObj.base})`,
-              accepted: [verbObj.pp],
-              displayAnswer: verbObj.pp
-            });
-          } else if (tCfg.id === "PRESENT_PERFECT") {
-            const subj = qIdx === 0 ? "I" : (qIdx === 4 ? "We" : altPerson);
-            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
-            const aux = subj === "I" || subj === "We" ? "have" : "has";
-            const fullAns = `${aux} ${verbObj.pp}`;
-            qs.push({
-              prompt: `${qIdx + 1}. ${subj} ________ ${verbObj.obj}. (${verbObj.base})`,
-              accepted: [fullAns, verbObj.pp],
-              displayAnswer: fullAns
-            });
-          } else if (tCfg.id === "PAST_PERFECT") {
-            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
-            const fullAns = `had ${verbObj.pp}`;
-            qs.push({
-              prompt: `${qIdx + 1}. ${verbObj.sub} ________ ${verbObj.obj}. (${verbObj.base})`,
-              accepted: [fullAns, verbObj.pp],
-              displayAnswer: fullAns
-            });
-          } else if (tCfg.id === "PRESENT_CONTINUOUS") {
-            const subj = qIdx === 0 ? "I" : (qIdx === 4 ? "We" : altPerson);
-            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
-            const aux = subj === "I" ? "am" : (subj === "We" ? "are" : "is");
-            const fullAns = `${aux} ${verbObj.ing}`;
-            qs.push({
-              prompt: `${qIdx + 1}. ${subj} ________ ${verbObj.obj}. (${verbObj.base})`,
-              accepted: [fullAns, verbObj.ing],
-              displayAnswer: fullAns
-            });
-          } else if (tCfg.id === "PAST_CONTINUOUS") {
-            const subj = qIdx === 0 ? "I" : (qIdx === 4 ? "We" : altPerson);
-            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
-            const aux = subj === "We" ? "were" : "was";
-            const fullAns = `${aux} ${verbObj.ing}`;
-            qs.push({
-              prompt: `${qIdx + 1}. ${subj} ________ ${verbObj.obj}. (${verbObj.base})`,
-              accepted: [fullAns, verbObj.ing],
-              displayAnswer: fullAns
-            });
-          } else if (tCfg.id === "FUTURE_WILL_GOING_TO") {
-            const subj = qIdx === 0 ? "I" : (qIdx === 4 ? "We" : altPerson);
-            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
-            const beForm = subj === "I" ? "am going to" : (subj === "We" ? "are going to" : "is going to");
-            const mainV = verbObj.obj.split(" ")[0];
-            const rest = verbObj.obj.split(" ").slice(1).join(" ");
-            qs.push({
-              prompt: `${qIdx + 1}. ${subj} ________ ${mainV} ${rest}. (${mainV})`,
-              accepted: [`will ${mainV}`, `${beForm} ${mainV}`],
-              displayAnswer: `will ${mainV} / ${beForm} ${mainV}`
-            });
-          } else if (tCfg.id === "PRESENT_PERFECT_CONTINUOUS") {
-            const subj = qIdx === 0 ? "I" : (qIdx === 4 ? "We" : altPerson);
-            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
-            const aux = subj === "I" || subj === "We" ? "have been" : "has been";
-            const fullAns = `${aux} ${verbObj.ing}`;
-            qs.push({
-              prompt: `${qIdx + 1}. ${subj} ____________ ${verbObj.obj}. (${verbObj.base})`,
-              accepted: [fullAns, verbObj.ing],
-              displayAnswer: fullAns
-            });
-          } else if (tCfg.id === "PAST_PERFECT_CONTINUOUS") {
-            const subj = qIdx === 0 ? "I" : (qIdx === 4 ? "We" : altPerson);
-            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
-            const fullAns = `had been ${verbObj.ing}`;
-            qs.push({
-              prompt: `${qIdx + 1}. ${subj} ____________ ${verbObj.obj}. (${verbObj.base})`,
-              accepted: [fullAns, verbObj.ing],
-              displayAnswer: fullAns
-            });
-          } else {
-            const subj = qIdx === 0 ? "I" : (qIdx === 4 ? "We" : altPerson);
-            const verbObj = tCfg.examples[(setNum + qIdx) % tCfg.examples.length];
-            const fullAns = `will be ${verbObj.ing}`;
-            qs.push({
-              prompt: `${qIdx + 1}. ${subj} ________ ${verbObj.obj}. (${verbObj.base})`,
-              accepted: [fullAns, verbObj.ing],
-              displayAnswer: fullAns
-            });
-          }
-        }
         bank[tCfg.id].push({
           tenseId: tCfg.id,
           tenseLabel: tCfg.label,
           instruction: tCfg.instruction,
-          questions: qs
+          questions: buildTenRandomWritingQuestions(tCfg.id, setNum)
         });
       }
     });
-
     return bank;
   }
 
@@ -2803,7 +2970,7 @@
   function openAutoWritingDirect() {
     const totalSets = Object.values(WRITING_BANK).reduce((sum, arr) => sum + arr.length, 0);
     document.getElementById("writingBankSubtitle").textContent =
-      `Select a verb tense (${totalSets.toLocaleString()} sets available), read the instruction, and complete all 5 sentences.`;
+      `Select a verb tense (${totalSets.toLocaleString()} sets available), read the instruction, and complete all 10 sentences.`;
     loadNewWritingExercise();
     showView("autoWriting");
   }
@@ -2822,7 +2989,13 @@
     }
     usedSet.add(idx);
 
-    currentWritingExercise = pool[idx];
+    const templateSet = pool[idx];
+    currentWritingExercise = {
+      tenseId: templateSet.tenseId,
+      tenseLabel: templateSet.tenseLabel,
+      instruction: templateSet.instruction,
+      questions: buildTenRandomWritingQuestions(tenseId, idx + Math.floor(Math.random() * 100))
+    };
     writingQuizSubmitted = false;
 
     document.getElementById("writingTenseBadge").textContent = currentWritingExercise.tenseLabel.toUpperCase();
@@ -2850,12 +3023,12 @@
     const answers = [];
     for (let i = 0; i < currentWritingExercise.questions.length; i++) {
       const inp = document.getElementById(`wq_input_${i}`);
-      const val = inp.value.trim();
+      const val = normalizeWritingInput(inp.value);
       if (!val) {
-        showMsg(valMsg, "Please complete all 5 sentences before checking your writing.");
+        showMsg(valMsg, "Please complete all 10 sentences before checking your writing.");
         return;
       }
-      answers.push(val.toLowerCase().replace(/\s+/g, " "));
+      answers.push(val);
     }
 
     writingQuizSubmitted = true;
@@ -2869,32 +3042,32 @@
       const note = document.getElementById(`wq_note_${qIdx}`);
       inp.disabled = true;
 
-      const isRight = qObj.accepted.some(acc => acc.toLowerCase().replace(/\s+/g, " ") === userAns);
+      const isRight = qObj.accepted.some(acc => normalizeWritingInput(acc) === userAns);
       if (isRight) {
         correctCount++;
         card.classList.add("is-right");
-        note.style.color = "#115524";
+        note.style.color = "var(--inspire-blue-dark)";
         note.textContent = "Correct!";
       } else {
-        card.classList.add("is-wrong");
-        note.style.color = "#8A1616";
+        card.classList.add("is-check");
+        note.style.color = "var(--inspire-blue)";
         note.textContent = `Answer: ${qObj.displayAnswer}`;
       }
     });
 
-    const finalScore = correctCount * 20;
+    const finalScore = correctCount * 10;
 
     document.getElementById("writeResScore").textContent = finalScore;
-    document.getElementById("writeResCorrect").textContent = `${correctCount}/5`;
+    document.getElementById("writeResCorrect").textContent = `${correctCount}/10`;
     document.getElementById("writeResTense").textContent = currentWritingExercise.tenseLabel.toUpperCase();
 
     let simpleFeedback = "";
-    if (correctCount === 5) {
-      simpleFeedback = `Great job! You got 5 out of 5 sentences right in ${currentWritingExercise.tenseLabel}. Keep going!`;
-    } else if (correctCount >= 3) {
-      simpleFeedback = `Good work! You got ${correctCount} out of 5 sentences right. Check the red sentences to see the correct verb form.`;
+    if (correctCount === 10) {
+      simpleFeedback = `Great job! You got 10 out of 10 sentences right in ${currentWritingExercise.tenseLabel}. Keep going!`;
+    } else if (correctCount >= 7) {
+      simpleFeedback = `Good work! You got ${correctCount} out of 10 sentences right. Check the answer notes to review any missed item.`;
     } else {
-      simpleFeedback = `Nice try! You got ${correctCount} out of 5 sentences right. Read the instruction and the correct answers in red, then try a new set!`;
+      simpleFeedback = `Nice try! You got ${correctCount} out of 10 sentences right. Read the (+), (-), and (?) signs and try a new set!`;
     }
 
     document.getElementById("writingFeedbackText").textContent = simpleFeedback;
@@ -3120,7 +3293,6 @@
       }
     }
 
-    // Safety fallback only if all 70 topics were used within the last 24 hours
     if (availableIndices.length === 0) {
       saveJSON(SPEAKING_USED_KEY, {});
       availableIndices = SPEAKING_PROMPTS.map((_, idx) => idx);
