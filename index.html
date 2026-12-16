@@ -630,6 +630,89 @@
     color: var(--white);
   }
 
+  /* ================= COLORS GAME UI ================= */
+  .color-stage-card {
+    border: 2px solid var(--inspire-blue);
+    background: var(--inspire-blue-soft);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .color-swatch-box {
+    width: min(260px, 100%);
+    height: 130px;
+    margin: 14px auto 16px;
+    border-radius: 14px;
+    border: 3px solid var(--inspire-blue);
+    box-shadow: 0 8px 20px rgba(0, 71, 171, 0.12);
+    transition: background-color 0.25s ease;
+  }
+  .color-spell-input {
+    border: 2px solid var(--inspire-blue);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--inspire-blue);
+    background: var(--white);
+    width: min(360px, 100%);
+    text-align: center;
+    user-select: text;
+  }
+  .color-spell-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 71, 171, 0.15);
+  }
+  .color-feedback-box {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--inspire-border);
+    background: var(--white);
+    font-size: 14px;
+    font-weight: 800;
+    display: none;
+  }
+  .color-feedback-box.is-ok {
+    display: block;
+    border-color: #1A7F37;
+    background: #E8F8EE;
+    color: #115524;
+  }
+  .color-feedback-box.is-try {
+    display: block;
+    border-color: var(--inspire-blue);
+    background: var(--inspire-blue-soft);
+    color: var(--inspire-blue);
+  }
+  .color-history-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+  .color-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--inspire-blue);
+    background: var(--white);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .color-chip-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+  }
+
   .keywords-row {
     display: flex;
     flex-wrap: wrap;
@@ -892,19 +975,19 @@
         <p class="hero-subtitle">Select a module to begin your session</p>
       </div>
 
-      <!-- Exact order: Listening, Speaking, Reading, Writing (direct exercise access) -->
+      <!-- Exact order: Listening, Speaking, Reading, Writing -->
       <div class="modules-grid">
         <div class="module-card" onclick="openModulePage('Listening')">
           <div class="module-icon">🎧</div>
           <div class="module-title">Listening</div>
-          <div class="module-desc">Test audio bank (A1–C2)</div>
+          <div class="module-desc">Audio practice & comprehension</div>
           <div class="module-tag">Start Listening →</div>
         </div>
 
         <div class="module-card" onclick="openAutoSpeakingDirect()">
           <div class="module-icon">🎙️</div>
           <div class="module-title">Speaking</div>
-          <div class="module-desc">1,440+ topics & voice grading</div>
+          <div class="module-desc">Easy topics & voice practice</div>
           <div class="module-tag">Start Speaking →</div>
         </div>
 
@@ -918,13 +1001,14 @@
         <div class="module-card" onclick="openAutoWritingDirect()">
           <div class="module-icon">✍️</div>
           <div class="module-title">Writing</div>
-          <div class="module-desc">12,000+ verb tense exercises</div>
+          <div class="module-desc">13,000+ verb tense exercises</div>
           <div class="module-tag">Start Writing →</div>
         </div>
       </div>
 
       <div class="bottom-actions">
         <button type="button" class="action-pill-btn" onclick="openGradesPage()">Grades</button>
+        <button type="button" class="action-pill-btn secondary" onclick="openGamesPage()">Games</button>
         <button type="button" class="action-pill-btn secondary" id="tasksMenuBtn" onclick="openTasksManagerPage()">Tasks Manager</button>
         <button type="button" class="action-pill-btn secondary" id="studentsMenuBtn" onclick="openStudentsPage()">Students</button>
         <span class="role-pill" id="roleBadge">ROLE: TEACHER</span>
@@ -934,7 +1018,67 @@
     <footer class="site-footer">Designed by: Sergio Barco</footer>
   </section>
 
-  <!-- ================= 2. MODULE PAGE (LISTENING TEST BANK A1–C2 + TEACHER TASKS) ================= -->
+  <!-- ================= 1B. GAMES PAGE (COLORS SPELLING - FREE PRACTICE) ================= -->
+  <section id="games-view" class="view">
+    <header class="top-header">
+      <div class="header-left">
+        <button type="button" class="ctrl-btn" onclick="stopColorAudio(); goHome();">← HOME</button>
+      </div>
+      <div class="header-right">
+        <div class="brand-badge">
+          <img class="brand-logo inspire-logo" alt="INSPIRE COURSES" src="">
+          <div class="brand-text-wrap">
+            <span class="brand-name-main">INSPIRE</span>
+            <span class="brand-name-sub">COURSES</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="center-main">
+      <div class="page-box" style="text-align:center;">
+        <h2 class="page-heading">GAMES — COLORS SPELLING</h2>
+        <p class="page-sub">Look at the color and write the English word. Free practice only (no grade saved).</p>
+
+        <div class="filter-bar" style="justify-content:space-between;">
+          <div class="level-pill-group" id="colorPackButtons">
+            <button type="button" class="level-btn active" data-pack="LEVEL1" onclick="selectColorPack('LEVEL1')">LEVEL 1 (6 COLORS)</button>
+            <button type="button" class="level-btn" data-pack="LEVEL2" onclick="selectColorPack('LEVEL2')">LEVEL 2 (6 COLORS)</button>
+            <button type="button" class="level-btn" data-pack="ALL" onclick="selectColorPack('ALL')">ALL 12 COLORS</button>
+          </div>
+          <span class="task-meta" id="colorRoundCounter">COLOR 1 / 6</span>
+        </div>
+
+        <div class="color-stage-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="task-meta" id="colorPackBadge">CORE COLORS</span>
+            <button type="button" class="ctrl-btn" onclick="speakCurrentColorWord()">🔊 HEAR WORD</button>
+          </div>
+
+          <div class="color-swatch-box" id="colorSwatchBox" aria-label="Color sample"></div>
+          <p style="margin:0 0 14px; font-size:15px; font-weight:800;">Write the color name in English:</p>
+
+          <form id="colorSpellForm" style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+            <input type="text" class="color-spell-input" id="colorSpellInput" placeholder="Type color here..." autocomplete="off" autocapitalize="none" spellcheck="false" required>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+              <button type="submit" class="ctrl-btn primary">CHECK SPELLING</button>
+              <button type="button" class="ctrl-btn" onclick="nextColorChallenge(true)">SKIP / NEXT</button>
+              <button type="button" class="ctrl-btn" onclick="restartColorPack()">RESTART PACK</button>
+            </div>
+          </form>
+
+          <div class="color-feedback-box" id="colorFeedbackBox"></div>
+        </div>
+
+        <div style="font-size:11px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase;">PRACTICED IN THIS ROUND</div>
+        <div class="color-history-row" id="colorPracticedChips"></div>
+      </div>
+    </main>
+
+    <footer class="site-footer">Designed by: Sergio Barco</footer>
+  </section>
+
+  <!-- ================= 2. MODULE PAGE (LISTENING SINGLE TEST AUDIO + TEACHER TASKS) ================= -->
   <section id="module-view" class="view">
     <header class="top-header">
       <div class="header-left">
@@ -954,31 +1098,23 @@
     <main class="center-main">
       <div class="page-box">
         <h2 class="page-heading" id="module-page-title">LISTENING</h2>
-        <p class="page-sub" id="module-page-desc">Test audio bank (1 per CEFR level: A1–C2) + monthly tasks.</p>
+        <p class="page-sub" id="module-page-desc">Listen to the audio and answer the 5 questions below.</p>
 
-        <!-- Test Audio Bank A1 - C2 -->
+        <!-- Single Test Audio -->
         <div class="prompt-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-            <div class="level-pill-group" id="listeningLevelButtons">
-              <button type="button" class="level-btn active" data-lvl="A1" onclick="selectListeningLevel('A1')">A1</button>
-              <button type="button" class="level-btn" data-lvl="A2" onclick="selectListeningLevel('A2')">A2</button>
-              <button type="button" class="level-btn" data-lvl="B1" onclick="selectListeningLevel('B1')">B1</button>
-              <button type="button" class="level-btn" data-lvl="B2" onclick="selectListeningLevel('B2')">B2</button>
-              <button type="button" class="level-btn" data-lvl="C1" onclick="selectListeningLevel('C1')">C1</button>
-              <button type="button" class="level-btn" data-lvl="C2" onclick="selectListeningLevel('C2')">C2</button>
-            </div>
-            <span class="task-meta" id="listeningTestBadge">TEST AUDIO · LEVEL A1</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+            <span class="task-meta">SAMPLE AUDIO · A1</span>
+            <span class="task-meta" id="listeningAudioStatus">READY</span>
           </div>
 
-          <div class="prompt-topic-text" id="listeningAudioTitle">Morning Coffee & Bus</div>
-          <p style="margin:0 0 14px; font-size:13px; font-weight:700;" id="listeningAudioHint">
+          <div class="prompt-topic-text" id="listeningAudioTitle">Morning Coffee & The Bus</div>
+          <p style="margin:0 0 14px; font-size:13px; font-weight:700;">
             Press Play Audio, listen carefully, and answer the 5 questions below.
           </p>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
             <button type="button" class="ctrl-btn primary" id="playListeningBtn" onclick="playListeningAudio()">▶ PLAY AUDIO</button>
             <button type="button" class="ctrl-btn" id="stopListeningBtn" onclick="stopListeningAudio()">⏹ STOP</button>
-            <span class="task-meta" id="listeningAudioStatus">READY</span>
           </div>
 
           <div class="transcript-box" id="listeningScriptBox" style="display:none; min-height:auto; margin-top:12px;"></div>
@@ -990,7 +1126,7 @@
         <div class="status-msg" id="listeningValidationMsg" style="margin-top:12px;"></div>
 
         <div id="listeningResultsSection" style="display:none; margin-top:18px;">
-          <div class="score-summary-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="score-summary-grid" style="grid-template-columns: repeat(2, 1fr);">
             <div class="score-stat-box">
               <div class="score-stat-val" id="listenResScore">0</div>
               <div class="score-stat-lbl">Final Score / 100</div>
@@ -998,10 +1134,6 @@
             <div class="score-stat-box">
               <div class="score-stat-val" id="listenResCorrect">0/5</div>
               <div class="score-stat-lbl">Correct Answers</div>
-            </div>
-            <div class="score-stat-box">
-              <div class="score-stat-val" id="listenResLevel">A1</div>
-              <div class="score-stat-lbl">CEFR Level</div>
             </div>
           </div>
 
@@ -1138,10 +1270,10 @@
 
         <div class="prompt-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-            <span class="task-meta" id="writingTenseBadge">VERB BE</span>
+            <span class="task-meta" id="writingTenseBadge">VERB BE (PRESENT)</span>
             <span class="task-meta" id="writingSetCounter">SET #1 / 1000</span>
           </div>
-          <div class="prompt-topic-text" id="writingInstructionText">Complete using the correct form of verb be (am, is, are, was, were).</div>
+          <div class="prompt-topic-text" id="writingInstructionText">Complete using the correct present form of verb be (am, is, are).</div>
         </div>
 
         <div id="writingQuestionsContainer"></div>
@@ -1160,7 +1292,7 @@
               <div class="score-stat-lbl">Correct Sentences</div>
             </div>
             <div class="score-stat-box">
-              <div class="score-stat-val" id="writeResTense">VERB BE</div>
+              <div class="score-stat-val" id="writeResTense">VERB BE (PRESENT)</div>
               <div class="score-stat-lbl">Verb Tense</div>
             </div>
           </div>
@@ -1198,17 +1330,17 @@
     <main class="center-main">
       <div class="page-box" style="text-align:center;">
         <h2 class="page-heading">AUTO-GRADED SPEAKING</h2>
-        <p class="page-sub" id="autoBankSubtitle">Choose your practice time (MM:SS up to 59:59) and speak in English about the topic. Reference words are optional inspiration only.</p>
+        <p class="page-sub" id="autoBankSubtitle">Pick your time and talk in easy English about the topic.</p>
 
         <div class="prompt-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
               <span class="task-meta" id="autoTopicCategory">DAILY ROUTINE</span>
-              <span class="task-meta" id="autoTopicCounter">TOPIC #1 / 1440</span>
+              <span class="task-meta" id="autoTopicCounter">TOPIC #1 / 120</span>
             </div>
-            <button type="button" class="ctrl-btn" onclick="pickRandomSpeakingPrompt()">NEW RANDOM TOPIC</button>
+            <button type="button" class="ctrl-btn" onclick="pickRandomSpeakingPrompt()">NEW TOPIC</button>
           </div>
-          <div class="prompt-topic-text" id="autoTopicQuestion">Tell me about your typical day from morning to night.</div>
+          <div class="prompt-topic-text" id="autoTopicQuestion">Talk about your morning.</div>
           <div class="keywords-row" id="autoTopicKeywords"></div>
         </div>
 
@@ -1543,6 +1675,7 @@
   const STUDENTS_KEY = "inspire_students_v3";
   const TASKS_KEY = "inspire_tasks_v3";
   const GRADES_KEY = "inspire_grades_v3";
+  const SPEAKING_USED_KEY = "inspire_speaking_used_24h_v1";
   const SKILLS = ["Listening", "Speaking", "Reading", "Writing"];
 
   const MONTHS = [
@@ -1621,109 +1754,194 @@
     return `Auto-saved ${scoreValue}/100 to ${skill} (${month} · Task ${targetSlot}).`;
   }
 
-  // ================= TEST LISTENING BANK (1 AUDIO PER LEVEL: A1–C2) =================
-  const LISTENING_TEST_BANK = {
-    A1: {
-      level: "A1",
-      title: "Morning Coffee & The Bus",
-      rate: 0.92,
-      script: "Hello! My name is Leo. Every morning I wake up at seven o'clock. I drink one cup of hot coffee and eat two bananas. At seven thirty, I walk to the bus stop. The blue bus arrives at seven forty. I go to school and my English class starts at eight.",
-      questions: [
-        { q: "1. What is the speaker's name?", options: ["Leo", "Max", "Sam", "Tom"], correctIndex: 0 },
-        { q: "2. What time does Leo wake up?", options: ["6:00", "7:00", "7:30", "8:00"], correctIndex: 1 },
-        { q: "3. What does he eat for breakfast?", options: ["Pizza and soda", "Two bananas", "Eggs and toast", "Pancakes"], correctIndex: 1 },
-        { q: "4. What color is the bus?", options: ["Red", "Green", "Blue", "Yellow"], correctIndex: 2 },
-        { q: "5. When does his English class start?", options: ["At 7:30", "At 7:40", "At 8:00", "At 9:00"], correctIndex: 2 }
-      ]
-    },
-    A2: {
-      level: "A2",
-      title: "A Rainy Saturday at the Market",
-      rate: 0.96,
-      script: "Last Saturday, Mia went to the outdoor market with her brother. They wanted to buy fresh apples and bread for a picnic. Suddenly, it started to rain heavily. They ran into a small cafe, ordered hot chocolate, and waited until the rain stopped an hour later.",
-      questions: [
-        { q: "1. Who went to the market with Mia?", options: ["Her sister", "Her brother", "Her teacher", "Her boss"], correctIndex: 1 },
-        { q: "2. What did they want to buy?", options: ["Shoes and hats", "Apples and bread", "Fish and rice", "Books and pens"], correctIndex: 1 },
-        { q: "3. What happened suddenly?", options: ["It started to rain heavily", "The market closed early", "They lost their money", "The bus broke down"], correctIndex: 0 },
-        { q: "4. Where did they go for shelter?", options: ["A movie theater", "A small cafe", "A train station", "A library"], correctIndex: 1 },
-        { q: "5. How long did they wait?", options: ["Ten minutes", "Thirty minutes", "An hour", "Three hours"], correctIndex: 2 }
-      ]
-    },
-    B1: {
-      level: "B1",
-      title: "Changing Workout Habits",
-      rate: 1.0,
-      script: "For years, Sofia used to go to the gym late in the evening, but she often felt too tired after work. Two months ago, she switched to forty-minute morning sessions before breakfast. Now she has much more energy during the day, although waking up early was difficult during the first week.",
-      questions: [
-        { q: "1. Why did evening workouts stop working well for Sofia?", options: ["The gym was too crowded", "She often felt too tired after work", "Her membership expired", "It was too expensive"], correctIndex: 1 },
-        { q: "2. When did she change her routine?", options: ["Two days ago", "Two months ago", "Last year", "Last week"], correctIndex: 1 },
-        { q: "3. How long are her morning sessions?", options: ["Twenty minutes", "Forty minutes", "Ninety minutes", "Two hours"], correctIndex: 1 },
-        { q: "4. What is the main benefit she notices now?", options: ["More energy during the day", "Fewer meetings at work", "Cheaper groceries", "Longer weekends"], correctIndex: 0 },
-        { q: "5. What was hard at first?", options: ["Finding a gym partner", "Waking up early in week one", "Doing cardio exercises", "Drinking water"], correctIndex: 1 }
-      ]
-    },
-    B2: {
-      level: "B2",
-      title: "Why Short Breaks Improve Focus",
-      rate: 1.03,
-      script: "Many professionals believe that working nonstop for hours proves dedication, yet productivity research suggests the opposite. Taking brief five-to-ten-minute breaks every hour helps restore mental attention and prevents decision fatigue. Even stepping away from a screen to stretch or walk outside can noticeably improve accuracy on complex tasks.",
-      questions: [
-        { q: "1. What mistaken belief do many professionals have?", options: ["Working nonstop proves dedication", "Breaks are illegal at work", "Coffee ruins concentration", "Emails are always urgent"], correctIndex: 0 },
-        { q: "2. How long are the recommended brief breaks?", options: ["1 to 2 minutes", "5 to 10 minutes", "30 to 45 minutes", "1 full hour"], correctIndex: 1 },
-        { q: "3. What do short breaks help prevent?", options: ["Travel delays", "Decision fatigue", "Software updates", "Salary cuts"], correctIndex: 1 },
-        { q: "4. What simple action is mentioned away from a screen?", options: ["Sleeping for two hours", "Stretching or walking outside", "Checking social media", "Skipping lunch"], correctIndex: 1 },
-        { q: "5. What improves on complex tasks?", options: ["Speed only", "Accuracy", "Loud music", "Longer hours"], correctIndex: 1 }
-      ]
-    },
-    C1: {
-      level: "C1",
-      title: "Adaptability in Fast-Changing Teams",
-      rate: 1.06,
-      script: "When teams face sudden shifts in priorities or technology, rigid plans often fail before they even get underway. High-performing groups rely less on exhaustive micromanagement and more on clear shared goals paired with rapid feedback loops. That balance gives members enough autonomy to solve problems on the fly while staying aligned with the bigger picture.",
-      questions: [
-        { q: "1. What often happens to rigid plans during sudden shifts?", options: ["They become more popular", "They often fail early", "They eliminate all risks", "They require no updates"], correctIndex: 1 },
-        { q: "2. What do high-performing groups rely less on?", options: ["Clear goals", "Exhaustive micromanagement", "Team collaboration", "Problem solving"], correctIndex: 1 },
-        { q: "3. What is paired with clear shared goals?", options: ["Strict dress codes", "Rapid feedback loops", "Longer weekly reports", "Fixed schedules"], correctIndex: 1 },
-        { q: "4. What does autonomy allow team members to do?", options: ["Ignore deadlines", "Solve problems on the fly", "Work in total isolation", "Avoid communication"], correctIndex: 1 },
-        { q: "5. What must stay aligned despite flexibility?", options: ["The bigger picture", "Office furniture", "Lunch menus", "Time zones"], correctIndex: 0 }
-      ]
-    },
-    C2: {
-      level: "C2",
-      title: "The Paradox of Effortless Expertise",
-      rate: 1.08,
-      script: "What strikes observers as effortless mastery in a seasoned craftsperson is rarely the product of casual talent alone; rather, it reflects thousands of hours of deliberate pattern recognition and self-correction. Paradoxically, the smoother the execution looks from the outside, the less visible the underlying cognitive calibration becomes—which is precisely why novices so frequently underestimate the discipline required to sustain it.",
-      questions: [
-        { q: "1. What is behind seemingly effortless mastery?", options: ["Pure luck", "Deliberate pattern recognition and self-correction", "Avoiding practice", "Copying others blindly"], correctIndex: 1 },
-        { q: "2. What becomes less visible as execution looks smoother?", options: ["Underlying cognitive calibration", "The physical instrument", "The audience", "The clock"], correctIndex: 0 },
-        { q: "3. Why do novices often underestimate the craft?", options: ["They practice too much", "The discipline behind smooth execution is hidden", "Experts give false advice", "Rules never change"], correctIndex: 1 },
-        { q: "4. How does the speaker characterize 'casual talent alone'?", options: ["Sufficient on its own", "Rarely enough by itself", "Better than practice", "Unrelated to skill"], correctIndex: 1 },
-        { q: "5. What tone does the passage use toward mastery?", options: ["Dismissive", "Analytical and appreciative", "Sarcastic", "Indifferent"], correctIndex: 1 }
-      ]
-    }
+  // ================= COLORS SPELLING GAME (12 COLORS, NO GRADE SAVED) =================
+  const COLOR_WORDS_BANK = {
+    LEVEL1: [
+      { word: "red", accepted: ["red"], hex: "#E03131" },
+      { word: "blue", accepted: ["blue"], hex: "#1C7ED6" },
+      { word: "green", accepted: ["green"], hex: "#2F9E44" },
+      { word: "yellow", accepted: ["yellow"], hex: "#FCC419" },
+      { word: "black", accepted: ["black"], hex: "#18191A" },
+      { word: "white", accepted: ["white"], hex: "#FFFFFF" }
+    ],
+    LEVEL2: [
+      { word: "orange", accepted: ["orange"], hex: "#F76707" },
+      { word: "purple", accepted: ["purple"], hex: "#7950F2" },
+      { word: "pink", accepted: ["pink"], hex: "#F06595" },
+      { word: "brown", accepted: ["brown"], hex: "#8B4513" },
+      { word: "gray", accepted: ["gray", "grey"], hex: "#868E96" },
+      { word: "silver", accepted: ["silver", "gold"], hex: "#CED4DA" }
+    ]
   };
 
-  let activeListeningLevel = "A1";
-  let listeningQuizSubmitted = false;
+  let activeColorPack = "LEVEL1";
+  let colorQueue = [];
+  let colorQueueIdx = 0;
+  let currentColorItem = null;
+  let colorPracticedList = [];
 
-  function selectListeningLevel(lvl) {
-    stopListeningAudio();
-    activeListeningLevel = lvl;
-    document.querySelectorAll("#listeningLevelButtons .level-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.lvl === lvl);
-    });
-    renderListeningTestExercise();
+  function getColorPoolByPack(pack) {
+    if (pack === "LEVEL2") return [...COLOR_WORDS_BANK.LEVEL2];
+    if (pack === "ALL") return [...COLOR_WORDS_BANK.LEVEL1, ...COLOR_WORDS_BANK.LEVEL2];
+    return [...COLOR_WORDS_BANK.LEVEL1];
   }
 
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function openGamesPage() {
+    stopListeningAudio();
+    stopAutoSpeaking(true);
+    pauseTimer();
+    selectColorPack(activeColorPack);
+    showView("games");
+  }
+
+  function selectColorPack(pack) {
+    stopColorAudio();
+    activeColorPack = pack;
+    document.querySelectorAll("#colorPackButtons .level-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.pack === pack);
+    });
+    restartColorPack();
+  }
+
+  function restartColorPack() {
+    stopColorAudio();
+    colorQueue = shuffleArray(getColorPoolByPack(activeColorPack));
+    colorQueueIdx = 0;
+    colorPracticedList = [];
+    renderColorPracticedChips();
+    loadColorAtIndex(0);
+  }
+
+  function loadColorAtIndex(idx) {
+    if (!colorQueue.length) return;
+    colorQueueIdx = idx % colorQueue.length;
+    currentColorItem = colorQueue[colorQueueIdx];
+
+    const packLabel = activeColorPack === "LEVEL1"
+      ? "LEVEL 1 · CORE COLORS"
+      : activeColorPack === "LEVEL2"
+        ? "LEVEL 2 · EVERYDAY COLORS"
+        : "ALL 12 COLORS";
+
+    document.getElementById("colorPackBadge").textContent = packLabel;
+    document.getElementById("colorRoundCounter").textContent = `COLOR ${colorQueueIdx + 1} / ${colorQueue.length}`;
+    document.getElementById("colorSwatchBox").style.backgroundColor = currentColorItem.hex;
+
+    const inp = document.getElementById("colorSpellInput");
+    inp.value = "";
+    inp.focus();
+
+    const fb = document.getElementById("colorFeedbackBox");
+    fb.className = "color-feedback-box";
+    fb.textContent = "";
+  }
+
+  function speakCurrentColorWord() {
+    if (!currentColorItem) return;
+    if ("speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(currentColorItem.word);
+        utter.lang = "en-US";
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch {}
+    }
+  }
+
+  function stopColorAudio() {
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch {}
+    }
+  }
+
+  function renderColorPracticedChips() {
+    const wrap = document.getElementById("colorPracticedChips");
+    if (!colorPracticedList.length) {
+      wrap.innerHTML = `<span style="font-size:12px; font-weight:700;">No colors checked yet in this round.</span>`;
+      return;
+    }
+    wrap.innerHTML = colorPracticedList.map(item => `
+      <span class="color-chip">
+        <span class="color-chip-dot" style="background:${item.hex};"></span>
+        <span>${item.word}</span>
+      </span>
+    `).join("");
+  }
+
+  function nextColorChallenge(isSkip = false) {
+    if (isSkip && currentColorItem && !colorPracticedList.some(x => x.word === currentColorItem.word)) {
+      colorPracticedList.push(currentColorItem);
+      renderColorPracticedChips();
+    }
+    if (colorQueueIdx + 1 >= colorQueue.length) {
+      colorQueue = shuffleArray(getColorPoolByPack(activeColorPack));
+      loadColorAtIndex(0);
+    } else {
+      loadColorAtIndex(colorQueueIdx + 1);
+    }
+  }
+
+  document.getElementById("colorSpellForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!currentColorItem) return;
+
+    const inp = document.getElementById("colorSpellInput");
+    const fb = document.getElementById("colorFeedbackBox");
+    const guess = inp.value.trim().toLowerCase().replace(/\s+/g, " ");
+    if (!guess) return;
+
+    const isMatch = currentColorItem.accepted.includes(guess);
+    if (isMatch) {
+      fb.className = "color-feedback-box is-ok";
+      fb.textContent = `Great job! The color is "${currentColorItem.word}". Next color...`;
+      if (!colorPracticedList.some(x => x.word === currentColorItem.word)) {
+        colorPracticedList.push(currentColorItem);
+        renderColorPracticedChips();
+      }
+      setTimeout(() => {
+        nextColorChallenge(false);
+      }, 900);
+    } else {
+      fb.className = "color-feedback-box is-try";
+      fb.textContent = `Try again! (${currentColorItem.word.length} letters)`;
+      inp.select();
+    }
+  });
+
+  // ================= SINGLE SAMPLE LISTENING AUDIO (LIGHTWEIGHT) =================
+  const SAMPLE_LISTENING_AUDIO = {
+    title: "Morning Coffee & The Bus",
+    rate: 0.92,
+    script: "Hello! My name is Leo. Every morning I wake up at seven o'clock. I drink one cup of hot coffee and eat two bananas. At seven thirty, I walk to the bus stop. The blue bus arrives at seven forty. I go to school and my English class starts at eight.",
+    questions: [
+      { q: "1. What is the speaker's name?", options: ["Leo", "Max", "Sam", "Tom"], correctIndex: 0 },
+      { q: "2. What time does Leo wake up?", options: ["6:00", "7:00", "7:30", "8:00"], correctIndex: 1 },
+      { q: "3. What does he eat for breakfast?", options: ["Pizza and soda", "Two bananas", "Eggs and toast", "Pancakes"], correctIndex: 1 },
+      { q: "4. What color is the bus?", options: ["Red", "Green", "Blue", "Yellow"], correctIndex: 2 },
+      { q: "5. When does his English class start?", options: ["At 7:30", "At 7:40", "At 8:00", "At 9:00"], correctIndex: 2 }
+    ]
+  };
+
+  let listeningQuizSubmitted = false;
+
   function renderListeningTestExercise() {
-    const item = LISTENING_TEST_BANK[activeListeningLevel] || LISTENING_TEST_BANK.A1;
+    const item = SAMPLE_LISTENING_AUDIO;
     listeningQuizSubmitted = false;
 
-    document.getElementById("listeningTestBadge").textContent = `TEST AUDIO · LEVEL ${item.level}`;
     document.getElementById("listeningAudioTitle").textContent = item.title;
     document.getElementById("listeningAudioStatus").textContent = "READY";
     document.getElementById("listeningScriptBox").style.display = "none";
-    document.getElementById("listeningScriptBox").textContent = `Transcript (${item.level}): ${item.script}`;
+    document.getElementById("listeningScriptBox").textContent = `Transcript: ${item.script}`;
     document.getElementById("listeningResultsSection").style.display = "none";
     document.getElementById("listeningValidationMsg").style.display = "none";
     document.getElementById("listenAutoSaveNotice").style.display = "none";
@@ -1748,14 +1966,14 @@
   }
 
   function playListeningAudio() {
-    const item = LISTENING_TEST_BANK[activeListeningLevel] || LISTENING_TEST_BANK.A1;
+    const item = SAMPLE_LISTENING_AUDIO;
     const statusEl = document.getElementById("listeningAudioStatus");
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(item.script);
       utter.lang = "en-US";
-      utter.rate = item.rate || 1.0;
+      utter.rate = item.rate || 0.92;
 
       utter.onstart = () => {
         statusEl.textContent = "PLAYING AUDIO...";
@@ -1784,15 +2002,15 @@
   }
 
   function gradeListeningQuiz() {
-    const item = LISTENING_TEST_BANK[activeListeningLevel] || LISTENING_TEST_BANK.A1;
-    if (!item || listeningQuizSubmitted) return;
+    const item = SAMPLE_LISTENING_AUDIO;
+    if (listeningQuizSubmitted) return;
     const valMsg = document.getElementById("listeningValidationMsg");
 
     const selectedAnswers = [];
     for (let i = 0; i < item.questions.length; i++) {
       const checked = document.querySelector(`input[name="listen_q_${i}"]:checked`);
       if (!checked) {
-        showMsg(valMsg, "Please answer all 5 listening questions before checking your score.");
+        showMsg(valMsg, "Please answer all 5 questions first.");
         return;
       }
       selectedAnswers.push(parseInt(checked.value, 10));
@@ -1824,15 +2042,14 @@
 
     document.getElementById("listenResScore").textContent = finalScore;
     document.getElementById("listenResCorrect").textContent = `${correctCount}/5`;
-    document.getElementById("listenResLevel").textContent = item.level;
 
     let simpleFeedback = "";
     if (correctCount === 5) {
-      simpleFeedback = `Great job! You got 5 out of 5 answers right on level ${item.level}. You listened very carefully!`;
+      simpleFeedback = "Great job! You got 5 out of 5 answers right!";
     } else if (correctCount >= 3) {
-      simpleFeedback = `Good work! You got ${correctCount} out of 5 answers right. Read the audio script below and check the green answers.`;
+      simpleFeedback = `Good job! You got ${correctCount} out of 5 answers right. Check the green answers.`;
     } else {
-      simpleFeedback = `Nice try! You got ${correctCount} out of 5 answers right. Listen again and read the script below to practice your ear.`;
+      simpleFeedback = `Nice try! You got ${correctCount} out of 5 answers right. Listen again and read the text below.`;
     }
 
     document.getElementById("listeningFeedbackText").textContent = simpleFeedback;
@@ -1846,401 +2063,120 @@
     document.getElementById("listeningResultsSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  // ================= 1,440+ SPEAKING TOPICS GENERATOR =================
-  function buildThousandPlusSpeakingBank() {
-    const categories = [
-      {
-        category: "DAILY ROUTINE",
-        subjects: [
-          "your typical weekday routine",
-          "your morning habits before starting work or school",
-          "how you organize your afternoon and evening",
-          "your ideal lazy Sunday morning",
-          "how you prepare for a busy week",
-          "your bedtime routine and how you unwind",
-          "the busiest day of your week",
-          "how your daily schedule changed this year",
-          "a habit you do every single day without fail",
-          "your favorite part of the day and why"
-        ],
-        angles: [
-          "Describe what happens step by step",
-          "Explain what you enjoy most and what you would change",
-          "Compare how it looks now versus two years ago",
-          "Give examples of the times and activities involved",
-          "Talk about who you usually share those moments with",
-          "Explain how it affects your energy and mood",
-          "Describe what happens when something unexpected interrupts it",
-          "Share tips for someone trying to build a similar routine",
-          "Mention the small details that make it special",
-          "Explain why this routine works well for you",
-          "Describe how you feel at the start and end of it",
-          "Tell a short story about a memorable day like this"
-        ],
-        topicTerms: ["day", "morning", "afternoon", "evening", "night", "wake", "woke", "breakfast", "lunch", "dinner", "eat", "ate", "work", "study", "school", "home", "sleep", "slept", "bed", "routine", "habit", "hour", "time", "schedule", "busy", "relax"],
-        referenceWords: ["wake up", "breakfast", "schedule", "afternoon", "evening", "routine", "unwind"]
-      },
-      {
-        category: "FITNESS & HEALTH",
-        subjects: [
-          "your gym day or favorite workout routine",
-          "a sport or physical activity you enjoy practicing",
-          "how you stay active during a busy week",
-          "the importance of sleep, hydration, and recovery",
-          "an outdoor exercise activity you like doing",
-          "how you motivate yourself to exercise on tired days",
-          "your favorite way to relieve stress physically",
-          "a fitness goal you want to achieve soon",
-          "healthy habits you try to maintain every month",
-          "playing team sports versus working out alone"
-        ],
-        angles: [
-          "Describe what you do from warm-up to cool-down",
-          "Explain how you feel before, during, and after",
-          "Compare indoor training with exercising outdoors",
-          "Give advice to a beginner who wants to start",
-          "Talk about the challenges and how you overcome them",
-          "Explain why consistency matters more than intensity",
-          "Describe your favorite music or environment while training",
-          "Mention how your energy levels improve afterward",
-          "Share a memorable experience from a game or workout",
-          "Explain what makes a routine fun and sustainable",
-          "Describe how you balance exercise with rest",
-          "Talk about how your health habits evolved over time"
-        ],
-        topicTerms: ["gym", "workout", "exercise", "train", "training", "weight", "weights", "cardio", "run", "running", "jog", "lift", "lifting", "stretch", "stretching", "sweat", "fit", "fitness", "health", "healthy", "muscle", "muscles", "sport", "soccer", "play", "water", "rest", "energy", "body"],
-        referenceWords: ["gym", "workout", "exercise", "weights", "cardio", "training", "healthy", "energy"]
-      },
-      {
-        category: "FOOD & COOKING",
-        subjects: [
-          "your favorite homemade meal",
-          "a traditional dish from your city or country",
-          "a restaurant or street food spot you love",
-          "a meal you know how to cook well",
-          "your favorite breakfast foods and drinks",
-          "trying an unusual or new food for the first time",
-          "how you choose between cooking at home and eating out",
-          "the perfect dinner for a family celebration",
-          "healthy snacks you enjoy during the day",
-          "a dessert or sweet treat you can never resist"
-        ],
-        angles: [
-          "Describe the ingredients, flavors, and textures",
-          "Explain step by step how it is prepared or served",
-          "Talk about who you love sharing this meal with",
-          "Describe the smell and presentation when it arrives",
-          "Explain why it reminds you of a special memory",
-          "Compare homemade versions with restaurant versions",
-          "Share when and how often you usually eat it",
-          "Explain what drink pairs best with it",
-          "Describe what makes this dish stand out from others",
-          "Tell about a funny or memorable moment while cooking",
-          "Explain why a visitor should definitely try it",
-          "Describe how you would customize it to your taste"
-        ],
-        topicTerms: ["food", "meal", "eat", "ate", "cook", "cooking", "bake", "baking", "dish", "taste", "tastes", "tasty", "delicious", "flavor", "ingredient", "ingredients", "recipe", "kitchen", "restaurant", "hungry", "sweet", "spicy", "salty", "drink", "coffee", "tea", "chicken", "meat", "vegetables", "fruit"],
-        referenceWords: ["ingredients", "delicious", "flavor", "cook", "restaurant", "homemade", "taste"]
-      },
-      {
-        category: "WEEKEND & FREE TIME",
-        subjects: [
-          "what you did last weekend",
-          "your ideal relaxing weekend with no obligations",
-          "how you spend a rainy Saturday afternoon",
-          "hanging out with friends in your free time",
-          "a hobby that helps you disconnect from screens",
-          "spending quality time with family on weekends",
-          "exploring local parks, markets, or events on Sunday",
-          "your favorite Friday night activity after a long week",
-          "a new hobby or skill you want to try soon",
-          "how you balance chores and fun on the weekend"
-        ],
-        angles: [
-          "Tell the story in chronological order",
-          "Explain why this activity recharges your batteries",
-          "Compare a quiet weekend at home with a busy weekend out",
-          "Describe the places you go and the atmosphere there",
-          "Talk about the people who make it enjoyable",
-          "Explain what you look forward to most all week",
-          "Describe a spontaneous plan that turned out great",
-          "Mention how you plan ahead or keep things flexible",
-          "Share what makes a weekend feel truly memorable",
-          "Explain how your free-time interests have changed",
-          "Describe the best weekend you had recently",
-          "Give ideas for an affordable and fun weekend"
-        ],
-        topicTerms: ["weekend", "saturday", "sunday", "friday", "free", "time", "hobby", "hobbies", "friend", "friends", "family", "go", "went", "play", "played", "watch", "watched", "movie", "movies", "music", "game", "games", "relax", "rest", "park", "outing", "fun", "enjoy"],
-        referenceWords: ["weekend", "saturday", "sunday", "friends", "relax", "hobby", "enjoy"]
-      },
-      {
-        category: "TRAVEL & PLACES",
-        subjects: [
-          "a memorable trip you took with family or friends",
-          "a beach or coastal town you enjoyed visiting",
-          "a city you would love to explore in the future",
-          "your favorite place in your own city or neighborhood",
-          "a road trip or long journey by bus, car, or plane",
-          "what you always pack when going on vacation",
-          "visiting historical landmarks, museums, or ruins",
-          "a mountain, forest, or nature destination you like",
-          "the best hotel, cabin, or place you have stayed at",
-          "traveling with a strict itinerary versus exploring freely"
-        ],
-        angles: [
-          "Describe what you saw, heard, and experienced there",
-          "Explain what surprised you most about the place",
-          "Talk about the local food, weather, and people",
-          "Share a funny or unexpected moment from the journey",
-          "Explain why you would recommend this destination",
-          "Compare visiting during high season versus quiet months",
-          "Describe how you got there and how long you stayed",
-          "Talk about the photos or souvenirs you kept",
-          "Explain what you learned from visiting that place",
-          "Describe what you would do differently next time",
-          "Explain how this trip changed your perspective",
-          "Share your dream plan if you had two free weeks"
-        ],
-        topicTerms: ["trip", "travel", "traveling", "travelling", "visit", "visited", "visiting", "place", "places", "city", "cities", "town", "country", "beach", "mountain", "mountains", "hotel", "vacation", "holiday", "flight", "fly", "flew", "bus", "car", "drive", "drove", "tour", "explore", "experience", "weather"],
-        referenceWords: ["trip", "travel", "visit", "destination", "beach", "city", "vacation", "explore"]
-      },
-      {
-        category: "GOALS & FUTURE",
-        subjects: [
-          "why you are learning English right now",
-          "your main personal or professional goals for this year",
-          "where you see yourself five years from today",
-          "a skill you are currently working hard to improve",
-          "a dream project or business idea you would like to build",
-          "how speaking English opens new opportunities for you",
-          "a challenge you want to conquer before the year ends",
-          "how you stay motivated when progress feels slow",
-          "the kind of lifestyle you want to create in the future",
-          "a milestone you recently achieved and felt proud of"
-        ],
-        angles: [
-          "Explain the steps you are taking every week",
-          "Describe how your life will look once you achieve it",
-          "Talk about who inspires or supports you along the way",
-          "Explain the biggest obstacle and how you plan to solve it",
-          "Compare your current mindset with how you thought last year",
-          "Describe the daily habits that support this goal",
-          "Explain why this goal is personally meaningful to you",
-          "Share how you celebrate small wins on the journey",
-          "Talk about what motivated you to begin in the first place",
-          "Explain what advice you would give to someone with the same goal",
-          "Describe what success means to you in practical terms",
-          "Outline your plan for the next three months"
-        ],
-        topicTerms: ["english", "language", "learn", "learning", "learned", "practice", "practicing", "goal", "goals", "plan", "plans", "future", "year", "career", "job", "work", "improve", "better", "speak", "speaking", "understand", "dream", "dreams", "succeed", "success", "study"],
-        referenceWords: ["english", "practice", "goal", "future", "improve", "career", "success"]
-      },
-      {
-        category: "WORK & STUDY",
-        subjects: [
-          "what you do at work or in your classes",
-          "a project or assignment you really enjoyed completing",
-          "working in a team versus working independently",
-          "how you stay organized when you have many deadlines",
-          "a teacher, mentor, or colleague who helped you grow",
-          "the best environment for you to concentrate and study",
-          "learning online versus learning in a classroom",
-          "a difficult problem you solved at work or school",
-          "tools or apps that help you stay productive",
-          "your dream job or ideal workplace culture"
-        ],
-        angles: [
-          "Describe your typical tasks and responsibilities",
-          "Explain what makes a project successful",
-          "Compare working in the morning versus late at night",
-          "Give examples of strategies that keep you focused",
-          "Talk about what you enjoy most about what you do",
-          "Explain how you handle stress during busy periods",
-          "Describe what skills are most important in your field",
-          "Share a lesson you learned from a mistake",
-          "Explain how communication improves teamwork",
-          "Describe what motivates you to do high-quality work",
-          "Talk about how technology changed the way you work or study",
-          "Explain what you want to learn next in your field"
-        ],
-        topicTerms: ["work", "working", "job", "office", "study", "studying", "class", "classes", "teacher", "student", "team", "project", "task", "tasks", "meeting", "deadline", "computer", "learn", "skill", "skills", "focus", "productive", "career", "business"],
-        referenceWords: ["work", "study", "team", "project", "focus", "skills", "deadline"]
-      },
-      {
-        category: "TECHNOLOGY & APPS",
-        subjects: [
-          "the apps you use most on your phone every day",
-          "how smartphones have changed daily communication",
-          "your opinion on social media and screen time",
-          "using technology to learn languages and new skills",
-          "a gadget or device you could not live without",
-          "online shopping versus visiting physical stores",
-          "how artificial intelligence is changing work and study",
-          "taking a digital detox away from phones and computers",
-          "watching videos and podcasts to learn English",
-          "how people stayed in touch before smartphones existed"
-        ],
-        angles: [
-          "Explain the main advantages and disadvantages",
-          "Describe how you use it in your daily life",
-          "Compare how things worked ten years ago with today",
-          "Give examples of good habits for healthy tech use",
-          "Explain how it saves you time or helps you organize",
-          "Talk about a feature you find super useful",
-          "Describe when technology can become a distraction",
-          "Share your rules for balancing online and offline life",
-          "Explain why certain apps become so popular",
-          "Describe what future technology you would love to see",
-          "Talk about how it helps you stay connected with others",
-          "Explain whether you prefer mobile phones or computers"
-        ],
-        topicTerms: ["phone", "smartphone", "app", "apps", "technology", "internet", "online", "computer", "laptop", "screen", "social", "media", "video", "videos", "message", "messages", "digital", "device", "website", "ai", "tool", "tools", "download", "music"],
-        referenceWords: ["smartphone", "apps", "internet", "online", "screen time", "digital", "device"]
-      },
-      {
-        category: "MOVIES, MUSIC & BOOKS",
-        subjects: [
-          "your favorite movie or TV series of all time",
-          "the type of music you listen to while working or relaxing",
-          "a book, story, or podcast that left a strong impression",
-          "watching movies in English with subtitles",
-          "going to the cinema versus watching at home",
-          "a concert, live show, or festival you enjoyed",
-          "a fictional character you find inspiring or funny",
-          "how music changes your mood during the day",
-          "recommending a great series to a friend",
-          "stories based on true events versus pure fiction"
-        ],
-        angles: [
-          "Summarize the plot or style without spoiling the ending",
-          "Explain why it connects with you emotionally",
-          "Describe the atmosphere, soundtrack, or main characters",
-          "Compare watching alone versus watching with friends",
-          "Talk about when you first discovered it",
-          "Explain how it helps you practice English vocabulary",
-          "Describe the best scene or moment you remember",
-          "Share what genres you usually avoid and why",
-          "Explain what makes a story unforgettable",
-          "Describe your ideal movie night setup at home",
-          "Talk about an artist or author you admire",
-          "Explain why other people should check it out"
-        ],
-        topicTerms: ["movie", "movies", "film", "series", "show", "watch", "watching", "music", "song", "songs", "listen", "listening", "book", "books", "read", "reading", "story", "stories", "character", "actor", "cinema", "concert", "artist", "episode", "favorite"],
-        referenceWords: ["movie", "series", "music", "book", "story", "character", "soundtrack"]
-      },
-      {
-        category: "CHILDHOOD & MEMORIES",
-        subjects: [
-          "your favorite game or toy when you were a child",
-          "a happy memory from your elementary school years",
-          "a family tradition you remember from growing up",
-          "your best childhood friend and what you did together",
-          "a birthday or holiday celebration you will never forget",
-          "what you wanted to be when you grew up",
-          "visiting your grandparents or relatives as a kid",
-          "a funny mistake or adventure from your childhood",
-          "how neighborhoods and kids' games have changed",
-          "a teacher from your childhood who inspired you"
-        ],
-        angles: [
-          "Describe the place, people, and details you remember",
-          "Explain why that memory still makes you smile",
-          "Compare childhood then with how kids grow up today",
-          "Tell the story from beginning to end",
-          "Talk about the lessons you learned from that experience",
-          "Describe the sights, sounds, or foods from that time",
-          "Explain how it shaped who you are today",
-          "Mention who was with you and what you talked about",
-          "Describe what made that day feel magical",
-          "Share whether you still keep any photos or objects from then",
-          "Explain how your perspective changed as you grew older",
-          "Describe what you miss most about those years"
-        ],
-        topicTerms: ["childhood", "kid", "kids", "child", "young", "memory", "memories", "remember", "school", "family", "grandparents", "parents", "friend", "friends", "game", "games", "play", "played", "toy", "birthday", "tradition", "grew", "past", "years"],
-        referenceWords: ["childhood", "remember", "school", "family", "tradition", "games", "growing up"]
-      },
-      {
-        category: "SHOPPING & MONEY",
-        subjects: [
-          "smart habits for saving money every month",
-          "the best purchase you made recently",
-          "shopping at local markets versus big malls",
-          "how you decide if something is worth buying",
-          "buying experiences like travel versus buying material things",
-          "a gift you loved giving or receiving",
-          "how you budget for food, fun, and bills",
-          "impulse buying and how to avoid it",
-          "supporting small local businesses in your community",
-          "what you would do if you won a free shopping spree"
-        ],
-        angles: [
-          "Explain your thought process before spending money",
-          "Describe the item or experience and why you value it",
-          "Compare prices, quality, and convenience",
-          "Give practical tips for managing a monthly budget",
-          "Talk about a time you found a great deal or discount",
-          "Explain why quality often beats buying cheap things",
-          "Describe the atmosphere of your favorite place to shop",
-          "Share how your spending habits matured over time",
-          "Explain what makes a gift truly thoughtful",
-          "Describe how you prioritize needs over wants",
-          "Talk about whether you prefer cash or digital payments",
-          "Explain how saving gives you peace of mind"
-        ],
-        topicTerms: ["money", "save", "saving", "buy", "buying", "bought", "shop", "shopping", "store", "market", "mall", "price", "prices", "cheap", "expensive", "budget", "pay", "gift", "quality", "spend", "spending", "deal", "discount", "local"],
-        referenceWords: ["money", "save", "shopping", "budget", "quality", "market", "purchase"]
-      },
-      {
-        category: "CITY LIFE & NATURE",
-        subjects: [
-          "living in a big busy city versus a quiet small town",
-          "your favorite season of the year and its weather",
-          "ways people can take better care of the environment",
-          "traffic, public transportation, and getting around your city",
-          "a park, forest, or green area where you enjoy walking",
-          "animals and pets and why people love having them",
-          "how weather affects your daily plans and mood",
-          "what makes a neighborhood friendly and safe",
-          "recycling, saving water, and reducing plastic at home",
-          "watching a sunrise, sunset, or starry night outdoors"
-        ],
-        angles: [
-          "Compare the pros and cons of both options",
-          "Describe the sounds, colors, and atmosphere in detail",
-          "Explain small actions anyone can do every day",
-          "Talk about your personal experience in your own area",
-          "Describe how things change throughout the year",
-          "Explain why spending time in nature is important",
-          "Share a memorable outdoor moment",
-          "Describe what you would improve in your community",
-          "Talk about the clothes and activities fit for that weather",
-          "Explain how city life and nature can complement each other",
-          "Describe your favorite place to walk and think",
-          "Give examples of positive changes you have noticed"
-        ],
-        topicTerms: ["city", "town", "nature", "park", "trees", "weather", "rain", "sun", "sunny", "cold", "hot", "season", "summer", "winter", "spring", "environment", "clean", "water", "traffic", "bus", "walk", "walking", "street", "neighborhood", "pet", "dog", "cat", "outdoor"],
-        referenceWords: ["city", "nature", "weather", "neighborhood", "environment", "season", "outdoor"]
-      }
-    ];
+  // ================= KID-FRIENDLY SPEAKING TOPICS (A1–A2, SHORT 1-SENTENCE PROMPTS + 24H NO-REPEAT LOCK) =================
+  const SPEAKING_PROMPTS = [
+    // DAILY ROUTINE
+    { id: "sp_01", category: "DAILY ROUTINE", question: "Talk about your morning.", topicTerms: ["morning", "wake", "breakfast", "school", "brush", "eat", "time"], referenceWords: ["wake up", "breakfast", "school", "morning"] },
+    { id: "sp_02", category: "DAILY ROUTINE", question: "Talk about your favorite breakfast.", topicTerms: ["breakfast", "eat", "drink", "milk", "eggs", "bread", "fruit", "morning"], referenceWords: ["eggs", "milk", "bread", "fruit"] },
+    { id: "sp_03", category: "DAILY ROUTINE", question: "Talk about what you do after school.", topicTerms: ["school", "afternoon", "homework", "play", "eat", "home", "watch"], referenceWords: ["homework", "play", "home", "afternoon"] },
+    { id: "sp_04", category: "DAILY ROUTINE", question: "Talk about what you do at night before bed.", topicTerms: ["night", "bed", "sleep", "dinner", "brush", "read", "pajamas"], referenceWords: ["dinner", "brush", "sleep", "night"] },
+    { id: "sp_05", category: "DAILY ROUTINE", question: "Talk about your favorite day of the week.", topicTerms: ["day", "monday", "friday", "saturday", "sunday", "week", "fun", "like"], referenceWords: ["Friday", "Saturday", "Sunday", "fun"] },
+    { id: "sp_06", category: "DAILY ROUTINE", question: "Talk about how you get to school or work.", topicTerms: ["bus", "car", "walk", "bike", "school", "work", "morning", "go"], referenceWords: ["bus", "car", "walk", "morning"] },
+    { id: "sp_07", category: "DAILY ROUTINE", question: "Talk about your lunchtime.", topicTerms: ["lunch", "eat", "food", "water", "juice", "afternoon", "hungry"], referenceWords: ["lunch", "food", "water", "hungry"] },
+    { id: "sp_08", category: "DAILY ROUTINE", question: "Talk about helping at home.", topicTerms: ["help", "home", "clean", "room", "mom", "dad", "bed", "dishes"], referenceWords: ["clean", "room", "help", "family"] },
+    { id: "sp_09", category: "DAILY ROUTINE", question: "Talk about your bedroom.", topicTerms: ["room", "bedroom", "bed", "desk", "toys", "books", "blue", "clean"], referenceWords: ["bed", "books", "toys", "desk"] },
+    { id: "sp_10", category: "DAILY ROUTINE", question: "Talk about what you are wearing today.", topicTerms: ["wear", "wearing", "shirt", "shoes", "pants", "jeans", "color", "blue", "black"], referenceWords: ["shirt", "shoes", "pants", "color"] },
 
-    const bank = [];
-    categories.forEach(cat => {
-      cat.subjects.forEach(subj => {
-        cat.angles.forEach(angle => {
-          bank.push({
-            category: cat.category,
-            question: `Talk about ${subj}. ${angle}.`,
-            topicTerms: cat.topicTerms,
-            referenceWords: cat.referenceWords
-          });
-        });
-      });
+    // ANIMALS & PETS
+    { id: "sp_11", category: "ANIMALS & PETS", question: "Talk about your favorite animal.", topicTerms: ["animal", "dog", "cat", "lion", "tiger", "bird", "big", "cute", "fast"], referenceWords: ["dog", "cat", "cute", "fast"] },
+    { id: "sp_12", category: "ANIMALS & PETS", question: "Talk about a pet you have or want.", topicTerms: ["pet", "dog", "cat", "fish", "play", "feed", "cute", "name", "home"], referenceWords: ["pet", "play", "cute", "name"] },
+    { id: "sp_13", category: "ANIMALS & PETS", question: "Talk about dogs and cats.", topicTerms: ["dog", "dogs", "cat", "cats", "play", "sleep", "run", "cute", "funny"], referenceWords: ["dogs", "cats", "play", "funny"] },
+    { id: "sp_14", category: "ANIMALS & PETS", question: "Talk about animals at the zoo.", topicTerms: ["zoo", "monkey", "elephant", "giraffe", "lion", "tiger", "big", "tall"], referenceWords: ["zoo", "elephant", "lion", "monkey"] },
+    { id: "sp_15", category: "ANIMALS & PETS", question: "Talk about sea animals.", topicTerms: ["sea", "ocean", "fish", "shark", "dolphin", "whale", "swim", "water", "blue"], referenceWords: ["dolphin", "shark", "fish", "swim"] },
+    { id: "sp_16", category: "ANIMALS & PETS", question: "Talk about farm animals.", topicTerms: ["farm", "cow", "horse", "pig", "chicken", "sheep", "milk", "big"], referenceWords: ["cow", "horse", "pig", "chicken"] },
+    { id: "sp_17", category: "ANIMALS & PETS", question: "Talk about birds.", topicTerms: ["bird", "birds", "fly", "sky", "tree", "sing", "wings", "small"], referenceWords: ["fly", "sky", "trees", "sing"] },
+    { id: "sp_18", category: "ANIMALS & PETS", question: "Talk about dinosaurs.", topicTerms: ["dinosaur", "dinosaurs", "big", "old", "teeth", "tail", "strong", "scary"], referenceWords: ["big", "strong", "teeth", "tail"] },
+
+    // FOOD & DRINKS
+    { id: "sp_19", category: "FOOD & DRINKS", question: "Talk about your favorite food.", topicTerms: ["food", "eat", "pizza", "tacos", "chicken", "pasta", "delicious", "yummy"], referenceWords: ["pizza", "tacos", "chicken", "yummy"] },
+    { id: "sp_20", category: "FOOD & DRINKS", question: "Talk about your favorite fruit.", topicTerms: ["fruit", "apple", "banana", "orange", "strawberry", "sweet", "red", "yellow"], referenceWords: ["apple", "banana", "strawberry", "sweet"] },
+    { id: "sp_21", category: "FOOD & DRINKS", question: "Talk about your favorite ice cream.", topicTerms: ["ice", "cream", "chocolate", "vanilla", "strawberry", "cold", "sweet", "cone"], referenceWords: ["chocolate", "vanilla", "cold", "sweet"] },
+    { id: "sp_22", category: "FOOD & DRINKS", question: "Talk about your favorite drink.", topicTerms: ["drink", "water", "juice", "milk", "soda", "chocolate", "cold", "hot"], referenceWords: ["water", "juice", "milk", "cold"] },
+    { id: "sp_23", category: "FOOD & DRINKS", question: "Talk about pizza.", topicTerms: ["pizza", "cheese", "pepperoni", "eat", "hot", "slice", "delicious"], referenceWords: ["cheese", "pepperoni", "hot", "delicious"] },
+    { id: "sp_24", category: "FOOD & DRINKS", question: "Talk about snacks you like.", topicTerms: ["snack", "snacks", "cookies", "chips", "fruit", "popcorn", "eat", "yummy"], referenceWords: ["cookies", "popcorn", "fruit", "yummy"] },
+    { id: "sp_25", category: "FOOD & DRINKS", question: "Talk about food you do not like.", topicTerms: ["food", "eat", "like", "vegetables", "onion", "fish", "spicy", "taste"], referenceWords: ["taste", "spicy", "vegetables", "eat"] },
+    { id: "sp_26", category: "FOOD & DRINKS", question: "Talk about dinner with your family.", topicTerms: ["dinner", "family", "eat", "night", "table", "talk", "food", "mom", "dad"], referenceWords: ["family", "table", "dinner", "talk"] },
+
+    // FAMILY & FRIENDS
+    { id: "sp_27", category: "FAMILY & FRIENDS", question: "Talk about your family.", topicTerms: ["family", "mom", "dad", "brother", "sister", "love", "home", "happy"], referenceWords: ["mom", "dad", "brother", "sister"] },
+    { id: "sp_28", category: "FAMILY & FRIENDS", question: "Talk about your best friend.", topicTerms: ["friend", "best", "play", "school", "funny", "nice", "talk", "games"], referenceWords: ["best friend", "play", "funny", "school"] },
+    { id: "sp_29", category: "FAMILY & FRIENDS", question: "Talk about your mom or dad.", topicTerms: ["mom", "dad", "mother", "father", "nice", "help", "cook", "work", "love"], referenceWords: ["nice", "help", "cook", "love"] },
+    { id: "sp_30", category: "FAMILY & FRIENDS", question: "Talk about your grandparents.", topicTerms: ["grandma", "grandpa", "grandparents", "visit", "nice", "stories", "food", "love"], referenceWords: ["grandma", "grandpa", "visit", "nice"] },
+    { id: "sp_31", category: "FAMILY & FRIENDS", question: "Talk about what you do with your friends.", topicTerms: ["friends", "play", "soccer", "games", "talk", "laugh", "park", "school"], referenceWords: ["play", "games", "laugh", "park"] },
+    { id: "sp_32", category: "FAMILY & FRIENDS", question: "Talk about a fun birthday party.", topicTerms: ["birthday", "party", "cake", "friends", "gifts", "balloons", "happy", "sing"], referenceWords: ["cake", "gifts", "friends", "happy"] },
+
+    // SPORTS & GAMES
+    { id: "sp_33", category: "SPORTS & GAMES", question: "Talk about your favorite sport.", topicTerms: ["sport", "soccer", "basketball", "swim", "run", "play", "ball", "team", "fun"], referenceWords: ["soccer", "ball", "team", "fun"] },
+    { id: "sp_34", category: "SPORTS & GAMES", question: "Talk about soccer.", topicTerms: ["soccer", "ball", "goal", "kick", "run", "team", "field", "play"], referenceWords: ["ball", "goal", "run", "team"] },
+    { id: "sp_35", category: "SPORTS & GAMES", question: "Talk about your favorite video game.", topicTerms: ["game", "video", "play", "fun", "levels", "friends", "screen", "win"], referenceWords: ["play", "fun", "levels", "friends"] },
+    { id: "sp_36", category: "SPORTS & GAMES", question: "Talk about games you play at the park.", topicTerms: ["park", "play", "run", "jump", "swing", "slide", "tag", "friends"], referenceWords: ["run", "jump", "friends", "park"] },
+    { id: "sp_37", category: "SPORTS & GAMES", question: "Talk about riding a bicycle.", topicTerms: ["bike", "bicycle", "ride", "fast", "park", "street", "helmet", "wheels"], referenceWords: ["ride", "fast", "park", "helmet"] },
+    { id: "sp_38", category: "SPORTS & GAMES", question: "Talk about swimming.", topicTerms: ["swim", "swimming", "pool", "beach", "water", "summer", "hot", "fun"], referenceWords: ["pool", "water", "summer", "fun"] },
+    { id: "sp_39", category: "SPORTS & GAMES", question: "Talk about your favorite toy.", topicTerms: ["toy", "toys", "play", "car", "doll", "blocks", "ball", "fun"], referenceWords: ["play", "blocks", "car", "fun"] },
+    { id: "sp_40", category: "SPORTS & GAMES", question: "Talk about board games.", topicTerms: ["game", "games", "play", "family", "dice", "cards", "win", "fun"], referenceWords: ["family", "cards", "win", "fun"] },
+
+    // SCHOOL & LEARNING
+    { id: "sp_41", category: "SCHOOL", question: "Talk about your favorite school subject.", topicTerms: ["school", "class", "english", "math", "art", "music", "science", "like"], referenceWords: ["English", "math", "art", "science"] },
+    { id: "sp_42", category: "SCHOOL", question: "Talk about your English class.", topicTerms: ["english", "class", "teacher", "words", "speak", "read", "learn", "fun"], referenceWords: ["teacher", "words", "speak", "learn"] },
+    { id: "sp_43", category: "SCHOOL", question: "Talk about your backpack and school things.", topicTerms: ["backpack", "bag", "book", "books", "pencil", "pen", "notebook", "eraser"], referenceWords: ["books", "pencil", "notebook", "bag"] },
+    { id: "sp_44", category: "SCHOOL", question: "Talk about recess at school.", topicTerms: ["recess", "break", "play", "eat", "friends", "run", "talk", "school"], referenceWords: ["play", "eat", "friends", "run"] },
+    { id: "sp_45", category: "SCHOOL", question: "Talk about drawing and painting.", topicTerms: ["draw", "drawing", "paint", "colors", "paper", "picture", "art", "blue", "red"], referenceWords: ["colors", "paper", "art", "picture"] },
+    { id: "sp_46", category: "SCHOOL", question: "Talk about a good teacher.", topicTerms: ["teacher", "nice", "kind", "help", "class", "learn", "funny", "school"], referenceWords: ["nice", "help", "class", "funny"] },
+
+    // MOVIES, MUSIC & SUPERHEROES
+    { id: "sp_47", category: "MOVIES & MUSIC", question: "Talk about your favorite movie.", topicTerms: ["movie", "watch", "funny", "cool", "character", "hero", "cinema", "like"], referenceWords: ["watch", "funny", "cool", "hero"] },
+    { id: "sp_48", category: "MOVIES & MUSIC", question: "Talk about your favorite cartoon.", topicTerms: ["cartoon", "watch", "tv", "funny", "character", "animals", "like"], referenceWords: ["watch", "funny", "TV", "character"] },
+    { id: "sp_49", category: "MOVIES & MUSIC", question: "Talk about your favorite superhero.", topicTerms: ["superhero", "hero", "strong", "fly", "fast", "power", "save", "cool"], referenceWords: ["strong", "fly", "fast", "power"] },
+    { id: "sp_50", category: "MOVIES & MUSIC", question: "Talk about music you like.", topicTerms: ["music", "song", "songs", "listen", "dance", "sing", "happy", "loud"], referenceWords: ["songs", "listen", "dance", "happy"] },
+    { id: "sp_51", category: "MOVIES & MUSIC", question: "Talk about your favorite book or story.", topicTerms: ["book", "story", "read", "pages", "pictures", "funny", "adventure"], referenceWords: ["read", "story", "pictures", "adventure"] },
+    { id: "sp_52", category: "MOVIES & MUSIC", question: "Talk about dancing and singing.", topicTerms: ["dance", "sing", "music", "song", "party", "happy", "fun"], referenceWords: ["music", "song", "party", "fun"] },
+
+    // PLACES & TRAVEL
+    { id: "sp_53", category: "PLACES & TRAVEL", question: "Talk about the beach.", topicTerms: ["beach", "sand", "sea", "water", "sun", "hot", "swim", "waves"], referenceWords: ["sand", "water", "sun", "swim"] },
+    { id: "sp_54", category: "PLACES & TRAVEL", question: "Talk about the park.", topicTerms: ["park", "trees", "grass", "dogs", "walk", "play", "green", "sunny"], referenceWords: ["trees", "grass", "walk", "play"] },
+    { id: "sp_55", category: "PLACES & TRAVEL", question: "Talk about your city or town.", topicTerms: ["city", "town", "streets", "houses", "parks", "cars", "stores", "live"], referenceWords: ["streets", "parks", "stores", "live"] },
+    { id: "sp_56", category: "PLACES & TRAVEL", question: "Talk about a fun trip you took.", topicTerms: ["trip", "travel", "car", "bus", "plane", "family", "hotel", "fun"], referenceWords: ["car", "family", "hotel", "fun"] },
+    { id: "sp_57", category: "PLACES & TRAVEL", question: "Talk about camping in the forest.", topicTerms: ["camp", "camping", "forest", "tent", "trees", "fire", "stars", "night"], referenceWords: ["tent", "trees", "fire", "stars"] },
+    { id: "sp_58", category: "PLACES & TRAVEL", question: "Talk about going to the supermarket.", topicTerms: ["store", "supermarket", "buy", "food", "fruit", "milk", "cart", "mom", "dad"], referenceWords: ["buy", "food", "fruit", "cart"] },
+
+    // WEATHER & SEASONS
+    { id: "sp_59", category: "WEATHER & SEASONS", question: "Talk about the weather today.", topicTerms: ["weather", "sunny", "cloudy", "rainy", "windy", "hot", "cold", "sky"], referenceWords: ["sunny", "cloudy", "hot", "cold"] },
+    { id: "sp_60", category: "WEATHER & SEASONS", question: "Talk about rainy days.", topicTerms: ["rain", "rainy", "water", "umbrella", "wet", "home", "clouds", "cold"], referenceWords: ["umbrella", "wet", "home", "clouds"] },
+    { id: "sp_61", category: "WEATHER & SEASONS", question: "Talk about sunny days.", topicTerms: ["sun", "sunny", "hot", "sky", "blue", "play", "outside", "park"], referenceWords: ["hot", "blue sky", "play", "outside"] },
+    { id: "sp_62", category: "WEATHER & SEASONS", question: "Talk about summer.", topicTerms: ["summer", "hot", "sun", "vacation", "beach", "pool", "ice", "cream"], referenceWords: ["hot", "vacation", "beach", "pool"] },
+    { id: "sp_63", category: "WEATHER & SEASONS", question: "Talk about winter.", topicTerms: ["winter", "cold", "jacket", "sweater", "snow", "hot", "chocolate"], referenceWords: ["cold", "jacket", "sweater", "snow"] },
+
+    // FUN & IMAGINATION
+    { id: "sp_64", category: "FUN & IMAGINATION", question: "Talk about your favorite color.", topicTerms: ["color", "blue", "red", "green", "yellow", "black", "purple", "like"], referenceWords: ["blue", "red", "green", "yellow"] },
+    { id: "sp_65", category: "FUN & IMAGINATION", question: "Talk about what makes you happy.", topicTerms: ["happy", "smile", "laugh", "family", "friends", "play", "food", "music"], referenceWords: ["smile", "family", "friends", "play"] },
+    { id: "sp_66", category: "FUN & IMAGINATION", question: "Talk about a robot helper.", topicTerms: ["robot", "help", "clean", "room", "smart", "buttons", "cool", "machine"], referenceWords: ["clean", "room", "smart", "cool"] },
+    { id: "sp_67", category: "FUN & IMAGINATION", question: "Talk about going to space.", topicTerms: ["space", "moon", "stars", "rocket", "planet", "astronaut", "fly"], referenceWords: ["moon", "stars", "rocket", "astronaut"] },
+    { id: "sp_68", category: "FUN & IMAGINATION", question: "Talk about your weekend.", topicTerms: ["weekend", "saturday", "sunday", "play", "rest", "family", "home", "fun"], referenceWords: ["Saturday", "Sunday", "play", "family"] },
+    { id: "sp_69", category: "FUN & IMAGINATION", question: "Talk about what you want to be when you grow up.", topicTerms: ["grow", "job", "doctor", "teacher", "soccer", "player", "pilot", "artist", "help"], referenceWords: ["doctor", "teacher", "pilot", "artist"] },
+    { id: "sp_70", category: "FUN & IMAGINATION", question: "Talk about yourself.", topicTerms: ["name", "years", "old", "live", "like", "school", "favorite", "happy"], referenceWords: ["name", "years old", "live", "like"] }
+  ];
+
+  // 24-hour anti-repeat lock for Speaking topics
+  const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+
+  function getActive24HourUsedTopicMap() {
+    const raw = loadJSON(SPEAKING_USED_KEY, {});
+    const now = Date.now();
+    const cleaned = {};
+    Object.keys(raw).forEach(topicId => {
+      if (now - Number(raw[topicId]) < TWENTY_FOUR_HOURS_MS) {
+        cleaned[topicId] = Number(raw[topicId]);
+      }
     });
-    return bank;
+    saveJSON(SPEAKING_USED_KEY, cleaned);
+    return cleaned;
   }
 
-  const SPEAKING_PROMPTS = buildThousandPlusSpeakingBank();
-  const usedTopicIndices = new Set();
+  function markSpeakingTopicUsedFor24Hours(topicId) {
+    const map = getActive24HourUsedTopicMap();
+    map[topicId] = Date.now();
+    saveJSON(SPEAKING_USED_KEY, map);
+  }
 
   // ================= 12,000+ FUN READING STORIES GENERATOR (2,400 PER LEVEL A1–C1) =================
   function shuffleWithCorrect(correctStr, distractors) {
@@ -2539,18 +2475,30 @@
     document.getElementById("readingResultsSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  // ================= 12,000+ WRITING VERB TENSE EXERCISES GENERATOR =================
+  // ================= 13,000+ WRITING VERB TENSE EXERCISES GENERATOR (VERB BE PRESENT & PAST SEPARATED) =================
   const WRITING_TENSES_CONFIG = [
     {
-      id: "VERB_BE",
-      label: "Verb Be",
-      instruction: "Complete using the correct form of verb be (am, is, are, was, were).",
+      id: "VERB_BE_PRESENT",
+      label: "Verb Be (Present)",
+      instruction: "Complete using the correct present form of verb be (am, is, are).",
       examples: [
-        { sub: "I", time: "now", place: "at home", adj: "happy", ansNow: ["am"], ansPast: ["was"] },
-        { sub: "She", time: "today", place: "at the park", adj: "excited", ansNow: ["is"], ansPast: ["was"] },
-        { sub: "They", time: "this morning", place: "in class", adj: "ready", ansNow: ["are"], ansPast: ["were"] },
-        { sub: "We", time: "right now", place: "in the kitchen", adj: "hungry", ansNow: ["are"], ansPast: ["were"] },
-        { sub: "He", time: "today", place: "at the gym", adj: "tired", ansNow: ["is"], ansPast: ["was"] }
+        { sub: "I", place: "at home", ans: "am" },
+        { sub: "She", place: "at the park", ans: "is" },
+        { sub: "They", place: "in class", ans: "are" },
+        { sub: "We", place: "in the kitchen", ans: "are" },
+        { sub: "He", place: "at the gym", ans: "is" }
+      ]
+    },
+    {
+      id: "VERB_BE_PAST",
+      label: "Verb Be (Past)",
+      instruction: "Complete using the correct past form of verb be (was, were).",
+      examples: [
+        { sub: "I", place: "at home", ans: "was" },
+        { sub: "She", place: "at the park", ans: "was" },
+        { sub: "They", place: "in class", ans: "were" },
+        { sub: "We", place: "in the kitchen", ans: "were" },
+        { sub: "He", place: "at the gym", ans: "was" }
       ]
     },
     {
@@ -2700,26 +2648,21 @@
           const altPerson = names[(setNum + qIdx) % names.length];
           const altPlace = places[(setNum * 3 + qIdx) % places.length];
 
-          if (tCfg.id === "VERB_BE") {
-            const isPast = (setNum + qIdx) % 2 === 1;
-            const subj = qIdx === 0 ? "I" : (qIdx === 3 || qIdx === 4 ? "We" : altPerson);
-            let accepted = [];
-            let hintVerb = "be";
-            if (subj === "I") {
-              accepted = isPast ? ["was"] : ["am"];
-              hintVerb = isPast ? "be — past" : "be — present";
-            } else if (subj === "We") {
-              accepted = isPast ? ["were"] : ["are"];
-              hintVerb = isPast ? "be — past" : "be — present";
-            } else {
-              accepted = isPast ? ["was"] : ["is"];
-              hintVerb = isPast ? "be — past" : "be — present";
-            }
-            const timeLabel = isPast ? "yesterday" : "right now";
+          if (tCfg.id === "VERB_BE_PRESENT") {
+            const subj = qIdx === 0 ? "I" : (qIdx === 3 ? "We" : (qIdx === 4 ? "They" : altPerson));
+            const ans = subj === "I" ? "am" : (subj === "We" || subj === "They" ? "are" : "is");
             qs.push({
-              prompt: `${qIdx + 1}. ${subj} ____ ${altPlace} ${timeLabel}. (${hintVerb})`,
-              accepted,
-              displayAnswer: accepted[0]
+              prompt: `${qIdx + 1}. ${subj} ____ ${altPlace} right now. (be)`,
+              accepted: [ans],
+              displayAnswer: ans
+            });
+          } else if (tCfg.id === "VERB_BE_PAST") {
+            const subj = qIdx === 0 ? "I" : (qIdx === 3 ? "We" : (qIdx === 4 ? "They" : altPerson));
+            const ans = subj === "We" || subj === "They" ? "were" : "was";
+            qs.push({
+              prompt: `${qIdx + 1}. ${subj} ____ ${altPlace} yesterday. (be)`,
+              accepted: [ans],
+              displayAnswer: ans
             });
           } else if (tCfg.id === "PRESENT_SIMPLE") {
             const useSingular3rd = qIdx === 0 || qIdx === 1 || qIdx === 2;
@@ -2866,8 +2809,8 @@
   }
 
   function loadNewWritingExercise() {
-    const tenseId = document.getElementById("writingTenseSelect").value || "VERB_BE";
-    const pool = WRITING_BANK[tenseId] || WRITING_BANK["VERB_BE"];
+    const tenseId = document.getElementById("writingTenseSelect").value || "VERB_BE_PRESENT";
+    const pool = WRITING_BANK[tenseId] || WRITING_BANK["VERB_BE_PRESENT"];
     const usedSet = usedWritingIndices[tenseId];
     if (usedSet.size >= pool.length) usedSet.clear();
 
@@ -2980,6 +2923,7 @@
   const views = {
     login: document.getElementById("login-view"),
     home: document.getElementById("home-view"),
+    games: document.getElementById("games-view"),
     module: document.getElementById("module-view"),
     autoReading: document.getElementById("auto-reading-view"),
     autoWriting: document.getElementById("auto-writing-view"),
@@ -3091,6 +3035,7 @@
   document.getElementById("logoutBtn").addEventListener("click", () => {
     pauseTimer();
     stopListeningAudio();
+    stopColorAudio();
     stopAutoSpeaking(true);
     currentUser = null;
     usernameInput.value = "";
@@ -3102,12 +3047,13 @@
   function goHome() {
     pauseTimer();
     stopListeningAudio();
+    stopColorAudio();
     stopAutoSpeaking(true);
     if (currentUser) applyRoleUI();
     showView("home");
   }
 
-  // ================= AUTO-GRADED SPEAKING ENGINE =================
+  // ================= AUTO-GRADED SPEAKING ENGINE (24H NO-REPEAT + SIMPLE A1–A2 INSTRUCTIONS) =================
   let currentSpeakingPrompt = SPEAKING_PROMPTS[0];
   let isRecordingAuto = false;
   let recognition = null;
@@ -3166,25 +3112,30 @@
   autoSecSelect.addEventListener("change", syncAutoDurationDisplay);
 
   function pickRandomSpeakingPrompt() {
-    if (usedTopicIndices.size >= SPEAKING_PROMPTS.length) {
-      usedTopicIndices.clear();
+    const usedMap = getActive24HourUsedTopicMap();
+    let availableIndices = [];
+    for (let i = 0; i < SPEAKING_PROMPTS.length; i++) {
+      if (!usedMap[SPEAKING_PROMPTS[i].id]) {
+        availableIndices.push(i);
+      }
     }
-    let idx = Math.floor(Math.random() * SPEAKING_PROMPTS.length);
-    let attempts = 0;
-    while (usedTopicIndices.has(idx) && attempts < 50) {
-      idx = Math.floor(Math.random() * SPEAKING_PROMPTS.length);
-      attempts++;
-    }
-    usedTopicIndices.add(idx);
 
-    const chosen = SPEAKING_PROMPTS[idx];
+    // Safety fallback only if all 70 topics were used within the last 24 hours
+    if (availableIndices.length === 0) {
+      saveJSON(SPEAKING_USED_KEY, {});
+      availableIndices = SPEAKING_PROMPTS.map((_, idx) => idx);
+    }
+
+    const chosenIdx = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+    const chosen = SPEAKING_PROMPTS[chosenIdx];
+    markSpeakingTopicUsedFor24Hours(chosen.id);
     currentSpeakingPrompt = chosen;
 
     document.getElementById("autoTopicCategory").textContent = chosen.category;
-    document.getElementById("autoTopicCounter").textContent = `TOPIC #${idx + 1} / ${SPEAKING_PROMPTS.length}`;
+    document.getElementById("autoTopicCounter").textContent = `TOPIC #${chosenIdx + 1} / ${SPEAKING_PROMPTS.length}`;
     document.getElementById("autoTopicQuestion").textContent = chosen.question;
     document.getElementById("autoTopicKeywords").innerHTML =
-      `<span style="font-size:11px; font-weight:800; margin-right:4px;">REFERENCE WORDS (OPTIONAL):</span>` +
+      `<span style="font-size:11px; font-weight:800; margin-right:4px;">HELP WORDS:</span>` +
       chosen.referenceWords.map(k => `<span class="kw-chip">${k}</span>`).join("");
 
     resetAutoSpeakingUI();
@@ -3197,7 +3148,7 @@
     autoSecondsLeft = autoConfiguredSeconds;
     document.getElementById("autoSpeakClock").textContent = formatMMSS(autoConfiguredSeconds);
     document.getElementById("autoTranscriptBox").textContent =
-      "Your spoken English transcript will appear here as you speak...";
+      "Your words will show here when you speak...";
     document.getElementById("autoResultsSection").style.display = "none";
     document.getElementById("autoAudioPlaybackWrap").style.display = "none";
     document.getElementById("autoSaveStatus").style.display = "none";
@@ -3210,12 +3161,12 @@
 
   function openAutoSpeakingDirect() {
     document.getElementById("autoBankSubtitle").textContent =
-      `Choose your practice time (MM:SS up to 59:59) and speak in English about any of the ${SPEAKING_PROMPTS.length} topics. Reference words are optional inspiration only.`;
+      "Pick your time and talk in easy English about the topic.";
     pickRandomSpeakingPrompt();
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     document.getElementById("speechSupportNotice").textContent = SpeechRec
-      ? "Microphone & English Speech Recognition ready."
-      : "Browser speech recognition unavailable. Use Chrome or Edge for automatic transcription.";
+      ? "Microphone ready."
+      : "Use Chrome or Edge to see your words.";
     showView("autoSpeaking");
   }
 
@@ -3246,8 +3197,8 @@
     const btn = document.getElementById("recordAutoBtn");
     btn.classList.add("recording");
     document.getElementById("recordAutoIcon").textContent = "⏹️";
-    document.getElementById("recordAutoLabel").textContent = "STOP & GRADE";
-    document.getElementById("autoTranscriptBox").textContent = "Listening... speak clearly in English.";
+    document.getElementById("recordAutoLabel").textContent = "STOP & CHECK";
+    document.getElementById("autoTranscriptBox").textContent = "Listening... speak in English!";
 
     autoSecondsLeft = autoConfiguredSeconds;
     document.getElementById("autoSpeakClock").textContent = formatMMSS(autoSecondsLeft);
@@ -3354,7 +3305,7 @@
     const wordCount = words.length;
 
     const minutesChosen = Math.max(0.25, Math.min(10, autoConfiguredSeconds / 60));
-    const targetWords = Math.round(55 * minutesChosen);
+    const targetWords = Math.round(40 * minutesChosen);
     const fluencyScore = Math.min(40, Math.round((wordCount / targetWords) * 40));
 
     const uniqueWords = new Set(words);
@@ -3362,14 +3313,14 @@
     let topicScore = 0;
     if (wordCount > 0) {
       if (topicMatches.length >= 2) topicScore = 30;
-      else if (topicMatches.length === 1) topicScore = 18;
-      else topicScore = 6;
+      else if (topicMatches.length === 1) topicScore = 20;
+      else topicScore = 10;
     }
 
     const matchedConnectors = CONNECTORS.filter(c => uniqueWords.has(c));
     const connectorPts = Math.min(18, matchedConnectors.length * 6);
     const uniqueRatio = wordCount > 0 ? uniqueWords.size / wordCount : 0;
-    const varietyPts = wordCount >= 10 ? Math.min(12, Math.round(uniqueRatio * 18)) : 0;
+    const varietyPts = wordCount >= 6 ? Math.min(12, Math.round(uniqueRatio * 18)) : 0;
     const connectorsScore = Math.min(30, connectorPts + varietyPts);
 
     const totalScore = wordCount === 0 ? 0 : Math.min(100, fluencyScore + topicScore + connectorsScore);
@@ -3381,13 +3332,13 @@
 
     let feedback = "";
     if (wordCount === 0) {
-      feedback = "No speech detected. Check your microphone permission and speak clearly in English.";
+      feedback = "No voice heard. Check your mic and try again!";
     } else if (totalScore >= 85) {
-      feedback = `Great job! You talked about the topic (${currentSpeakingPrompt.category}) and spoke ${wordCount} words.`;
+      feedback = `Awesome! You said ${wordCount} words in English!`;
     } else if (totalScore >= 65) {
-      feedback = `Good job! You spoke ${wordCount} words. Keep talking about the topic and use simple connectors like "because" or "then".`;
+      feedback = `Good job! You said ${wordCount} words. Keep going!`;
     } else {
-      feedback = `Good try! You spoke ${wordCount} words. Try saying more about the topic in simple English.`;
+      feedback = `Nice try! You said ${wordCount} words. Say a little more next time!`;
     }
 
     document.getElementById("autoFeedbackText").textContent = feedback;
@@ -3399,12 +3350,12 @@
     }
   }
 
-  // ================= MODULE TASKS (LISTENING TEST BANK + MONTHLY TASKS) =================
+  // ================= MODULE TASKS (LISTENING SINGLE AUDIO + MONTHLY TASKS) =================
   function openModulePage(skill) {
     activeModuleSkill = skill;
     document.getElementById("module-page-title").textContent = skill.toUpperCase();
     document.getElementById("module-page-desc").textContent =
-      "Test audio bank (1 per CEFR level: A1–C2) + monthly tasks.";
+      "Listen to the audio and answer the 5 questions below.";
     renderListeningTestExercise();
     renderModuleTasks();
     showView("module");
